@@ -22,6 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
+  <link rel="icon" type="image/svg+xml" href="assets/logo-gobernanza.svg" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -35,16 +36,38 @@
   <div class="app-shell" id="appShell">
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-    <!-- Barra Lateral Flotante, Amigable y Colapsable -->
+    <!-- Barra Lateral Flotante, Orgánica y Colapsable -->
     <aside class="friendly-sidebar" id="sidebar" aria-label="Menú principal">
       <div class="sidebar-dock">
+        <!-- Capa orgánica sutil en el fondo de la tarjeta lateral -->
+        <div class="dock-organic-bg" aria-hidden="true">
+          <span class="dock-blob dock-blob--top"></span>
+          <span class="dock-blob dock-blob--bottom"></span>
+        </div>
+
         <!-- Cabecera Amigable -->
         <div class="dock-header">
           <div class="dock-brand" data-goto="inicio" title="Ir al inicio">
-            <div class="dock-logo">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
-                <path d="M9 12l2 2 4-4"/>
+            <div class="dock-logo" aria-hidden="true">
+              <svg class="gi-logo-svg" width="38" height="38" viewBox="0 0 64 64" fill="none">
+                <defs>
+                  <linearGradient id="dockShieldGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#0ea5e9" />
+                    <stop offset="52%" stop-color="#0284c7" />
+                    <stop offset="100%" stop-color="#4f46e5" />
+                  </linearGradient>
+                  <linearGradient id="dockInnerGlow" x1="16" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.38" />
+                    <stop offset="100%" stop-color="#818cf8" stop-opacity="0.08" />
+                  </linearGradient>
+                </defs>
+                <path class="gi-logo-shield" d="M32 4.5C33.4 4.5 34.8 4.85 36.05 5.52L52.2 14.2C54.85 15.62 56.5 18.38 56.5 21.39V34.6C56.5 45.45 49.05 54.42 35.15 58.78C33.1 59.42 30.9 59.42 28.85 58.78C14.95 54.42 7.5 45.45 7.5 34.6V21.39C7.5 18.38 9.15 15.62 11.8 14.2L27.95 5.52C29.2 4.85 30.6 4.5 32 4.5Z" fill="url(#dockShieldGrad)" />
+                <path d="M32 9.2L50.8 19.3C51.6 19.73 52.1 20.56 52.1 21.46V34.2C52.1 42.8 46.2 50.1 34.1 54.15C32.73 54.6 31.27 54.6 29.9 54.15C17.8 50.1 11.9 42.8 11.9 34.2V21.46C11.9 20.56 12.4 19.73 13.2 19.3L32 9.2Z" fill="url(#dockInnerGlow)" stroke="#ffffff" stroke-opacity="0.26" stroke-width="1.2" />
+                <path d="M35.5 22.8C33.8 21.3 31.5 20.5 29 20.8C23.5 21.4 19.5 26.2 19.8 32C20.1 37.9 24.9 42.6 31 42.6C36.8 42.6 41.3 38.4 41.8 33H32.5" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M32 16.2L44.2 39.2" stroke="#67e8f9" stroke-width="2.4" stroke-linecap="round" />
+                <circle class="gi-logo-node gi-logo-node--apex" cx="32" cy="16.2" r="3.1" fill="#ffffff" />
+                <circle class="gi-logo-node" cx="32" cy="33" r="2.6" fill="#67e8f9" />
+                <circle class="gi-logo-node" cx="44.2" cy="39.2" r="2.5" fill="#ffffff" />
               </svg>
             </div>
             <div class="dock-brand-text">
@@ -72,7 +95,7 @@
         <!-- Navegación Amigable con Iconos de Color -->
         <nav class="dock-nav" id="sidebarNav"></nav>
 
-        <!-- Pie Amigable: Equipo + Selector de Tema -->
+        <!-- Pie Orgánico: Equipo + Selector de Tema -->
         <div class="dock-footer">
           <div class="dock-team dock-hide-collapsed">
             <div class="dock-avatars">

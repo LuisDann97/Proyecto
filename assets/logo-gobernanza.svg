@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Logo GobernanzA Inteligente">
+  <defs>
+    <linearGradient id="giShieldGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0ea5e9" />
+      <stop offset="52%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#4f46e5" />
+    </linearGradient>
+    <linearGradient id="giInnerGlow" x1="16" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.08" />
+    </linearGradient>
+    <linearGradient id="giAccentStroke" x1="18" y1="18" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#bae6fd" />
+    </linearGradient>
+  </defs>
+
+  <!-- Escudo Orgánico Hexagonal -->
+  <path
+    d="M32 4.5C33.4 4.5 34.8 4.85 36.05 5.52L52.2 14.2C54.85 15.62 56.5 18.38 56.5 21.39V34.6C56.5 45.45 49.05 54.42 35.15 58.78C33.1 59.42 30.9 59.42 28.85 58.78C14.95 54.42 7.5 45.45 7.5 34.6V21.39C7.5 18.38 9.15 15.62 11.8 14.2L27.95 5.52C29.2 4.85 30.6 4.5 32 4.5Z"
+    fill="url(#giShieldGrad)"
+  />
+
+  <!-- Brillo Interno Orgánico -->
+  <path
+    d="M32 9.2L50.8 19.3C51.6 19.73 52.1 20.56 52.1 21.46V34.2C52.1 42.8 46.2 50.1 34.1 54.15C32.73 54.6 31.27 54.6 29.9 54.15C17.8 50.1 11.9 42.8 11.9 34.2V21.46C11.9 20.56 12.4 19.73 13.2 19.3L32 9.2Z"
+    fill="url(#giInnerGlow)"
+    stroke="#ffffff"
+    stroke-opacity="0.24"
+    stroke-width="1.2"
+  />
+
+  <!-- Monograma G + A (GobernanzA) con Trazo Neuronal -->
+  <!-- Arco G -->
+  <path
+    d="M35.5 22.8C33.8 21.3 31.5 20.5 29 20.8C23.5 21.4 19.5 26.2 19.8 32C20.1 37.9 24.9 42.6 31 42.6C36.8 42.6 41.3 38.4 41.8 33H32.5"
+    stroke="url(#giAccentStroke)"
+    stroke-width="3.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Ápice A / Inteligencia -->
+  <path
+    d="M32 16.2L44.2 39.2"
+    stroke="#67e8f9"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-opacity="0.92"
+  />
+
+  <!-- Nodos de Inteligencia y Gobierno -->
+  <circle cx="32" cy="16.2" r="3.1" fill="#ffffff" />
+  <circle cx="32" cy="33" r="2.6" fill="#67e8f9" />
+  <circle cx="44.2" cy="39.2" r="2.5" fill="#ffffff" />
+</svg>

@@ -246,44 +246,63 @@
           </div>
         </div>
 
-        <!-- Núcleo Orbital SVG Interactivo -->
+        <!-- Núcleo Orbital SVG Interactivo con Emblema Oficial -->
         <div class="hero-orbit-box">
-          <svg viewBox="0 0 400 400" style="width:100%; max-width:390px; height:auto;">
+          <svg viewBox="0 0 400 400" style="width:100%; max-width:400px; height:auto;">
             <defs>
               <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="var(--accent-primary)" stop-opacity="0.34" />
+                <stop offset="0%" stop-color="var(--accent-primary)" stop-opacity="0.38" />
+                <stop offset="65%" stop-color="var(--accent-secondary)" stop-opacity="0.12" />
                 <stop offset="100%" stop-color="var(--accent-primary)" stop-opacity="0" />
               </radialGradient>
+              <linearGradient id="heroShieldGrad" x1="176" y1="154" x2="224" y2="210" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0ea5e9" />
+                <stop offset="55%" stop-color="#0284c7" />
+                <stop offset="100%" stop-color="#4f46e5" />
+              </linearGradient>
             </defs>
-            <circle cx="200" cy="200" r="175" fill="url(#coreGlow)" />
+            <circle class="orbit-core-pulse" cx="200" cy="200" r="175" fill="url(#coreGlow)" />
             <g class="orbit-ring-anim">
-              <circle cx="200" cy="200" r="152" fill="none" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="6 8" />
+              <circle cx="200" cy="200" r="152" fill="none" stroke="var(--border-strong)" stroke-width="1.3" stroke-dasharray="6 8" />
               <circle cx="200" cy="48" r="7" fill="var(--accent-primary)" />
               <circle cx="352" cy="200" r="7" fill="var(--accent-secondary)" />
               <circle cx="200" cy="352" r="7" fill="var(--accent-emerald)" />
               <circle cx="48" cy="200" r="7" fill="var(--accent-rose)" />
             </g>
             <g class="orbit-ring-reverse">
-              <circle cx="200" cy="200" r="106" fill="none" stroke="var(--accent-primary)" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="28 14" />
+              <circle cx="200" cy="200" r="108" fill="none" stroke="var(--accent-primary)" stroke-opacity="0.42" stroke-width="1.6" stroke-dasharray="28 14" />
+              <circle cx="200" cy="92" r="4.5" fill="var(--accent-secondary)" />
+              <circle cx="200" cy="308" r="4.5" fill="var(--accent-primary)" />
             </g>
-            <circle cx="200" cy="200" r="58" fill="var(--bg-surface-solid)" stroke="var(--accent-primary)" stroke-width="2.5" />
-            <text x="200" y="196" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-display)" font-size="16" font-weight="700">GA • ID</text>
-            <text x="200" y="214" text-anchor="middle" fill="var(--accent-primary)" font-family="var(--font-mono)" font-size="9.5" font-weight="700">100% FASE 1-4</text>
+            <circle cx="200" cy="200" r="64" fill="var(--bg-surface-solid)" stroke="var(--accent-primary)" stroke-width="2.5" />
+
+            <!-- Emblema Oficial GobernanzA Inteligente centrado -->
+            <g transform="translate(174, 148) scale(0.82)">
+              <path d="M32 4.5C33.4 4.5 34.8 4.85 36.05 5.52L52.2 14.2C54.85 15.62 56.5 18.38 56.5 21.39V34.6C56.5 45.45 49.05 54.42 35.15 58.78C33.1 59.42 30.9 59.42 28.85 58.78C14.95 54.42 7.5 45.45 7.5 34.6V21.39C7.5 18.38 9.15 15.62 11.8 14.2L27.95 5.52C29.2 4.85 30.6 4.5 32 4.5Z" fill="url(#heroShieldGrad)" />
+              <path d="M32 9.2L50.8 19.3C51.6 19.73 52.1 20.56 52.1 21.46V34.2C52.1 42.8 46.2 50.1 34.1 54.15C32.73 54.6 31.27 54.6 29.9 54.15C17.8 50.1 11.9 42.8 11.9 34.2V21.46C11.9 20.56 12.4 19.73 13.2 19.3L32 9.2Z" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.2" />
+              <path d="M35.5 22.8C33.8 21.3 31.5 20.5 29 20.8C23.5 21.4 19.5 26.2 19.8 32C20.1 37.9 24.9 42.6 31 42.6C36.8 42.6 41.3 38.4 41.8 33H32.5" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              <path d="M32 16.2L44.2 39.2" stroke="#67e8f9" stroke-width="2.4" stroke-linecap="round" />
+              <circle class="gi-logo-node--apex" cx="32" cy="16.2" r="3.1" fill="#ffffff" />
+              <circle cx="32" cy="33" r="2.6" fill="#67e8f9" />
+              <circle cx="44.2" cy="39.2" r="2.5" fill="#ffffff" />
+            </g>
+            <text x="200" y="217" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-display)" font-size="13.5" font-weight="700">GA • ID</text>
+            <text x="200" y="232" text-anchor="middle" fill="var(--accent-primary)" font-family="var(--font-mono)" font-size="9" font-weight="700">100% FASE 1-4</text>
 
             <!-- Etiquetas Orbitales Clicables -->
-            <g style="cursor:pointer;" data-goto="cascada">
+            <g class="orbit-pill-group" data-goto="cascada">
               <rect x="148" y="16" width="104" height="26" rx="13" fill="var(--bg-surface-solid)" stroke="var(--border-strong)" />
               <text x="200" y="33" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="10" font-weight="700">COBIT 2019</text>
             </g>
-            <g style="cursor:pointer;" data-goto="cedula-itil">
+            <g class="orbit-pill-group" data-goto="cedula-itil">
               <rect x="292" y="187" width="92" height="26" rx="13" fill="var(--bg-surface-solid)" stroke="var(--border-strong)" />
               <text x="338" y="204" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="10" font-weight="700">ITIL V.4</text>
             </g>
-            <g style="cursor:pointer;" data-goto="activos">
+            <g class="orbit-pill-group" data-goto="activos">
               <rect x="136" y="358" width="128" height="26" rx="13" fill="var(--bg-surface-solid)" stroke="var(--border-strong)" />
               <text x="200" y="375" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="10" font-weight="700">NCh-ISO 27001</text>
             </g>
-            <g style="cursor:pointer;" data-goto="caso-negocio">
+            <g class="orbit-pill-group" data-goto="caso-negocio">
               <rect x="14" y="187" width="96" height="26" rx="13" fill="var(--bg-surface-solid)" stroke="var(--border-strong)" />
               <text x="62" y="204" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="10" font-weight="700">PMBOK 15s</text>
             </g>
@@ -338,7 +357,7 @@
             <h3 style="font-family:var(--font-display); font-size:1.45rem; margin:12px 0 6px;">Centro de Telemetría de Riesgos y 9 Infraestructuras Críticas</h3>
             <p style="font-size:0.9rem; color:var(--text-secondary); max-width:540px;">Explora la valoración CID, vulnerabilidades (Valor3), amenazas (Valor4), mapa de calor 5×5 y simulador dinámico en tiempo real.</p>
           </div>
-          <div style="font-size:0.82rem; font-weight:700; color:var(--accent-primary); margin-top:16px;">Abrir telemetría y simulador →</div>
+          <div class="bento-cta" style="font-size:0.82rem; font-weight:700; color:var(--accent-primary); margin-top:16px;">Abrir telemetría y simulador <span>→</span></div>
           <div class="bento-watermark">ISO</div>
         </div>
 
@@ -348,7 +367,7 @@
             <h3 style="font-family:var(--font-display); font-size:1.3rem; margin:12px 0 6px;">Constelación de 14 Activos</h3>
             <p style="font-size:0.87rem; color:var(--text-secondary);">Red interactiva de dependencias, etiquetado en 3 niveles y propiedad nominal distribuida en 4 procesos.</p>
           </div>
-          <div style="font-size:0.82rem; font-weight:700; color:var(--accent-primary); margin-top:16px;">Inspeccionar constelación →</div>
+          <div class="bento-cta" style="font-size:0.82rem; font-weight:700; color:var(--accent-primary); margin-top:16px;">Inspeccionar constelación <span>→</span></div>
           <div class="bento-watermark">A.8</div>
         </div>
 
@@ -358,7 +377,7 @@
             <h3 style="font-family:var(--font-display); font-size:1.2rem; margin:10px 0 6px;">Puente Corporativo ↔ TI</h3>
             <p style="font-size:0.84rem; color:var(--text-secondary);">1 Meta Corporativa y 1 Meta de TI articuladas por cada dimensión del Balanced Scorecard.</p>
           </div>
-          <div style="font-size:0.8rem; font-weight:700; color:var(--accent-primary);">Ver puente →</div>
+          <div class="bento-cta" style="font-size:0.8rem; font-weight:700; color:var(--accent-primary); margin-top:12px;">Ver puente <span>→</span></div>
         </div>
 
         <div class="bento-tile bento-span-4" data-goto="mapa">
@@ -367,7 +386,7 @@
             <h3 style="font-family:var(--font-display); font-size:1.2rem; margin:10px 0 6px;">Mapa Causa-Efecto Vivo</h3>
             <p style="font-size:0.84rem; color:var(--text-secondary);">Corrientes SVG animadas que revelan cómo el aprendizaje impulsa procesos, clientes y finanzas.</p>
           </div>
-          <div style="font-size:0.8rem; font-weight:700; color:var(--accent-primary);">Iluminar cadenas →</div>
+          <div class="bento-cta" style="font-size:0.8rem; font-weight:700; color:var(--accent-primary); margin-top:12px;">Iluminar cadenas <span>→</span></div>
         </div>
 
         <div class="bento-tile bento-span-4" data-goto="cedula-itil">
@@ -376,7 +395,7 @@
             <h3 style="font-family:var(--font-display); font-size:1.2rem; margin:10px 0 6px;">Cédula ITIL y Ruta 15 Sem.</h3>
             <p style="font-size:0.84rem; color:var(--text-secondary);">Pipeline de paquetes, diales SLA 99.9%, escalamiento escalonado y análisis financiero.</p>
           </div>
-          <div style="font-size:0.8rem; font-weight:700; color:var(--accent-primary);">Revisar servicio →</div>
+          <div class="bento-cta" style="font-size:0.8rem; font-weight:700; color:var(--accent-primary); margin-top:12px;">Revisar servicio <span>→</span></div>
         </div>
       </div>
 
@@ -388,31 +407,37 @@
       <div class="syllabus-timeline" style="margin-bottom:44px;">
         ${DATA.avanceTemario.map((u, idx) => `
           <div class="syllabus-step">
-            <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--accent-primary); font-weight:700;">0${idx + 1} • ${escapeHtml(u.horas)}</div>
-            <div style="font-weight:800; font-size:0.92rem; margin:6px 0;">${escapeHtml(u.nombre)}</div>
-            <p style="font-size:0.78rem; color:var(--text-secondary);">${escapeHtml(u.entregables)}</p>
+            <div class="syllabus-node">
+              <span class="syllabus-num">0${idx + 1}</span>
+              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--accent-primary); font-weight:700;">${escapeHtml(u.horas)}</span>
+            </div>
+            <div style="font-weight:800; font-size:0.92rem; margin:4px 0 6px;">${escapeHtml(u.nombre)}</div>
+            <p style="font-size:0.79rem; color:var(--text-secondary);">${escapeHtml(u.entregables)}</p>
           </div>
         `).join("")}
       </div>
 
       <!-- Firma del Equipo Consultor (Diseño Editorial Horizontal) -->
-      <div style="padding:28px 32px; border-radius:var(--radius-xl); background:var(--bg-surface); border:1px solid var(--border-subtle); display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:24px;">
-        ${DATA.meta.equipo.map((m, i) => {
-          const colors = ["avatar--cyan", "avatar--violet", "avatar--emerald"];
-          const initials = m.nombre.split(" ").slice(0, 2).map(w => w[0]).join("");
-          return `
-            <div style="display:flex; gap:14px; align-items:flex-start;">
-              <div class="avatar-chip ${colors[i]}" style="width:44px; height:44px; font-size:0.9rem; margin-left:0; flex-shrink:0;">${initials}</div>
-              <div>
-                <strong style="font-size:0.96rem; display:block;">${escapeHtml(m.nombre)}</strong>
-                <span style="font-size:0.79rem; color:var(--text-secondary); display:block; margin:2px 0 8px;">${escapeHtml(m.rol)}</span>
-                <div style="display:flex; flex-wrap:wrap; gap:5px;">
-                  ${m.activosAsignados.map(aid => `<code class="mono-id" style="cursor:pointer;" data-open-asset="${aid}">${aid}</code>`).join("")}
+      <div class="team-showcase">
+        <div class="eyebrow-tag" style="margin-bottom:14px;">Equipo Consultor Responsable • Custodios Nominales A.8</div>
+        <div class="team-showcase__grid">
+          ${DATA.meta.equipo.map((m, i) => {
+            const colors = ["avatar--cyan", "avatar--violet", "avatar--emerald"];
+            const initials = m.nombre.split(" ").slice(0, 2).map(w => w[0]).join("");
+            return `
+              <div class="team-member-card">
+                <div class="avatar-chip ${colors[i]}" style="width:44px; height:44px; font-size:0.9rem; margin-left:0; flex-shrink:0;">${initials}</div>
+                <div>
+                  <strong style="font-size:0.96rem; display:block;">${escapeHtml(m.nombre)}</strong>
+                  <span style="font-size:0.79rem; color:var(--text-secondary); display:block; margin:2px 0 8px;">${escapeHtml(m.rol)}</span>
+                  <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                    ${m.activosAsignados.map(aid => `<code class="mono-id" style="cursor:pointer;" data-open-asset="${aid}">${aid}</code>`).join("")}
+                  </div>
                 </div>
               </div>
-            </div>
-          `;
-        }).join("")}
+            `;
+          }).join("")}
+        </div>
       </div>
     `;
   }
@@ -479,18 +504,21 @@
         `).join("")}
       </div>
 
-      <!-- Objetivo General y Específicos como Secuencia Numerada Limpia -->
+      <!-- Objetivo General y Específicos como Tarjetas Arquitectónicas Numeradas -->
       <div style="margin-bottom:44px;">
         <div class="eyebrow-tag">Propósito del Servicio de TI</div>
         <h2 style="font-family:var(--font-display); font-size:1.65rem; margin-bottom:14px;">Objetivo General y Objetivos Específicos</h2>
         <p class="text-justify" style="font-size:1.02rem; color:var(--text-primary); padding:20px 24px; border-left:4px solid var(--accent-primary); background:var(--bg-subtle); border-radius:0 var(--radius-md) var(--radius-md) 0; margin-bottom:22px;">
           ${escapeHtml(idData.objetivoGeneral)}
         </p>
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:18px;">
+        <div class="objectives-grid">
           ${idData.objetivosEspecificos.map((obj, i) => `
-            <div style="padding:14px 4px; border-top:1px solid var(--border-strong);">
-              <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--accent-primary); font-weight:700;">OBJETIVO ESPECÍFICO 0${i + 1}</span>
-              <p style="font-size:0.88rem; color:var(--text-secondary); margin-top:6px;">${escapeHtml(obj)}</p>
+            <div class="objective-card">
+              <div class="objective-card__head">
+                <span class="objective-step-pill">0${i + 1}</span>
+                <span style="font-family:var(--font-mono); font-size:0.73rem; color:var(--accent-primary); font-weight:700;">OBJETIVO ESPECÍFICO</span>
+              </div>
+              <p style="font-size:0.88rem; color:var(--text-secondary);">${escapeHtml(obj)}</p>
             </div>
           `).join("")}
         </div>
@@ -526,10 +554,12 @@
     `;
 
     el.querySelectorAll("[data-val-idx]").forEach(pil => {
-      pil.addEventListener("mouseenter", () => {
+      const activate = () => {
         state.activeValueIdx = Number(pil.getAttribute("data-val-idx"));
         el.querySelectorAll("[data-val-idx]").forEach((p, idx) => p.classList.toggle("expanded", idx === state.activeValueIdx));
-      });
+      };
+      pil.addEventListener("mouseenter", activate);
+      pil.addEventListener("click", activate);
     });
   }
 
@@ -796,9 +826,9 @@
         const y2 = r2.top - stageRect.top + r2.height;
 
         const isActive = state.selectedMapNode && (state.selectedMapNode === srcId || state.selectedMapNode === tgtId);
-        const opacity = state.selectedMapNode ? (isActive ? "0.95" : "0.06") : "0.26";
+        const opacity = state.selectedMapNode ? (isActive ? "0.95" : "0.08") : "0.38";
         const stroke = isActive ? "var(--accent-primary)" : "var(--text-muted)";
-        const width = isActive ? "2.6" : "1.3";
+        const width = isActive ? "2.6" : "1.4";
         const cls = isActive ? "causal-stream-active" : "";
         const marker = isActive ? "url(#arrowActive)" : "url(#arrowMuted)";
 
@@ -811,7 +841,7 @@
     svg.innerHTML = `
       <defs>
         <marker id="arrowMuted" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-          <polygon points="0 0, 7 3.5, 0 7" fill="var(--text-muted)" opacity="0.5" />
+          <polygon points="0 0, 7 3.5, 0 7" fill="var(--text-muted)" opacity="0.72" />
         </marker>
         <marker id="arrowActive" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto">
           <polygon points="0 0, 8 4, 0 8" fill="var(--accent-primary)" />
@@ -964,15 +994,22 @@
         <div>
           <div class="eyebrow-tag">Sección 3 • Justificación Técnica</div>
           <h3 style="font-family:var(--font-display); font-size:1.45rem; margin-bottom:14px;">Tres Dominios Normativos Integrados</h3>
-          ${cn.pilaresTecnicos.map((pil, idx) => `
-            <div style="padding:16px 0; border-bottom:1px solid var(--border-subtle);">
-              <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--accent-primary); font-weight:700;">DOMINIO 0${idx + 1}</div>
-              <strong style="font-size:0.98rem; display:block; margin:4px 0;">${escapeHtml(pil.dominio)}</strong>
-              <p style="font-size:0.86rem; color:var(--text-secondary);">${escapeHtml(pil.detalle)}</p>
-            </div>
-          `).join("")}
-          <div style="margin-top:18px; display:grid; gap:8px;">
-            ${cn.beneficiosEsperados.map(b => `<div style="font-size:0.85rem; color:var(--status-low);">✦ <span style="color:var(--text-primary);">${escapeHtml(b)}</span></div>`).join("")}
+          <div class="domain-stack">
+            ${cn.pilaresTecnicos.map((pil, idx) => `
+              <div class="domain-card">
+                <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--accent-primary); font-weight:700;">DOMINIO 0${idx + 1}</div>
+                <strong style="font-size:0.98rem; display:block; margin:4px 0;">${escapeHtml(pil.dominio)}</strong>
+                <p style="font-size:0.86rem; color:var(--text-secondary);">${escapeHtml(pil.detalle)}</p>
+              </div>
+            `).join("")}
+          </div>
+          <div class="benefits-grid">
+            ${cn.beneficiosEsperados.map(b => `
+              <div class="benefit-pill">
+                <span class="benefit-pill__icon">✦</span>
+                <span>${escapeHtml(b)}</span>
+              </div>
+            `).join("")}
           </div>
         </div>
       </div>
@@ -1003,7 +1040,7 @@
           <div style="width:64.4%; background:var(--accent-secondary); color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:0.76rem; font-weight:700;">
             Costos Directos: $312,500 MXN (64.4%)
           </div>
-          <div style="width:35.6%; background:var(--accent-emerald); color:#042f2e; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:0.76rem; font-weight:800;">
+          <div style="width:35.6%; background:var(--accent-emerald); color:#ffffff; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:0.76rem; font-weight:800;">
             Utilidad Bruta: $172,500 MXN (35.5%)
           </div>
         </div>
@@ -1073,6 +1110,8 @@
     const el = document.getElementById("view-cedula-itil");
     const itil = DATA.cedulaITIL;
     const dialLabels = ["99.9%", "<=2h", "4 hrs", "0.95", "92%"];
+    const dialPcts = [99, 90, 88, 95, 92];
+    const dialColors = ["var(--accent-primary)", "var(--accent-emerald)", "var(--accent-secondary)", "var(--accent-amber)", "var(--accent-primary)"];
 
     el.innerHTML = `
       <div class="eyebrow-tag">Unidad Temática III • Práctica 5 — Diseño de Servicio ITIL V.4</div>
@@ -1108,21 +1147,28 @@
         `).join("")}
       </div>
 
-      <!-- Diales Visuales de Acuerdos de Nivel de Servicio (SLA) -->
+      <!-- Diales Visuales SVG Animados de Acuerdos de Nivel de Servicio (SLA) -->
       <div class="eyebrow-tag">Compromisos Cuantitativos APO09 / ISO 20000-1</div>
       <h2 style="font-family:var(--font-display); font-size:1.55rem; margin-bottom:18px;">Tablero de Acuerdos de Nivel de Servicio (SLA)</h2>
       <div class="sla-rings-strip">
-        ${itil.slas.map((s, idx) => `
-          <div class="sla-dial">
-            <div style="width:58px; height:58px; border-radius:50%; border:3px solid var(--accent-primary); display:grid; place-items:center; font-family:var(--font-mono); font-size:0.78rem; font-weight:800; color:var(--accent-primary); flex-shrink:0;">
-              ${dialLabels[idx]}
+        ${itil.slas.map((s, idx) => {
+          const pct = dialPcts[idx] || 92;
+          const offset = Math.round(176 * (1 - pct / 100));
+          const col = dialColors[idx] || "var(--accent-primary)";
+          return `
+            <div class="sla-dial">
+              <svg width="64" height="64" viewBox="0 0 64 64" style="flex-shrink:0;">
+                <circle cx="32" cy="32" r="28" fill="none" stroke="var(--border-subtle)" stroke-width="5" />
+                <circle class="sla-ring-progress" cx="32" cy="32" r="28" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="${offset}" transform="rotate(-90 32 32)" />
+                <text x="32" y="36" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="11.5" font-weight="800">${dialLabels[idx]}</text>
+              </svg>
+              <div>
+                <strong style="font-size:0.86rem; display:block; line-height:1.3;">${escapeHtml(s.metrica)}</strong>
+                <span style="font-size:0.76rem; color:var(--text-muted); display:block; margin-top:3px;">${escapeHtml(s.ventana)}</span>
+              </div>
             </div>
-            <div>
-              <strong style="font-size:0.86rem; display:block; line-height:1.3;">${escapeHtml(s.metrica)}</strong>
-              <span style="font-size:0.76rem; color:var(--text-muted); display:block; margin-top:3px;">${escapeHtml(s.ventana)}</span>
-            </div>
-          </div>
-        `).join("")}
+          `;
+        }).join("")}
       </div>
 
       <!-- Escalera Funcional de Soporte N1 → N2 → N3 + OLAs/UCs -->
@@ -1132,7 +1178,7 @@
           <h3 style="font-family:var(--font-display); font-size:1.35rem; margin-bottom:14px;">Acuerdos Operativos (OLA) y Contratos (UC)</h3>
           <div style="display:grid; gap:14px;">
             ${itil.olasUcs.map(o => `
-              <div style="padding-bottom:14px; border-bottom:1px solid var(--border-subtle);">
+              <div class="ola-card">
                 <code class="mono-id">${escapeHtml(o.tipo)}</code>
                 <div style="font-weight:700; font-size:0.88rem; margin:6px 0 3px;">${escapeHtml(o.partes)}</div>
                 <p style="font-size:0.83rem; color:var(--text-secondary);">${escapeHtml(o.compromiso)}</p>
@@ -1191,7 +1237,7 @@
           seenPairs.add(key);
           const p1 = coords[n.id];
           const p2 = coords[targetId];
-          lines.push(`<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="var(--accent-primary)" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="4 4" />`);
+          lines.push(`<line class="constellation-edge" data-edge-a="${n.id}" data-edge-b="${targetId}" x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="var(--accent-primary)" stroke-opacity="0.34" stroke-width="1.6" stroke-dasharray="4 4" />`);
         }
       });
     });
@@ -1204,7 +1250,7 @@
           ? "var(--accent-primary)"
           : "var(--status-low)";
       return `
-        <g data-open-asset="${n.id}" style="cursor:pointer;">
+        <g class="constellation-node" data-const-node="${n.id}" data-open-asset="${n.id}">
           <circle cx="${p.x}" cy="${p.y}" r="25" fill="var(--bg-surface-solid)" stroke="${fill}" stroke-width="2.6" />
           <text x="${p.x}" y="${p.y + 3}" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="9.5" font-weight="700">
             ${n.id.replace("GI_", "")}
@@ -1215,8 +1261,9 @@
     }).join("");
 
     return `
-      <svg viewBox="0 0 ${width} ${height}" style="width:100%; height:auto; display:block;">
-        <circle cx="${cx}" cy="${cy}" r="54" fill="var(--accent-primary-soft)" stroke="var(--border-accent)" />
+      <svg id="assetConstellationSvg" viewBox="0 0 ${width} ${height}" style="width:100%; height:auto; display:block;">
+        <circle class="orbit-core-pulse" cx="${cx}" cy="${cy}" r="60" fill="var(--accent-primary-soft)" />
+        <circle cx="${cx}" cy="${cy}" r="54" fill="var(--bg-surface-solid)" stroke="var(--border-accent)" stroke-width="1.8" />
         <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-display)" font-size="12" font-weight="700">CMDB A.8</text>
         <text x="${cx}" y="${cy + 13}" text-anchor="middle" fill="var(--accent-primary)" font-family="var(--font-mono)" font-size="9.5">14 ACTIVOS</text>
         ${lines.join("")}
@@ -1324,6 +1371,35 @@
         </table>
       </div>
     `;
+
+    const svgEl = document.getElementById("assetConstellationSvg");
+    if (svgEl) {
+      const nodeEls = svgEl.querySelectorAll("[data-const-node]");
+      const edgeEls = svgEl.querySelectorAll(".constellation-edge");
+
+      nodeEls.forEach(node => {
+        const nid = node.getAttribute("data-const-node");
+        node.addEventListener("mouseenter", () => {
+          const connected = new Set([nid]);
+          edgeEls.forEach(edge => {
+            const a = edge.getAttribute("data-edge-a");
+            const b = edge.getAttribute("data-edge-b");
+            const match = a === nid || b === nid;
+            edge.classList.toggle("is-highlighted", match);
+            edge.classList.toggle("is-dimmed", !match);
+            if (match) { connected.add(a); connected.add(b); }
+          });
+          nodeEls.forEach(nEl => {
+            nEl.classList.toggle("is-dimmed", !connected.has(nEl.getAttribute("data-const-node")));
+          });
+        });
+
+        node.addEventListener("mouseleave", () => {
+          edgeEls.forEach(edge => edge.classList.remove("is-highlighted", "is-dimmed"));
+          nodeEls.forEach(nEl => nEl.classList.remove("is-dimmed"));
+        });
+      });
+    }
 
     document.getElementById("assetSearchInput")?.addEventListener("input", e => {
       state.assetSearch = e.target.value;
@@ -1473,9 +1549,12 @@
               <label><span>Probabilidad (1 a 3)</span> <code>Prob = ${state.sim.prob}</code></label>
               <input type="range" min="1" max="3" value="${state.sim.prob}" data-sim="prob" />
             </div>
-            <div style="padding:20px; border-radius:var(--radius-lg); background:var(--bg-banner); text-align:center; margin-top:16px;">
+            <div style="padding:20px; border-radius:var(--radius-lg); background:var(--bg-banner); text-align:center; margin-top:16px; border:1px solid var(--border-subtle);">
               <div style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-secondary);">Riesgo = ${simValor4} × ${simValor3} × ${state.sim.prob} × ${simTotalCID}</div>
               <div style="font-family:var(--font-display); font-size:2.4rem; font-weight:700; margin:4px 0;">${simRiesgo} pts</div>
+              <div class="sim-meter-track">
+                <div class="sim-meter-fill" style="width:${Math.min(100, Math.max(4, Math.round((simRiesgo / 416) * 100)))}%; background:${riskBarColor(simNivel)};"></div>
+              </div>
               <span class="badge ${riskBadgeClass(simNivel)}">Clasificación: ${simNivel}</span>
             </div>
           </div>
@@ -1554,20 +1633,24 @@
     }
 
     return `
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:24px; padding:12px 4px;">
-        <div style="border-left:3px solid var(--accent-primary); padding-left:16px;">
+      <div class="formula-grid">
+        <div class="formula-card" style="border-top-color:var(--accent-primary);">
+          <span class="formula-eq">Valor3 = Sev + Exp - 1</span>
           <h3 style="font-family:var(--font-display); font-size:1.1rem; margin-bottom:8px;">Vulnerabilidad (Valor3 = Sev + Exp - 1)</h3>
           <p style="font-size:0.84rem; color:var(--text-secondary);">Severidad (1: Nula, 2: Moderada, 3: Altamente severa) sumada a Exposición (1: Nula, 2: Moderada, 3: Altamente expuesta) menos 1.</p>
         </div>
-        <div style="border-left:3px solid var(--accent-secondary); padding-left:16px;">
+        <div class="formula-card" style="border-top-color:var(--accent-secondary);">
+          <span class="formula-eq">Valor4 = Cap + Mot - 1</span>
           <h3 style="font-family:var(--font-display); font-size:1.1rem; margin-bottom:8px;">Amenaza (Valor4 = Cap + Mot - 1)</h3>
           <p style="font-size:0.84rem; color:var(--text-secondary);">Capacidad técnica/recursos del agente (1 a 3) más Motivación de ataque (1 a 3) menos 1.</p>
         </div>
-        <div style="border-left:3px solid var(--accent-emerald); padding-left:16px;">
+        <div class="formula-card" style="border-top-color:var(--accent-emerald);">
+          <span class="formula-eq">CID: 3–5 | 6–10 | 11–15</span>
           <h3 style="font-family:var(--font-display); font-size:1.1rem; margin-bottom:8px;">Probabilidad y Rango CID</h3>
           <p style="font-size:0.84rem; color:var(--text-secondary);">Probabilidad (1: Baja, 2: Media, 3: Alta). Suma CID: 3–5 Bajo (1), 6–10 Medio (2), 11–15 Alto (3).</p>
         </div>
-        <div style="border-left:3px solid var(--accent-rose); padding-left:16px;">
+        <div class="formula-card" style="border-top-color:var(--accent-rose);">
+          <span class="formula-eq">Impacto × Interdependencia</span>
           <h3 style="font-family:var(--font-display); font-size:1.1rem; margin-bottom:8px;">Infraestructura Crítica (Niveles IV y V)</h3>
           <p style="font-size:0.84rem; color:var(--text-secondary);">Cruce de Impacto (Amplitud Geográfica × Periodo de Afectación) contra Interdependencia (IC afectadas + Campos - 1).</p>
         </div>
@@ -1591,14 +1674,14 @@
             <h2 style="font-family:var(--font-display); font-size:1.22rem;">Espectro de Riesgo Residual</h2>
             <span class="badge badge--critical">Máx: 416 pts</span>
           </div>
-          <div style="display:grid; gap:8px;">
-            ${sortedByRisk.map(a => {
+          <div style="display:grid; gap:6px;">
+            ${sortedByRisk.map((a, idx) => {
               const pct = Math.max(5, Math.round((a.riesgoCalc.total / 416) * 100));
               return `
-                <div style="display:grid; grid-template-columns:88px 1fr 78px; gap:10px; align-items:center; cursor:pointer; padding:3px 0;" data-open-asset="${a.id}" title="${escapeHtml(a.nombre)}">
+                <div class="risk-bar-row" data-open-asset="${a.id}" title="${escapeHtml(a.nombre)}">
                   <code class="mono-id">${a.id}</code>
                   <div style="height:10px; border-radius:999px; background:var(--bg-subtle); overflow:hidden;">
-                    <div style="height:100%; width:${pct}%; background:${riskBarColor(a.riesgoCalc.nivel)}; border-radius:999px;"></div>
+                    <div class="risk-bar-fill" style="width:${pct}%; background:${riskBarColor(a.riesgoCalc.nivel)}; animation-delay:${idx * 35}ms;"></div>
                   </div>
                   <span style="text-align:right; font-family:var(--font-mono); font-size:0.74rem; font-weight:700;">${a.riesgoCalc.total}</span>
                 </div>
