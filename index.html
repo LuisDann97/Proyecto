@@ -49,30 +49,46 @@
         <div class="dock-header">
           <div class="dock-brand" data-goto="inicio" title="Ir al inicio">
             <div class="dock-logo" aria-hidden="true">
-              <svg class="gi-logo-svg" width="38" height="38" viewBox="0 0 64 64" fill="none">
+              <svg class="gi-logo-svg" width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
-                  <linearGradient id="dockShieldGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#0ea5e9" />
-                    <stop offset="52%" stop-color="#0284c7" />
-                    <stop offset="100%" stop-color="#4f46e5" />
+                  <!-- Contraste Institucional: Guinda IPN vs Azul ESCOM -->
+                  <linearGradient id="ipnGuindaGrad" x1="6" y1="6" x2="36" y2="56" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#9E2A5E" />
+                    <stop offset="100%" stop-color="#6C1D45" />
                   </linearGradient>
-                  <linearGradient id="dockInnerGlow" x1="16" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.38" />
-                    <stop offset="100%" stop-color="#818cf8" stop-opacity="0.08" />
+                  <linearGradient id="escomAzulGrad" x1="30" y1="10" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#0077B6" />
+                    <stop offset="100%" stop-color="#00B4D8" />
+                  </linearGradient>
+                  <linearGradient id="ipnEscomRim" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F472B6" />
+                    <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.85" />
+                    <stop offset="100%" stop-color="#38BDF8" />
                   </linearGradient>
                 </defs>
-                <path class="gi-logo-shield" d="M32 4.5C33.4 4.5 34.8 4.85 36.05 5.52L52.2 14.2C54.85 15.62 56.5 18.38 56.5 21.39V34.6C56.5 45.45 49.05 54.42 35.15 58.78C33.1 59.42 30.9 59.42 28.85 58.78C14.95 54.42 7.5 45.45 7.5 34.6V21.39C7.5 18.38 9.15 15.62 11.8 14.2L27.95 5.52C29.2 4.85 30.6 4.5 32 4.5Z" fill="url(#dockShieldGrad)" />
-                <path d="M32 9.2L50.8 19.3C51.6 19.73 52.1 20.56 52.1 21.46V34.2C52.1 42.8 46.2 50.1 34.1 54.15C32.73 54.6 31.27 54.6 29.9 54.15C17.8 50.1 11.9 42.8 11.9 34.2V21.46C11.9 20.56 12.4 19.73 13.2 19.3L32 9.2Z" fill="url(#dockInnerGlow)" stroke="#ffffff" stroke-opacity="0.26" stroke-width="1.2" />
-                <path d="M35.5 22.8C33.8 21.3 31.5 20.5 29 20.8C23.5 21.4 19.5 26.2 19.8 32C20.1 37.9 24.9 42.6 31 42.6C36.8 42.6 41.3 38.4 41.8 33H32.5" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M32 16.2L44.2 39.2" stroke="#67e8f9" stroke-width="2.4" stroke-linecap="round" />
-                <circle class="gi-logo-node gi-logo-node--apex" cx="32" cy="16.2" r="3.1" fill="#ffffff" />
-                <circle class="gi-logo-node" cx="32" cy="33" r="2.6" fill="#67e8f9" />
-                <circle class="gi-logo-node" cx="44.2" cy="39.2" r="2.5" fill="#ffffff" />
+                <!-- Anillo vectorial segmentado (guiño técnico al engrane IPN) -->
+                <circle class="gi-logo-ring" cx="32" cy="32" r="29.5" stroke="url(#ipnEscomRim)" stroke-width="1.4" stroke-dasharray="5 3.5" opacity="0.72" />
+                <!-- Faceta Izquierda: Guinda IPN -->
+                <path class="gi-logo-shield" d="M32 5.5L11 15.2V32.4C11 44.3 19.8 53.6 32 58V5.5Z" fill="url(#ipnGuindaGrad)" />
+                <!-- Faceta Derecha: Azul ESCOM -->
+                <path class="gi-logo-shield" d="M32 5.5L53 15.2V32.4C53 44.3 44.2 53.6 32 58V5.5Z" fill="url(#escomAzulGrad)" />
+                <!-- Contorno vectorial geométrico -->
+                <path d="M32 5.5L53 15.2V32.4C53 44.3 44.2 53.6 32 58C19.8 53.6 11 44.3 11 32.4V15.2L32 5.5Z" stroke="url(#ipnEscomRim)" stroke-width="1.6" stroke-linejoin="round" />
+                <!-- Marco interno biselado + trazos de circuito -->
+                <path d="M32 10.2L48.6 17.9V32.1C48.6 41.6 41.7 49.1 32 52.8C22.3 49.1 15.4 41.6 15.4 32.1V17.9L32 10.2Z" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.1" stroke-linejoin="round" />
+                <path d="M32 10.2V52.8" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1" />
+                <!-- Monograma vectorial GA -->
+                <path d="M35.2 22.8C33.5 21.3 31.3 20.6 28.9 20.9C23.7 21.6 20 26.2 20.3 31.8C20.6 37.5 25.1 41.9 30.9 41.9C36.4 41.9 40.7 37.9 41.2 32.8H32.5" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M32 16.4L43.6 38.6" stroke="#7DD3FC" stroke-width="2.3" stroke-linecap="round" />
+                <!-- Nodos vectoriales IPN / ESCOM -->
+                <circle class="gi-logo-node gi-logo-node--apex" cx="32" cy="16.4" r="3" fill="#FFFFFF" stroke="#6C1D45" stroke-width="1" />
+                <circle class="gi-logo-node" cx="32" cy="32.8" r="2.5" fill="#7DD3FC" />
+                <circle class="gi-logo-node" cx="43.6" cy="38.6" r="2.4" fill="#FBCFE8" />
               </svg>
             </div>
             <div class="dock-brand-text">
               <span class="dock-brand-name">Gobernanz<em>A</em></span>
-              <span class="dock-brand-tag">Consultoría Inteligente</span>
+              <span class="dock-brand-tag">IPN • ESCOM • TI</span>
             </div>
           </div>
           <button class="dock-collapse-btn" id="collapseSidebarBtn" title="Contraer o expandir barra lateral" aria-label="Contraer menú">
@@ -162,6 +178,9 @@
         <section class="view-section" id="view-cedula-itil"></section>
         <section class="view-section" id="view-activos"></section>
         <section class="view-section" id="view-riesgos"></section>
+        <section class="view-section" id="view-bia-tactico"></section>
+        <section class="view-section" id="view-bia-operacional"></section>
+        <section class="view-section" id="view-plan-continuidad"></section>
 
         <!-- Navegador de Siguiente/Anterior Capítulo al final de cada vista -->
         <div class="chapter-pager" id="chapterPager"></div>

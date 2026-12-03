@@ -38,8 +38,11 @@
     mapa:          { label: "Mapa Causa-Efecto",     hint: "Flujos vivos de valor",        tint: "tint--indigo" },
     "caso-negocio":{ label: "Caso de Negocio",       hint: "Ruta 15 sem. y finanzas",      tint: "tint--amber" },
     "cedula-itil": { label: "Cédula ITIL V.4",       hint: "Catálogo, SLAs y soporte",     tint: "tint--emerald" },
-    activos:       { label: "Constelación Activos",  hint: "14 activos NCh-ISO 27001",     tint: "tint--cyan" },
-    riesgos:       { label: "Centro de Riesgos",     hint: "Matriz CID y 9 IC críticas",   tint: "tint--rose" }
+    activos:             { label: "Constelación Activos",  hint: "14 activos NCh-ISO 27001",     tint: "tint--cyan" },
+    riesgos:             { label: "Centro de Riesgos",     hint: "Matriz CID y 9 IC críticas",   tint: "tint--rose" },
+    "bia-tactico":       { label: "BIA Táctico (3)",       hint: "Procesos • En desarrollo",     tint: "tint--ipn", locked: true },
+    "bia-operacional":   { label: "BIA Operacional (1)",   hint: "Servicio ID • En desarrollo",  tint: "tint--ipn", locked: true },
+    "plan-continuidad":  { label: "Plan de Continuidad",   hint: "BCP ISO 22301 • Próximo",      tint: "tint--ipn", locked: true }
   };
 
   function escapeHtml(str) {
@@ -76,7 +79,11 @@
       "caso-negocio": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
       "cedula-itil": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M9 15l2 2 4-4"/></svg>',
       activos: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg>',
-      riesgos: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>'
+      riesgos: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>',
+      "bia-tactico": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+      "bia-operacional": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+      "plan-continuidad": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
+      lock: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
     };
     return icons[name] || icons.inicio;
   }
@@ -116,7 +123,8 @@
     const groups = [
       { caption: "Estrategia y Visión", ids: ["inicio", "identidad", "bsc", "cascada", "mapa"] },
       { caption: "Operación del Servicio", ids: ["caso-negocio", "cedula-itil"] },
-      { caption: "Ciberseguridad ISO", ids: ["activos", "riesgos"] }
+      { caption: "Ciberseguridad ISO", ids: ["activos", "riesgos"] },
+      { caption: "Continuidad (Por Implementar)", ids: ["bia-tactico", "bia-operacional", "plan-continuidad"] }
     ];
 
     navEl.innerHTML = groups.map(g => {
@@ -124,13 +132,13 @@
         const meta = FRIENDLY_NAV[id];
         const isActive = state.currentModule === id;
         return `
-          <button class="dock-item ${isActive ? 'active' : ''}" data-nav="${id}" title="${escapeHtml(meta.label + ' — ' + meta.hint)}">
+          <button class="dock-item ${isActive ? 'active' : ''} ${meta.locked ? 'dock-item--locked' : ''}" data-nav="${id}" title="${escapeHtml(meta.label + ' — ' + meta.hint)}">
             <span class="dock-icon-bubble ${meta.tint}">${iconSvg(id)}</span>
             <span class="dock-item-copy">
               <span class="dock-item-title">${escapeHtml(meta.label)}</span>
               <span class="dock-item-hint">${escapeHtml(meta.hint)}</span>
             </span>
-            <span class="dock-active-dot"></span>
+            ${meta.locked ? `<span class="dock-lock-badge" title="Módulo en desarrollo">${iconSvg("lock")}</span>` : `<span class="dock-active-dot"></span>`}
           </button>
         `;
       }).join("");
@@ -186,8 +194,41 @@
     if (moduleId === "mapa") {
       requestAnimationFrame(drawStratMapArrows);
     }
-    requestAnimationFrame(() => justifyLongTexts());
+    requestAnimationFrame(() => {
+      justifyLongTexts();
+      triggerRevealAnimations();
+    });
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  let revealObserver = null;
+  function triggerRevealAnimations(root) {
+    const scope = root || document.querySelector(".view-section.active");
+    if (!scope) return;
+    const targets = scope.querySelectorAll(
+      ".bento-tile, .metric-ribbon__item, .syllabus-step, .team-member-card, .blueprint-card, .locked-stage-hero, .roadmap-milestone, .pipeline-step, .sla-dial, .stair-level, .clearance-band, .formula-card, .objective-card, .domain-card, .glossary-item"
+    );
+    if (!("IntersectionObserver" in window)) {
+      targets.forEach(t => t.classList.add("is-visible"));
+      return;
+    }
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+    }
+    targets.forEach((el, idx) => {
+      el.classList.add("anim-reveal");
+      el.style.transitionDelay = `${Math.min((idx % 6) * 55, 275)}ms`;
+      if (!el.classList.contains("is-visible")) {
+        revealObserver.observe(el);
+      }
+    });
   }
 
   function justifyLongTexts(root) {
@@ -255,10 +296,18 @@
                 <stop offset="65%" stop-color="var(--accent-secondary)" stop-opacity="0.12" />
                 <stop offset="100%" stop-color="var(--accent-primary)" stop-opacity="0" />
               </radialGradient>
-              <linearGradient id="heroShieldGrad" x1="176" y1="154" x2="224" y2="210" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#0ea5e9" />
-                <stop offset="55%" stop-color="#0284c7" />
-                <stop offset="100%" stop-color="#4f46e5" />
+              <linearGradient id="heroIpnGuinda" x1="8" y1="6" x2="36" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#9E2A5E" />
+                <stop offset="100%" stop-color="#6C1D45" />
+              </linearGradient>
+              <linearGradient id="heroEscomAzul" x1="30" y1="10" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0077B6" />
+                <stop offset="100%" stop-color="#00B4D8" />
+              </linearGradient>
+              <linearGradient id="heroShieldRim" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F472B6" />
+                <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#38BDF8" />
               </linearGradient>
             </defs>
             <circle class="orbit-core-pulse" cx="200" cy="200" r="175" fill="url(#coreGlow)" />
@@ -267,27 +316,29 @@
               <circle cx="200" cy="48" r="7" fill="var(--accent-primary)" />
               <circle cx="352" cy="200" r="7" fill="var(--accent-secondary)" />
               <circle cx="200" cy="352" r="7" fill="var(--accent-emerald)" />
-              <circle cx="48" cy="200" r="7" fill="var(--accent-rose)" />
+              <circle cx="48" cy="200" r="7" fill="#9E2A5E" />
             </g>
             <g class="orbit-ring-reverse">
               <circle cx="200" cy="200" r="108" fill="none" stroke="var(--accent-primary)" stroke-opacity="0.42" stroke-width="1.6" stroke-dasharray="28 14" />
-              <circle cx="200" cy="92" r="4.5" fill="var(--accent-secondary)" />
+              <circle cx="200" cy="92" r="4.5" fill="#9E2A5E" />
               <circle cx="200" cy="308" r="4.5" fill="var(--accent-primary)" />
             </g>
-            <circle cx="200" cy="200" r="64" fill="var(--bg-surface-solid)" stroke="var(--accent-primary)" stroke-width="2.5" />
+            <circle cx="200" cy="200" r="64" fill="var(--bg-surface-solid)" stroke="url(#heroShieldRim)" stroke-width="2.4" />
 
-            <!-- Emblema Oficial GobernanzA Inteligente centrado -->
+            <!-- Emblema Vectorial Oficial GobernanzA Inteligente (Contraste IPN Guinda × ESCOM Azul) -->
             <g transform="translate(174, 148) scale(0.82)">
-              <path d="M32 4.5C33.4 4.5 34.8 4.85 36.05 5.52L52.2 14.2C54.85 15.62 56.5 18.38 56.5 21.39V34.6C56.5 45.45 49.05 54.42 35.15 58.78C33.1 59.42 30.9 59.42 28.85 58.78C14.95 54.42 7.5 45.45 7.5 34.6V21.39C7.5 18.38 9.15 15.62 11.8 14.2L27.95 5.52C29.2 4.85 30.6 4.5 32 4.5Z" fill="url(#heroShieldGrad)" />
-              <path d="M32 9.2L50.8 19.3C51.6 19.73 52.1 20.56 52.1 21.46V34.2C52.1 42.8 46.2 50.1 34.1 54.15C32.73 54.6 31.27 54.6 29.9 54.15C17.8 50.1 11.9 42.8 11.9 34.2V21.46C11.9 20.56 12.4 19.73 13.2 19.3L32 9.2Z" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.2" />
-              <path d="M35.5 22.8C33.8 21.3 31.5 20.5 29 20.8C23.5 21.4 19.5 26.2 19.8 32C20.1 37.9 24.9 42.6 31 42.6C36.8 42.6 41.3 38.4 41.8 33H32.5" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-              <path d="M32 16.2L44.2 39.2" stroke="#67e8f9" stroke-width="2.4" stroke-linecap="round" />
-              <circle class="gi-logo-node--apex" cx="32" cy="16.2" r="3.1" fill="#ffffff" />
-              <circle cx="32" cy="33" r="2.6" fill="#67e8f9" />
-              <circle cx="44.2" cy="39.2" r="2.5" fill="#ffffff" />
+              <path d="M32 5.5L11 15.2V32.4C11 44.3 19.8 53.6 32 58V5.5Z" fill="url(#heroIpnGuinda)" />
+              <path d="M32 5.5L53 15.2V32.4C53 44.3 44.2 53.6 32 58V5.5Z" fill="url(#heroEscomAzul)" />
+              <path d="M32 5.5L53 15.2V32.4C53 44.3 44.2 53.6 32 58C19.8 53.6 11 44.3 11 32.4V15.2L32 5.5Z" fill="none" stroke="url(#heroShieldRim)" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M32 10.2L48.6 17.9V32.1C48.6 41.6 41.7 49.1 32 52.8C22.3 49.1 15.4 41.6 15.4 32.1V17.9L32 10.2Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1.1" stroke-linejoin="round" />
+              <path d="M35.2 22.8C33.5 21.3 31.3 20.6 28.9 20.9C23.7 21.6 20 26.2 20.3 31.8C20.6 37.5 25.1 41.9 30.9 41.9C36.4 41.9 40.7 37.9 41.2 32.8H32.5" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              <path d="M32 16.4L43.6 38.6" stroke="#7DD3FC" stroke-width="2.3" stroke-linecap="round" />
+              <circle class="gi-logo-node--apex" cx="32" cy="16.4" r="3" fill="#FFFFFF" stroke="#6C1D45" stroke-width="1" />
+              <circle cx="32" cy="32.8" r="2.5" fill="#7DD3FC" />
+              <circle cx="43.6" cy="38.6" r="2.4" fill="#FBCFE8" />
             </g>
-            <text x="200" y="217" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-display)" font-size="13.5" font-weight="700">GA • ID</text>
-            <text x="200" y="232" text-anchor="middle" fill="var(--accent-primary)" font-family="var(--font-mono)" font-size="9" font-weight="700">100% FASE 1-4</text>
+            <text x="200" y="217" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-display)" font-size="13.5" font-weight="600">GA • ID</text>
+            <text x="200" y="232" text-anchor="middle" fill="var(--accent-primary)" font-family="var(--font-mono)" font-size="9" font-weight="700">IPN • ESCOM</text>
 
             <!-- Etiquetas Orbitales Clicables -->
             <g class="orbit-pill-group" data-goto="cascada">
@@ -397,19 +448,46 @@
           </div>
           <div class="bento-cta" style="font-size:0.8rem; font-weight:700; color:var(--accent-primary); margin-top:12px;">Revisar servicio <span>→</span></div>
         </div>
+
+        <div class="bento-tile bento-span-4" data-goto="bia-tactico" style="border-style:dashed; border-color:rgba(158, 42, 94, 0.42);">
+          <div>
+            <span class="blueprint-card__lock">${iconSvg("lock")} En desarrollo</span>
+            <h3 style="font-family:var(--font-display); font-size:1.18rem; margin:10px 0 6px;">BIA Táctico (3 Procesos)</h3>
+            <p style="font-size:0.84rem; color:var(--text-secondary);">Espacio reservado para el Análisis de Impacto al Negocio táctico de los procesos clave.</p>
+          </div>
+          <div class="bento-cta" style="font-size:0.8rem; font-weight:700; color:#e879a8; margin-top:12px;">Ver estructura reservada <span>→</span></div>
+        </div>
+
+        <div class="bento-tile bento-span-4" data-goto="bia-operacional" style="border-style:dashed; border-color:rgba(0, 180, 216, 0.42);">
+          <div>
+            <span class="blueprint-card__lock">${iconSvg("lock")} En desarrollo</span>
+            <h3 style="font-family:var(--font-display); font-size:1.18rem; margin:10px 0 6px;">BIA Operacional (Servicio ID)</h3>
+            <p style="font-size:0.84rem; color:var(--text-secondary);">Espacio reservado para el BIA operacional del servicio integral GobernanzA Inteligente.</p>
+          </div>
+          <div class="bento-cta" style="font-size:0.8rem; font-weight:700; color:var(--accent-primary); margin-top:12px;">Ver estructura reservada <span>→</span></div>
+        </div>
+
+        <div class="bento-tile bento-span-4" data-goto="plan-continuidad" style="border-style:dashed; border-color:rgba(158, 42, 94, 0.42);">
+          <div>
+            <span class="blueprint-card__lock">${iconSvg("lock")} Por implementar</span>
+            <h3 style="font-family:var(--font-display); font-size:1.18rem; margin:10px 0 6px;">Plan de Continuidad (BCP)</h3>
+            <p style="font-size:0.84rem; color:var(--text-secondary);">Espacio reservado para estrategias ISO 22301, respuesta ante crisis y recuperación.</p>
+          </div>
+          <div class="bento-cta" style="font-size:0.8rem; font-weight:700; color:#e879a8; margin-top:12px;">Ver estructura reservada <span>→</span></div>
+        </div>
       </div>
 
       <!-- Franja Horizontal de Cobertura Curricular y Custodios -->
       <div style="margin-bottom:18px;">
-        <div class="eyebrow-tag">Alineación Académica Oficial (Alcance hasta Riesgos)</div>
-        <h2 style="font-family:var(--font-display); font-size:1.55rem;">Unidades Temáticas Cubiertas al 100%</h2>
+        <div class="eyebrow-tag">Alineación Académica Oficial • Proyecto Final ESCOM</div>
+        <h2 style="font-family:var(--font-display); font-size:1.55rem;">Unidades Temáticas y Fase de Continuidad</h2>
       </div>
       <div class="syllabus-timeline" style="margin-bottom:44px;">
         ${DATA.avanceTemario.map((u, idx) => `
-          <div class="syllabus-step">
+          <div class="syllabus-step ${u.enDesarrollo ? 'syllabus-step--pending' : ''}">
             <div class="syllabus-node">
               <span class="syllabus-num">0${idx + 1}</span>
-              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--accent-primary); font-weight:700;">${escapeHtml(u.horas)}</span>
+              <span style="font-family:var(--font-mono); font-size:0.72rem; color:${u.enDesarrollo ? '#e879a8' : 'var(--accent-primary)'}; font-weight:700;">${u.enDesarrollo ? '🔒 ' : ''}${escapeHtml(u.horas)}</span>
             </div>
             <div style="font-weight:800; font-size:0.92rem; margin:4px 0 6px;">${escapeHtml(u.nombre)}</div>
             <p style="font-size:0.79rem; color:var(--text-secondary);">${escapeHtml(u.entregables)}</p>
@@ -1872,6 +1950,210 @@
   }
 
   /* ------------------------------------------------------------------------
+     DISEÑOS 10, 11 Y 12: MÓDULOS EN DESARROLLO (BIA TÁCTICO, OPERACIONAL Y BCP)
+     ------------------------------------------------------------------------ */
+  function buildLockedEmblemSvg() {
+    return `
+      <svg width="54" height="54" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="lockIpnEscom" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#9E2A5E" />
+            <stop offset="50%" stop-color="#6C1D45" />
+            <stop offset="100%" stop-color="#00B4D8" />
+          </linearGradient>
+        </defs>
+        <path d="M21 29V21C21 14.92 25.92 10 32 10C38.08 10 43 14.92 43 21V29" stroke="#F472B6" stroke-width="3.6" stroke-linecap="round" />
+        <rect x="14" y="28" width="36" height="26" rx="7" fill="url(#lockIpnEscom)" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.6" />
+        <circle cx="32" cy="39" r="3.4" fill="#FFFFFF" />
+        <path d="M32 42.4V47.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" />
+      </svg>
+    `;
+  }
+
+  function renderBiaTactico() {
+    const el = document.getElementById("view-bia-tactico");
+    if (!el) return;
+    const tacticalProcesses = DATA.procesos.slice(0, 3);
+
+    el.innerHTML = `
+      <div class="eyebrow-tag">Sección 10 • Continuidad del Negocio (ISO 22301)</div>
+      <h1 class="display-heading">BIA Táctico <span class="gradient-span">(3 Procesos Críticos)</span></h1>
+
+      <div class="locked-stage-hero">
+        <div class="lock-emblem-box">${buildLockedEmblemSvg()}</div>
+        <div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <span class="blueprint-card__lock">${iconSvg("lock")} MÓDULO EN DESARROLLO • POR IMPLEMENTAR</span>
+            <span class="badge badge--info">Basado en Procesos del Servicio</span>
+          </div>
+          <h2 style="font-family:var(--font-display); font-size:1.45rem; margin-bottom:10px;">Espacio reservado para los 3 Análisis de Impacto al Negocio Tácticos</h2>
+          <p class="text-justify" style="font-size:0.93rem; color:var(--text-secondary); line-height:1.75;">
+            Esta sección integrará los 3 BIA Tácticos correspondientes a los procesos medulares de GobernanzA Inteligente, evaluando de forma cuantitativa el impacto financiero, operativo, reputacional y legal (LFPDPPP) ante interrupciones, así como la definición de los tiempos objetivo de recuperación (RTO), puntos objetivo de recuperación (RPO) y periodos máximos tolerables de interrupción (MTPD) por cada proceso.
+          </p>
+          <div class="dev-progress-bar" title="Estructura lista — contenido técnico en desarrollo">
+            <div class="dev-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:16px;">
+        <div class="eyebrow-tag">Arquitectura Preparada • 3 Ranuras de Procesos</div>
+        <h2 style="font-family:var(--font-display); font-size:1.45rem;">Procesos Base para el BIA Táctico</h2>
+      </div>
+
+      <div class="blueprint-grid">
+        ${tacticalProcesses.map((proc, idx) => `
+          <div class="blueprint-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+              <code class="mono-id">BIA-TAC-0${idx + 1} • ${escapeHtml(proc.id)}</code>
+              <span class="blueprint-card__lock">${iconSvg("lock")} Bloqueado</span>
+            </div>
+            <h3 style="font-family:var(--font-display); font-size:1.12rem; margin-bottom:8px;">${escapeHtml(proc.nombre)}</h3>
+            <p class="text-justify" style="font-size:0.84rem; color:var(--text-secondary);">${escapeHtml(proc.descripcion)}</p>
+            <div class="blueprint-placeholder-lines">
+              <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted);">PENDIENTE: MATRIZ DE IMPACTOS • RTO • RPO • MTPD • DEPENDENCIAS</div>
+              <div class="blueprint-skeleton" style="width:92%;"></div>
+              <div class="blueprint-skeleton" style="width:76%;"></div>
+              <div class="blueprint-skeleton" style="width:60%;"></div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function renderBiaOperacional() {
+    const el = document.getElementById("view-bia-operacional");
+    if (!el) return;
+
+    const slots = [
+      {
+        code: "OP-01 • UMBRALES",
+        title: "Métricas de Recuperación del Servicio (MTPD, RTO, RPO, MBCO)",
+        desc: "Espacio reservado para consolidar los tiempos máximos tolerables de interrupción y el objetivo mínimo de continuidad operativa del servicio integral de consultoría."
+      },
+      {
+        code: "OP-02 • ACTIVOS IC",
+        title: "Dependencia de Infraestructuras Críticas (9 IC)",
+        desc: "Vinculación directa con los 9 activos clasificados en Grados IV y V (GI_SW_03, GI_PER_07, GI_INF_09, GI_HW_04, etc.) que sostienen la operación del servicio ID."
+      },
+      {
+        code: "OP-03 • RECURSOS",
+        title: "Recursos Mínimos de Operación y Escenarios de Disrupción",
+        desc: "Definición de personal mínimo indispensable, estaciones alternas, bóveda cifrada de respaldo y proveedores críticos (UC-01 / UC-02) requeridos ante contingencia."
+      }
+    ];
+
+    el.innerHTML = `
+      <div class="eyebrow-tag">Sección 11 • Continuidad del Servicio (ISO 22301)</div>
+      <h1 class="display-heading">BIA Operacional <span class="gradient-span">(Servicio Clave ID)</span></h1>
+
+      <div class="locked-stage-hero">
+        <div class="lock-emblem-box">${buildLockedEmblemSvg()}</div>
+        <div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <span class="blueprint-card__lock">${iconSvg("lock")} MÓDULO EN DESARROLLO • POR IMPLEMENTAR</span>
+            <span class="badge badge--info">Servicio: ${escapeHtml(DATA.cedulaITIL.identificacion.idServicio)}</span>
+          </div>
+          <h2 style="font-family:var(--font-display); font-size:1.45rem; margin-bottom:10px;">Espacio reservado para el BIA Operacional del Servicio Integral</h2>
+          <p class="text-justify" style="font-size:0.93rem; color:var(--text-secondary); line-height:1.75;">
+            A diferencia del BIA Táctico enfocado en los procesos internos, este módulo integrará el Análisis de Impacto al Negocio Operacional orientado de extremo a extremo al servicio “Consultoría de Ciberseguridad GobernanzA Inteligente” (Clave ID). Aquí se documentará la degradación operativa del servicio frente a incidentes mayores, el cumplimiento de acuerdos SLA (99.9%) y la priorización de restablecimiento ante el cliente.
+          </p>
+          <div class="dev-progress-bar" title="Estructura lista — contenido técnico en desarrollo">
+            <div class="dev-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="blueprint-grid">
+        ${slots.map(s => `
+          <div class="blueprint-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+              <code class="mono-id">${escapeHtml(s.code)}</code>
+              <span class="blueprint-card__lock">${iconSvg("lock")} Bloqueado</span>
+            </div>
+            <h3 style="font-family:var(--font-display); font-size:1.12rem; margin-bottom:8px;">${escapeHtml(s.title)}</h3>
+            <p class="text-justify" style="font-size:0.84rem; color:var(--text-secondary);">${escapeHtml(s.desc)}</p>
+            <div class="blueprint-placeholder-lines">
+              <div class="blueprint-skeleton" style="width:94%;"></div>
+              <div class="blueprint-skeleton" style="width:78%;"></div>
+              <div class="blueprint-skeleton" style="width:55%;"></div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function renderPlanContinuidad() {
+    const el = document.getElementById("view-plan-continuidad");
+    if (!el) return;
+
+    const phases = [
+      {
+        code: "BCP-01 • GOBIERNO",
+        title: "Comité de Crisis, Roles y Árbol de Escalación",
+        desc: "Designación de responsables de activación, comunicación con clientes corporativos, asesoría legal LFPDPPP y coordinación operativa del equipo de 3 consultores."
+      },
+      {
+        code: "BCP-02 • ESTRATEGIAS",
+        title: "Estrategias de Continuidad y Recuperación (DRP)",
+        desc: "Planes de respaldo cifrado fuera de línea (GI_HW_14), operación alterna ante caída de nube (GI_SW_03) y sustitución cruzada ante indisponibilidad de especialistas."
+      },
+      {
+        code: "BCP-03 • RESPUESTA",
+        title: "Procedimientos de Activación, Contención y Retorno",
+        desc: "Guías paso a paso para declarar contingencia, operar en modo degradado controlado, restaurar la infraestructura crítica y validar integridad antes de volver a producción."
+      },
+      {
+        code: "BCP-04 • PRUEBAS",
+        title: "Programa de Simulacros, Auditoría y Mejora Continua",
+        desc: "Calendario de pruebas de escritorio y recuperación técnica, métricas de eficacia y actualización periódica conforme a ISO 22301 y COBIT 2019 (DSS04)."
+      }
+    ];
+
+    el.innerHTML = `
+      <div class="eyebrow-tag">Sección 12 • Resiliencia Organizacional (ISO 22301 / COBIT DSS04)</div>
+      <h1 class="display-heading">Plan de <span class="gradient-span">Continuidad del Negocio (BCP)</span></h1>
+
+      <div class="locked-stage-hero">
+        <div class="lock-emblem-box">${buildLockedEmblemSvg()}</div>
+        <div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <span class="blueprint-card__lock">${iconSvg("lock")} MÓDULO EN DESARROLLO • POR IMPLEMENTAR</span>
+            <span class="badge badge--info">Cierre del Proyecto Final ESCOM</span>
+          </div>
+          <h2 style="font-family:var(--font-display); font-size:1.45rem; margin-bottom:10px;">Espacio reservado para el Plan de Continuidad y Recuperación</h2>
+          <p class="text-justify" style="font-size:0.93rem; color:var(--text-secondary); line-height:1.75;">
+            Este bloque consolidará el Plan de Continuidad del Negocio (BCP) de GobernanzA Inteligente a partir de los resultados obtenidos en la Matriz de Riesgos, las 9 Infraestructuras Críticas, los 3 BIA Tácticos y el BIA Operacional del servicio. Su propósito será garantizar la resiliencia operativa y la entrega oportuna de los compromisos consultivos incluso frente a incidentes disruptivos severos.
+          </p>
+          <div class="dev-progress-bar" title="Estructura lista — contenido técnico en desarrollo">
+            <div class="dev-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="blueprint-grid">
+        ${phases.map(p => `
+          <div class="blueprint-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+              <code class="mono-id">${escapeHtml(p.code)}</code>
+              <span class="blueprint-card__lock">${iconSvg("lock")} Por implementar</span>
+            </div>
+            <h3 style="font-family:var(--font-display); font-size:1.12rem; margin-bottom:8px;">${escapeHtml(p.title)}</h3>
+            <p class="text-justify" style="font-size:0.84rem; color:var(--text-secondary);">${escapeHtml(p.desc)}</p>
+            <div class="blueprint-placeholder-lines">
+              <div class="blueprint-skeleton" style="width:90%;"></div>
+              <div class="blueprint-skeleton" style="width:74%;"></div>
+              <div class="blueprint-skeleton" style="width:58%;"></div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  /* ------------------------------------------------------------------------
      INICIALIZACIÓN
      ------------------------------------------------------------------------ */
   function init() {
@@ -1887,6 +2169,9 @@
     renderCedulaITIL();
     renderActivos();
     renderRiesgos();
+    renderBiaTactico();
+    renderBiaOperacional();
+    renderPlanContinuidad();
 
     const initialHash = (window.location.hash || "").replace("#", "");
     navigateTo(initialHash || "inicio", false);

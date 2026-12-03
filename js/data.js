@@ -112,6 +112,33 @@ window.PROJECT_DATA = {
       subtitulo: "Valoración CID, Vulnerabilidades, Amenazas, Riesgo Residual y 9 IC (IV–V)",
       badge: "9 IC",
       unidad: "Unidad V • Práctica 8"
+    },
+    {
+      id: "bia-tactico",
+      num: "10",
+      titulo: "BIA Táctico (3 Procesos)",
+      subtitulo: "Análisis de Impacto al Negocio táctico basado en procesos críticos (En desarrollo)",
+      badge: "Próximo",
+      unidad: "Continuidad • ISO 22301",
+      enDesarrollo: true
+    },
+    {
+      id: "bia-operacional",
+      num: "11",
+      titulo: "BIA Operacional (Servicio)",
+      subtitulo: "Análisis de Impacto al Negocio operacional del servicio clave ID (En desarrollo)",
+      badge: "Próximo",
+      unidad: "Continuidad • ISO 22301",
+      enDesarrollo: true
+    },
+    {
+      id: "plan-continuidad",
+      num: "12",
+      titulo: "Plan de Continuidad (BCP)",
+      subtitulo: "Estrategias de recuperación, respuesta ante incidentes y pruebas ISO 22301 (En desarrollo)",
+      badge: "Próximo",
+      unidad: "Continuidad • ISO 22301",
+      enDesarrollo: true
     }
   ],
 
@@ -156,6 +183,15 @@ window.PROJECT_DATA = {
       entregables: "Matriz CID, Análisis de Vulnerabilidades y Amenazas, Riesgo Residual y Matriz de Infraestructuras Críticas",
       horas: "9T / 4P",
       progreso: 100
+    },
+    {
+      unidad: "Fase Final • ISO 22301",
+      nombre: "Continuidad del Negocio (BIA Táctico, Operacional y BCP)",
+      temas: "Análisis de Impacto al Negocio (BIA Táctico en procesos y BIA Operacional del servicio) y Plan de Continuidad",
+      entregables: "BIA Táctico (3 procesos), BIA Operacional del servicio ID y Plan de Continuidad — En desarrollo",
+      horas: "En progreso",
+      progreso: 0,
+      enDesarrollo: true
     }
   ],
 
