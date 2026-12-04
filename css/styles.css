@@ -2633,6 +2633,373 @@ code.mono-id[data-open-asset]:hover {
 }
 
 /* --------------------------------------------------------------------------
+   SECCIONES FINALES ISO 22301 (BIA TÁCTICO, BIA OPERACIONAL, BCP) Y ACERCA DE
+   -------------------------------------------------------------------------- */
+.dock-team--clickable {
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+.dock-team--clickable:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.about-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(158, 42, 94, 0.42);
+  background: linear-gradient(135deg, rgba(108, 29, 69, 0.2), rgba(0, 119, 182, 0.18));
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+}
+[data-theme="light"] .about-trigger-btn {
+  background: linear-gradient(135deg, rgba(108, 29, 69, 0.09), rgba(0, 119, 182, 0.09));
+  border-color: rgba(108, 29, 69, 0.34);
+  color: #6c1d45;
+}
+.about-trigger-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+  box-shadow: 0 6px 18px rgba(108, 29, 69, 0.22);
+}
+
+.about-modal-panel {
+  max-width: 880px;
+}
+
+.about-prof-card {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 20px 24px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(108, 29, 69, 0.18), rgba(0, 119, 182, 0.14));
+  border: 1px solid rgba(158, 42, 94, 0.38);
+  margin-bottom: 22px;
+}
+[data-theme="light"] .about-prof-card {
+  background: linear-gradient(135deg, rgba(108, 29, 69, 0.07), rgba(0, 119, 182, 0.07));
+}
+
+.about-prof-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #9e2a5e, #6c1d45);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(108, 29, 69, 0.35);
+}
+
+.about-team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.about-member-card {
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--accent-primary);
+  transition: transform 220ms ease, border-color 200ms ease;
+}
+.about-member-card:nth-child(2) { border-top-color: var(--accent-secondary); }
+.about-member-card:nth-child(3) { border-top-color: var(--accent-emerald); }
+.about-member-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-primary);
+}
+
+/* BIA Táctico: Heatmap temporal 9x11, Flujo de Interdependencias y Gráfica RTO/MTPoD */
+.bia-proc-selector {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 22px 0 26px;
+}
+
+.bia-proc-btn {
+  padding: 15px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bia-proc-btn:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+.bia-proc-btn.active {
+  background: var(--bg-surface-solid);
+  color: var(--text-primary);
+  border-color: var(--accent-primary);
+  border-width: 2px;
+  box-shadow: var(--shadow-soft);
+}
+
+.bia-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.bia-kpi-box {
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--accent-primary);
+}
+
+.bia-heatmap-table th,
+.bia-heatmap-table td {
+  padding: 9px 7px;
+  text-align: center;
+  font-size: 0.74rem;
+}
+.bia-heatmap-table td:first-child,
+.bia-heatmap-table th:first-child {
+  text-align: left;
+  min-width: 190px;
+  font-weight: 700;
+  padding-left: 14px;
+}
+
+.bia-cell--N {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+.bia-cell--B {
+  background: var(--status-low-bg);
+  color: var(--status-low);
+  font-family: var(--font-mono);
+  font-weight: 800;
+}
+.bia-cell--M {
+  background: var(--status-medium-bg);
+  color: var(--status-medium);
+  font-family: var(--font-mono);
+  font-weight: 800;
+}
+.bia-cell--A {
+  background: var(--status-critical-bg);
+  color: var(--status-critical);
+  font-family: var(--font-mono);
+  font-weight: 800;
+}
+
+.bia-flow-diagram {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 14px;
+  align-items: stretch;
+  margin: 22px 0 34px;
+}
+
+.bia-flow-col {
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.bia-flow-col--center {
+  background: var(--bg-banner);
+  border-color: var(--border-accent);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.bia-flow-arrow {
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+}
+
+/* BIA Operacional: Gráfica Donut + Barras Apiladas + Tarjetas RPO */
+.op-charts-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.op-chart-card {
+  padding: 26px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.rpo-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin: 18px 0 34px;
+}
+
+.rpo-card {
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-primary);
+  transition: transform 240ms ease, box-shadow 220ms ease;
+}
+.rpo-card--critical { border-left-color: var(--status-critical); }
+.rpo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* BCP: Fases de Contingencia, Regla 3-2-1-1-0 y Green IT */
+.bcp-phases-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 18px 0 34px;
+}
+
+.bcp-phase-card {
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--accent-primary);
+  transition: transform 240ms ease, box-shadow 220ms ease;
+}
+.bcp-phase-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-soft);
+}
+
+.rule-32110-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin: 18px 0 32px;
+}
+
+.rule-digit-card {
+  padding: 20px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 220ms ease;
+}
+.rule-digit-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-soft);
+}
+
+.rule-digit-num {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--ipn-guinda-bright), var(--escom-azul-bright));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 8px;
+}
+
+.comm-protocol-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 18px 0 32px;
+}
+
+.greenit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 18px 0 32px;
+}
+
+.greenit-card {
+  padding: 20px 22px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, var(--status-low-bg), var(--bg-surface) 75%);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-emerald);
+}
+
+@media (max-width: 1180px) {
+  .bia-proc-selector,
+  .bia-kpi-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .op-charts-grid,
+  .bcp-phases-grid,
+  .comm-protocol-strip,
+  .greenit-grid {
+    grid-template-columns: 1fr;
+  }
+  .rule-32110-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .bia-flow-diagram {
+    grid-template-columns: 1fr;
+  }
+  .bia-flow-arrow {
+    transform: rotate(90deg);
+    padding: 4px 0;
+  }
+}
+
+@media (max-width: 920px) {
+  .bia-proc-selector,
+  .bia-kpi-strip,
+  .rule-32110-strip {
+    grid-template-columns: 1fr;
+  }
+  .about-prof-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .about-trigger-btn span {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
    RESPONSIVE BREAKPOINTS
    -------------------------------------------------------------------------- */
 @media (max-width: 1180px) {

@@ -26,23 +26,27 @@
     assetOwner: "ALL",
     riskTab: "matriz-cid",
     riskFilterNivel: "ALL",
-    sim: { c: 5, i: 4, d: 5, sev: 3, exp: 3, cap: 3, mot: 3, prob: 1 }
+    sim: { c: 5, i: 4, d: 5, sev: 3, exp: 3, cap: 3, mot: 3, prob: 1 },
+    biaTacticoIdx: 0,
+    biaOpCat: "ALL",
+    biaOpPrio: "ALL",
+    bcpTab: "gobierno"
   };
 
   /* Metadatos amigables para la barra lateral (colores suaves y textos cercanos) */
   const FRIENDLY_NAV = {
-    inicio:        { label: "Inicio",                hint: "Panorama y avance global",     tint: "tint--cyan" },
-    identidad:     { label: "Nuestra Esencia",       hint: "Manifiesto, misión y alcance", tint: "tint--violet" },
-    bsc:           { label: "Puente Estratégico",    hint: "Balanced Scorecard y TI",      tint: "tint--emerald" },
-    cascada:       { label: "Cascada COBIT",         hint: "20 metas × 19 objetivos",      tint: "tint--sky" },
-    mapa:          { label: "Mapa Causa-Efecto",     hint: "Flujos vivos de valor",        tint: "tint--indigo" },
-    "caso-negocio":{ label: "Caso de Negocio",       hint: "Ruta 15 sem. y finanzas",      tint: "tint--amber" },
-    "cedula-itil": { label: "Cédula ITIL V.4",       hint: "Catálogo, SLAs y soporte",     tint: "tint--emerald" },
+    inicio:              { label: "Inicio",                hint: "Panorama y avance global",     tint: "tint--cyan" },
+    identidad:           { label: "Nuestra Esencia",       hint: "Manifiesto, misión y alcance", tint: "tint--violet" },
+    bsc:                 { label: "Puente Estratégico",    hint: "Balanced Scorecard y TI",      tint: "tint--emerald" },
+    cascada:             { label: "Cascada COBIT",         hint: "20 metas × 19 objetivos",      tint: "tint--sky" },
+    mapa:                { label: "Mapa Causa-Efecto",     hint: "Flujos vivos de valor",        tint: "tint--indigo" },
+    "caso-negocio":      { label: "Caso de Negocio",       hint: "Ruta 15 sem. y finanzas",      tint: "tint--amber" },
+    "cedula-itil":       { label: "Cédula ITIL V.4",       hint: "Catálogo, SLAs y soporte",     tint: "tint--emerald" },
     activos:             { label: "Constelación Activos",  hint: "14 activos NCh-ISO 27001",     tint: "tint--cyan" },
     riesgos:             { label: "Centro de Riesgos",     hint: "Matriz CID y 9 IC críticas",   tint: "tint--rose" },
-    "bia-tactico":       { label: "BIA Táctico (3)",       hint: "Procesos • En desarrollo",     tint: "tint--ipn", locked: true },
-    "bia-operacional":   { label: "BIA Operacional (1)",   hint: "Servicio ID • En desarrollo",  tint: "tint--ipn", locked: true },
-    "plan-continuidad":  { label: "Plan de Continuidad",   hint: "BCP ISO 22301 • Próximo",      tint: "tint--ipn", locked: true }
+    "bia-tactico":       { label: "BIA Táctico (4)",       hint: "Impactos, MTPoD, RTO y MBCO",  tint: "tint--ipn" },
+    "bia-operacional":   { label: "BIA Operacional",       hint: "31 recursos críticos y RPO",   tint: "tint--sky" },
+    "plan-continuidad":  { label: "Plan de Continuidad",   hint: "BCP, 3-2-1-1-0 y Green IT",    tint: "tint--emerald" }
   };
 
   function escapeHtml(str) {
@@ -124,7 +128,7 @@
       { caption: "Estrategia y Visión", ids: ["inicio", "identidad", "bsc", "cascada", "mapa"] },
       { caption: "Operación del Servicio", ids: ["caso-negocio", "cedula-itil"] },
       { caption: "Ciberseguridad ISO", ids: ["activos", "riesgos"] },
-      { caption: "Continuidad (Por Implementar)", ids: ["bia-tactico", "bia-operacional", "plan-continuidad"] }
+      { caption: "Continuidad ISO 22301", ids: ["bia-tactico", "bia-operacional", "plan-continuidad"] }
     ];
 
     navEl.innerHTML = groups.map(g => {
@@ -206,7 +210,7 @@
     const scope = root || document.querySelector(".view-section.active");
     if (!scope) return;
     const targets = scope.querySelectorAll(
-      ".bento-tile, .metric-ribbon__item, .syllabus-step, .team-member-card, .blueprint-card, .locked-stage-hero, .roadmap-milestone, .pipeline-step, .sla-dial, .stair-level, .clearance-band, .formula-card, .objective-card, .domain-card, .glossary-item"
+      ".bento-tile, .metric-ribbon__item, .syllabus-step, .team-member-card, .roadmap-milestone, .pipeline-step, .sla-dial, .stair-level, .clearance-band, .formula-card, .objective-card, .domain-card, .glossary-item, .op-chart-card, .rpo-card, .bcp-phase-card, .rule-digit-card, .greenit-card, .bia-kpi-box"
     );
     if (!("IntersectionObserver" in window)) {
       targets.forEach(t => t.classList.add("is-visible"));
@@ -449,45 +453,45 @@
           <div class="bento-cta" style="font-size:0.8rem; font-weight:700; color:var(--accent-primary); margin-top:12px;">Revisar servicio <span>→</span></div>
         </div>
 
-        <div class="bento-tile bento-span-4" data-goto="bia-tactico" style="border-style:dashed; border-color:rgba(158, 42, 94, 0.42);">
+        <div class="bento-tile bento-span-4" data-goto="bia-tactico">
           <div>
-            <span class="blueprint-card__lock">${iconSvg("lock")} En desarrollo</span>
-            <h3 style="font-family:var(--font-display); font-size:1.18rem; margin:10px 0 6px;">BIA Táctico (3 Procesos)</h3>
-            <p style="font-size:0.84rem; color:var(--text-secondary);">Espacio reservado para el Análisis de Impacto al Negocio táctico de los procesos clave.</p>
+            <span class="badge badge--purple">Práctica 9 • ISO 22301</span>
+            <h3 style="font-family:var(--font-display); font-size:1.18rem; margin:10px 0 6px;">BIA Táctico (4 Procesos)</h3>
+            <p style="font-size:0.84rem; color:var(--text-secondary);">Mapas de calor temporales 9×11, ventanas MTPoD/RTO, MBCO (70%–80%) e interdependencias.</p>
           </div>
-          <div class="bento-cta" style="font-size:0.8rem; font-weight:700; color:#e879a8; margin-top:12px;">Ver estructura reservada <span>→</span></div>
+          <div class="bento-cta" style="font-size:0.8rem; font-weight:700; color:var(--accent-primary); margin-top:12px;">Explorar BIA Táctico <span>→</span></div>
         </div>
 
-        <div class="bento-tile bento-span-4" data-goto="bia-operacional" style="border-style:dashed; border-color:rgba(0, 180, 216, 0.42);">
+        <div class="bento-tile bento-span-4" data-goto="bia-operacional">
           <div>
-            <span class="blueprint-card__lock">${iconSvg("lock")} En desarrollo</span>
+            <span class="badge badge--info">31 Recursos • RPO 4h / 24h</span>
             <h3 style="font-family:var(--font-display); font-size:1.18rem; margin:10px 0 6px;">BIA Operacional (Servicio ID)</h3>
-            <p style="font-size:0.84rem; color:var(--text-secondary);">Espacio reservado para el BIA operacional del servicio integral GobernanzA Inteligente.</p>
+            <p style="font-size:0.84rem; color:var(--text-secondary);">Priorización de 31 recursos críticos en 8 categorías operacionales y matriz de respaldos RPO.</p>
           </div>
-          <div class="bento-cta" style="font-size:0.8rem; font-weight:700; color:var(--accent-primary); margin-top:12px;">Ver estructura reservada <span>→</span></div>
+          <div class="bento-cta" style="font-size:0.8rem; font-weight:700; color:var(--accent-primary); margin-top:12px;">Ver recursos y RPO <span>→</span></div>
         </div>
 
-        <div class="bento-tile bento-span-4" data-goto="plan-continuidad" style="border-style:dashed; border-color:rgba(158, 42, 94, 0.42);">
+        <div class="bento-tile bento-span-4" data-goto="plan-continuidad">
           <div>
-            <span class="blueprint-card__lock">${iconSvg("lock")} Por implementar</span>
+            <span class="badge badge--low">Práctica 10 • BCP & Green IT</span>
             <h3 style="font-family:var(--font-display); font-size:1.18rem; margin:10px 0 6px;">Plan de Continuidad (BCP)</h3>
-            <p style="font-size:0.84rem; color:var(--text-secondary);">Espacio reservado para estrategias ISO 22301, respuesta ante crisis y recuperación.</p>
+            <p style="font-size:0.84rem; color:var(--text-secondary);">Comité CCN, 5 escenarios críticos, 4 fases operativas, Regla 3-2-1-1-0, Green IT y simulacros.</p>
           </div>
-          <div class="bento-cta" style="font-size:0.8rem; font-weight:700; color:#e879a8; margin-top:12px;">Ver estructura reservada <span>→</span></div>
+          <div class="bento-cta" style="font-size:0.8rem; font-weight:700; color:var(--accent-primary); margin-top:12px;">Abrir Plan BCP <span>→</span></div>
         </div>
       </div>
 
       <!-- Franja Horizontal de Cobertura Curricular y Custodios -->
       <div style="margin-bottom:18px;">
-        <div class="eyebrow-tag">Alineación Académica Oficial • Proyecto Final ESCOM</div>
-        <h2 style="font-family:var(--font-display); font-size:1.55rem;">Unidades Temáticas y Fase de Continuidad</h2>
+        <div class="eyebrow-tag">Alineación Académica Oficial • Proyecto Final ESCOM (100% Completo)</div>
+        <h2 style="font-family:var(--font-display); font-size:1.55rem;">Unidades Temáticas y Fase de Continuidad Cubiertas al 100%</h2>
       </div>
       <div class="syllabus-timeline" style="margin-bottom:44px;">
         ${DATA.avanceTemario.map((u, idx) => `
-          <div class="syllabus-step ${u.enDesarrollo ? 'syllabus-step--pending' : ''}">
+          <div class="syllabus-step">
             <div class="syllabus-node">
               <span class="syllabus-num">0${idx + 1}</span>
-              <span style="font-family:var(--font-mono); font-size:0.72rem; color:${u.enDesarrollo ? '#e879a8' : 'var(--accent-primary)'}; font-weight:700;">${u.enDesarrollo ? '🔒 ' : ''}${escapeHtml(u.horas)}</span>
+              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--accent-primary); font-weight:700;">${escapeHtml(u.horas)}</span>
             </div>
             <div style="font-weight:800; font-size:0.92rem; margin:4px 0 6px;">${escapeHtml(u.nombre)}</div>
             <p style="font-size:0.79rem; color:var(--text-secondary);">${escapeHtml(u.entregables)}</p>
@@ -1950,207 +1954,761 @@
   }
 
   /* ------------------------------------------------------------------------
-     DISEÑOS 10, 11 Y 12: MÓDULOS EN DESARROLLO (BIA TÁCTICO, OPERACIONAL Y BCP)
+     DISEÑO 10: BIA TÁCTICO — MAPA DE CALOR 9×11, GRÁFICA RTO/MTPoD Y FLUJOS
      ------------------------------------------------------------------------ */
-  function buildLockedEmblemSvg() {
-    return `
-      <svg width="54" height="54" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="lockIpnEscom" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#9E2A5E" />
-            <stop offset="50%" stop-color="#6C1D45" />
-            <stop offset="100%" stop-color="#00B4D8" />
-          </linearGradient>
-        </defs>
-        <path d="M21 29V21C21 14.92 25.92 10 32 10C38.08 10 43 14.92 43 21V29" stroke="#F472B6" stroke-width="3.6" stroke-linecap="round" />
-        <rect x="14" y="28" width="36" height="26" rx="7" fill="url(#lockIpnEscom)" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.6" />
-        <circle cx="32" cy="39" r="3.4" fill="#FFFFFF" />
-        <path d="M32 42.4V47.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" />
-      </svg>
-    `;
-  }
-
   function renderBiaTactico() {
     const el = document.getElementById("view-bia-tactico");
     if (!el) return;
-    const tacticalProcesses = DATA.procesos.slice(0, 3);
+    const bt = DATA.biaTactico;
+    const proc = bt.procesosBIA[state.biaTacticoIdx] || bt.procesosBIA[0];
 
     el.innerHTML = `
-      <div class="eyebrow-tag">Sección 10 • Continuidad del Negocio (ISO 22301)</div>
-      <h1 class="display-heading">BIA Táctico <span class="gradient-span">(3 Procesos Críticos)</span></h1>
+      <div class="eyebrow-tag">Práctica 9 • ${escapeHtml(bt.metaDoc.norma)}</div>
+      <h1 class="display-heading">Análisis de Impacto al Negocio <span class="gradient-span">(BIA Táctico)</span></h1>
 
-      <div class="locked-stage-hero">
-        <div class="lock-emblem-box">${buildLockedEmblemSvg()}</div>
+      <div class="doc-masthead">
         <div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <span class="blueprint-card__lock">${iconSvg("lock")} MÓDULO EN DESARROLLO • POR IMPLEMENTAR</span>
-            <span class="badge badge--info">Basado en Procesos del Servicio</span>
-          </div>
-          <h2 style="font-family:var(--font-display); font-size:1.45rem; margin-bottom:10px;">Espacio reservado para los 3 Análisis de Impacto al Negocio Tácticos</h2>
-          <p class="text-justify" style="font-size:0.93rem; color:var(--text-secondary); line-height:1.75;">
-            Esta sección integrará los 3 BIA Tácticos correspondientes a los procesos medulares de GobernanzA Inteligente, evaluando de forma cuantitativa el impacto financiero, operativo, reputacional y legal (LFPDPPP) ante interrupciones, así como la definición de los tiempos objetivo de recuperación (RTO), puntos objetivo de recuperación (RPO) y periodos máximos tolerables de interrupción (MTPD) por cada proceso.
+          <span class="badge badge--info">Fecha: ${escapeHtml(bt.metaDoc.fecha)} • Versión ${escapeHtml(bt.metaDoc.version)}</span>
+          <h2 style="font-family:var(--font-display); font-size:1.38rem; margin-top:8px;">Evaluación Táctica de los 4 Procesos del Servicio</h2>
+          <p style="font-size:0.84rem; color:var(--text-secondary); margin-top:4px;">
+            Elaboró: ${escapeHtml(bt.metaDoc.elaboro)} • Revisó: ${escapeHtml(bt.metaDoc.reviso)} • Autorizó: ${escapeHtml(bt.metaDoc.autorizo)}
           </p>
-          <div class="dev-progress-bar" title="Estructura lista — contenido técnico en desarrollo">
-            <div class="dev-progress-fill"></div>
-          </div>
+        </div>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <span class="badge badge--purple">4 Procesos Evaluados</span>
+          <span class="badge badge--low">ISO 22301:2019 (8.2.2)</span>
         </div>
       </div>
 
-      <div style="margin-bottom:16px;">
-        <div class="eyebrow-tag">Arquitectura Preparada • 3 Ranuras de Procesos</div>
-        <h2 style="font-family:var(--font-display); font-size:1.45rem;">Procesos Base para el BIA Táctico</h2>
+      <!-- Introducción y Objetivo completos -->
+      <div class="manifesto-banner" style="margin-bottom:32px;">
+        <div>
+          <div class="eyebrow-tag">1. Introducción</div>
+          <h2 style="font-family:var(--font-display); font-size:1.35rem; margin-bottom:10px;">Alcance del BIA Táctico</h2>
+          ${bt.introduccion.map(p => `<p class="text-justify" style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:10px;">${escapeHtml(p)}</p>`).join("")}
+        </div>
+        <div class="manifesto-divider"></div>
+        <div>
+          <div class="eyebrow-tag">2. Objetivo</div>
+          <h2 style="font-family:var(--font-display); font-size:1.35rem; margin-bottom:10px;">Propósito de Continuidad</h2>
+          <p class="text-justify" style="font-size:0.9rem; color:var(--text-secondary);">${escapeHtml(bt.objetivo)}</p>
+        </div>
       </div>
 
-      <div class="blueprint-grid">
-        ${tacticalProcesses.map((proc, idx) => `
-          <div class="blueprint-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
-              <code class="mono-id">BIA-TAC-0${idx + 1} • ${escapeHtml(proc.id)}</code>
-              <span class="blueprint-card__lock">${iconSvg("lock")} Bloqueado</span>
-            </div>
-            <h3 style="font-family:var(--font-display); font-size:1.12rem; margin-bottom:8px;">${escapeHtml(proc.nombre)}</h3>
-            <p class="text-justify" style="font-size:0.84rem; color:var(--text-secondary);">${escapeHtml(proc.descripcion)}</p>
-            <div class="blueprint-placeholder-lines">
-              <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted);">PENDIENTE: MATRIZ DE IMPACTOS • RTO • RPO • MTPD • DEPENDENCIAS</div>
-              <div class="blueprint-skeleton" style="width:92%;"></div>
-              <div class="blueprint-skeleton" style="width:76%;"></div>
-              <div class="blueprint-skeleton" style="width:60%;"></div>
-            </div>
+      <!-- Gráfica Comparativa de Ventanas de Recuperación (RTO vs MTPoD) y MBCO -->
+      <div class="op-chart-card" style="margin-bottom:30px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px;">
+          <div>
+            <div class="eyebrow-tag" style="margin-bottom:4px;">Gráfica Comparativa de Resiliencia</div>
+            <h2 style="font-family:var(--font-display); font-size:1.3rem;">Ventanas RTO vs. MTPoD (Horas) y Nivel Mínimo MBCO (%)</h2>
           </div>
+          <div style="display:flex; gap:14px; font-size:0.76rem; font-family:var(--font-mono);">
+            <span style="color:var(--accent-primary);">■ RTO Objetivo</span>
+            <span style="color:#e879a8;">■ MTPoD / MAO</span>
+            <span style="color:var(--accent-emerald);">● MBCO %</span>
+          </div>
+        </div>
+        <div style="display:grid; gap:14px;">
+          ${bt.procesosBIA.map((p, idx) => {
+            const rtoPct = Math.round((p.rtoHoras / 48) * 100);
+            const mtpodPct = Math.round((p.mtpodHoras / 48) * 100);
+            return `
+              <div style="display:grid; grid-template-columns: 160px 1fr 120px; gap:14px; align-items:center; cursor:pointer; padding:6px 10px; border-radius:12px; ${idx === state.biaTacticoIdx ? 'background:var(--bg-subtle); border:1px solid var(--border-accent);' : ''}" data-bia-proc="${idx}">
+                <div>
+                  <code class="mono-id">${p.id}</code>
+                  <div style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(p.num)}</div>
+                </div>
+                <div style="display:grid; gap:6px;">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <div style="flex:1; height:10px; border-radius:999px; background:var(--bg-elevated); overflow:hidden;">
+                      <div class="risk-bar-fill" style="width:${rtoPct}%; background:var(--accent-primary);"></div>
+                    </div>
+                    <span style="font-family:var(--font-mono); font-size:0.72rem; width:56px;">RTO ${p.rtoHoras}h</span>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <div style="flex:1; height:10px; border-radius:999px; background:var(--bg-elevated); overflow:hidden;">
+                      <div class="risk-bar-fill" style="width:${mtpodPct}%; background:linear-gradient(90deg, #9e2a5e, #e879a8);"></div>
+                    </div>
+                    <span style="font-family:var(--font-mono); font-size:0.72rem; width:56px;">MAO ${p.mtpodHoras}h</span>
+                  </div>
+                </div>
+                <div style="text-align:right;">
+                  <span class="badge badge--low">MBCO ${p.mbcoPct}%</span>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <!-- Selector Interactivo de Proceso -->
+      <div class="eyebrow-tag">3. Procedimiento • Inspección Detallada por Proceso</div>
+      <div class="bia-proc-selector">
+        ${bt.procesosBIA.map((p, i) => `
+          <button type="button" class="bia-proc-btn ${state.biaTacticoIdx === i ? 'active' : ''}" data-bia-proc="${i}">
+            <div style="font-family:var(--font-mono); font-size:0.71rem; color:var(--accent-primary); font-weight:700;">${escapeHtml(p.num.toUpperCase())} • ${p.id}</div>
+            <div style="font-family:var(--font-display); font-size:0.94rem; font-weight:600; margin:5px 0;">${escapeHtml(p.nombre)}</div>
+            <div style="font-size:0.74rem; color:var(--text-muted);">MTPoD ${escapeHtml(p.mtpod)} • RTO ${escapeHtml(p.rto)}</div>
+          </button>
         `).join("")}
       </div>
+
+      <!-- 3.1 Identificación + KPIs del Proceso Seleccionado -->
+      <div class="bia-kpi-strip">
+        <div class="bia-kpi-box" style="border-top-color:#9e2a5e;">
+          <div style="font-size:0.7rem; font-family:var(--font-mono); color:var(--text-muted); font-weight:700;">3.3 MTPoD / MAO</div>
+          <div style="font-family:var(--font-display); font-size:1.65rem; font-weight:600; margin-top:4px; color:#e879a8;">${escapeHtml(proc.mtpod)}</div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">Máx. interrupción tolerable</div>
+        </div>
+        <div class="bia-kpi-box" style="border-top-color:var(--accent-primary);">
+          <div style="font-size:0.7rem; font-family:var(--font-mono); color:var(--text-muted); font-weight:700;">3.4 RTO OBJETIVO</div>
+          <div style="font-family:var(--font-display); font-size:1.65rem; font-weight:600; margin-top:4px; color:var(--accent-primary);">${escapeHtml(proc.rto)}</div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">Tiempo objetivo de recuperación</div>
+        </div>
+        <div class="bia-kpi-box" style="border-top-color:var(--accent-emerald);">
+          <div style="font-size:0.7rem; font-family:var(--font-mono); color:var(--text-muted); font-weight:700;">3.5 MBCO MÍNIMO</div>
+          <div style="font-family:var(--font-display); font-size:1.65rem; font-weight:600; margin-top:4px; color:var(--accent-emerald);">&ge; ${proc.mbcoPct}%</div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">Nivel mínimo de operación</div>
+        </div>
+        <div class="bia-kpi-box" style="border-top-color:var(--accent-secondary);">
+          <div style="font-size:0.7rem; font-family:var(--font-mono); color:var(--text-muted); font-weight:700;">3.1 RESPONSABLE</div>
+          <div style="font-size:0.88rem; font-weight:700; margin-top:6px; line-height:1.35;">${escapeHtml(proc.responsable)}</div>
+          <div style="font-size:0.73rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(proc.areaResponsable)}</div>
+        </div>
+      </div>
+
+      <!-- 3.5 MBCO completo -->
+      <div style="padding:18px 24px; border-radius:var(--radius-lg); background:var(--bg-surface); border-left:4px solid var(--accent-emerald); margin-bottom:26px;">
+        <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--accent-emerald); font-weight:700; margin-bottom:5px;">3.5 OBJETIVO DE CONTINUIDAD DEL NEGOCIO MÍNIMO (MBCO) — ${proc.id}</div>
+        <p class="text-justify" style="font-size:0.9rem; color:var(--text-secondary);">${escapeHtml(proc.mbcoTexto)}</p>
+      </div>
+
+      <!-- 3.2 Mapa de Calor Temporal 9x11 -->
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px;">
+        <div>
+          <div class="eyebrow-tag" style="margin-bottom:4px;">3.2 Requisito ISO 22301 (8.2.2.b)</div>
+          <h3 style="font-family:var(--font-display); font-size:1.25rem;">Matriz de Impacto Temporal — ${escapeHtml(proc.nombre)}</h3>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; font-size:0.74rem;">
+          <span class="badge bia-cell--N">N: No aplica</span>
+          <span class="badge bia-cell--B">B: Bajo</span>
+          <span class="badge bia-cell--M">M: Medio</span>
+          <span class="badge bia-cell--A">A: Alto</span>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-bottom:30px;">
+        <table class="data-table bia-heatmap-table">
+          <thead>
+            <tr>
+              <th>Tipo de Impacto</th>
+              ${bt.horizontes.map(h => `<th>${escapeHtml(h)}</th>`).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${bt.tiposImpacto.map((tipo, rIdx) => `
+              <tr>
+                <td>${escapeHtml(tipo)}</td>
+                ${proc.matrizImpacto[rIdx].map(val => `<td class="bia-cell--${val}">${val}</td>`).join("")}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3.6 Actividades y 3.7 Opciones Actuales de Continuidad Operacional -->
+      <div style="margin-bottom:12px;">
+        <div class="eyebrow-tag" style="margin-bottom:4px;">3.6 y 3.7 Actividades y Continuidad Operacional</div>
+        <h3 style="font-family:var(--font-display); font-size:1.25rem;">Actividades de Soporte y Estrategias Actuales (${proc.id})</h3>
+      </div>
+      <div class="table-wrap" style="margin-bottom:30px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Actividad que soporta el proceso (3.6)</th>
+              <th>Actividad Clave</th>
+              <th>Estrategia / Mecanismo de Continuidad Operacional Actual (3.7)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${proc.actividades.map(act => `
+              <tr>
+                <td><code class="mono-id">${escapeHtml(act.id)}</code></td>
+                <td>${escapeHtml(act.nombre)}</td>
+                <td><strong>${escapeHtml(act.corta)}</strong></td>
+                <td style="color:var(--text-secondary);">${escapeHtml(act.estrategia)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3.8 Diagrama de Flujo de Interdependencias -->
+      <div class="eyebrow-tag" style="margin-bottom:4px;">3.8 Interdependencia con Otros Procesos y/o Actividades</div>
+      <h3 style="font-family:var(--font-display); font-size:1.25rem;">Diagrama de Entradas y Salidas de Información</h3>
+      <div class="bia-flow-diagram">
+        <div class="bia-flow-col">
+          <span class="badge badge--info" style="margin-bottom:12px;">Entradas (Recibe información de)</span>
+          <div style="display:grid; gap:10px;">
+            ${proc.recibeDe.map((item, i) => `
+              <div style="padding:10px 12px; border-radius:10px; background:var(--bg-subtle); font-size:0.84rem;">
+                <strong style="color:var(--accent-primary);">0${i + 1}.</strong> ${escapeHtml(item)}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+        <div class="bia-flow-arrow">→</div>
+        <div class="bia-flow-col bia-flow-col--center">
+          <code class="mono-id" style="margin:0 auto 8px;">${proc.id}</code>
+          <strong style="font-family:var(--font-display); font-size:1.05rem;">${escapeHtml(proc.nombre)}</strong>
+          <span style="font-size:0.78rem; color:var(--text-secondary); margin-top:6px;">RTO ${escapeHtml(proc.rto)} • MTPoD ${escapeHtml(proc.mtpod)} • MBCO ${proc.mbcoPct}%</span>
+        </div>
+        <div class="bia-flow-arrow">→</div>
+        <div class="bia-flow-col">
+          <span class="badge badge--low" style="margin-bottom:12px;">Salidas (Envía información a)</span>
+          <div style="display:grid; gap:10px;">
+            ${proc.enviaA.map((item, i) => `
+              <div style="padding:10px 12px; border-radius:10px; background:var(--bg-subtle); font-size:0.84rem;">
+                <strong style="color:var(--accent-emerald);">0${i + 1}.</strong> ${escapeHtml(item)}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </div>
     `;
+
+    el.querySelectorAll("[data-bia-proc]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.biaTacticoIdx = Number(btn.getAttribute("data-bia-proc"));
+        renderBiaTactico();
+        requestAnimationFrame(() => justifyLongTexts(el));
+      });
+    });
   }
 
+  /* ------------------------------------------------------------------------
+     DISEÑO 11: BIA OPERACIONAL — DONA DE PRIORIDADES, BARRAS 8 CATEGORÍAS Y RPO
+     ------------------------------------------------------------------------ */
   function renderBiaOperacional() {
     const el = document.getElementById("view-bia-operacional");
     if (!el) return;
+    const bo = DATA.biaOperacional;
 
-    const slots = [
-      {
-        code: "OP-01 • UMBRALES",
-        title: "Métricas de Recuperación del Servicio (MTPD, RTO, RPO, MBCO)",
-        desc: "Espacio reservado para consolidar los tiempos máximos tolerables de interrupción y el objetivo mínimo de continuidad operativa del servicio integral de consultoría."
-      },
-      {
-        code: "OP-02 • ACTIVOS IC",
-        title: "Dependencia de Infraestructuras Críticas (9 IC)",
-        desc: "Vinculación directa con los 9 activos clasificados en Grados IV y V (GI_SW_03, GI_PER_07, GI_INF_09, GI_HW_04, etc.) que sostienen la operación del servicio ID."
-      },
-      {
-        code: "OP-03 • RECURSOS",
-        title: "Recursos Mínimos de Operación y Escenarios de Disrupción",
-        desc: "Definición de personal mínimo indispensable, estaciones alternas, bóveda cifrada de respaldo y proveedores críticos (UC-01 / UC-02) requeridos ante contingencia."
-      }
-    ];
+    const allResources = bo.categorias.flatMap(cat =>
+      cat.recursos.map(r => ({ ...r, catId: cat.id, catNombre: cat.nombre }))
+    );
+    const totalRes = allResources.length;
+    const p1Count = allResources.filter(r => r.prioridad === 1).length;
+    const p2Count = allResources.filter(r => r.prioridad === 2).length;
+    const p3Count = allResources.filter(r => r.prioridad === 3).length;
+
+    const circ = 2 * Math.PI * 52;
+    const seg1 = (p1Count / totalRes) * circ;
+    const seg2 = (p2Count / totalRes) * circ;
+    const seg3 = (p3Count / totalRes) * circ;
+
+    const filteredRes = allResources.filter(r => {
+      if (state.biaOpCat !== "ALL" && r.catId !== state.biaOpCat) return false;
+      if (state.biaOpPrio !== "ALL" && String(r.prioridad) !== state.biaOpPrio) return false;
+      return true;
+    });
 
     el.innerHTML = `
-      <div class="eyebrow-tag">Sección 11 • Continuidad del Servicio (ISO 22301)</div>
-      <h1 class="display-heading">BIA Operacional <span class="gradient-span">(Servicio Clave ID)</span></h1>
+      <div class="eyebrow-tag">Práctica 9 • ${escapeHtml(bo.metaDoc.norma)}</div>
+      <h1 class="display-heading">Análisis de Impacto al Negocio <span class="gradient-span">(BIA Operacional)</span></h1>
 
-      <div class="locked-stage-hero">
-        <div class="lock-emblem-box">${buildLockedEmblemSvg()}</div>
+      <div class="doc-masthead">
         <div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <span class="blueprint-card__lock">${iconSvg("lock")} MÓDULO EN DESARROLLO • POR IMPLEMENTAR</span>
-            <span class="badge badge--info">Servicio: ${escapeHtml(DATA.cedulaITIL.identificacion.idServicio)}</span>
-          </div>
-          <h2 style="font-family:var(--font-display); font-size:1.45rem; margin-bottom:10px;">Espacio reservado para el BIA Operacional del Servicio Integral</h2>
-          <p class="text-justify" style="font-size:0.93rem; color:var(--text-secondary); line-height:1.75;">
-            A diferencia del BIA Táctico enfocado en los procesos internos, este módulo integrará el Análisis de Impacto al Negocio Operacional orientado de extremo a extremo al servicio “Consultoría de Ciberseguridad GobernanzA Inteligente” (Clave ID). Aquí se documentará la degradación operativa del servicio frente a incidentes mayores, el cumplimiento de acuerdos SLA (99.9%) y la priorización de restablecimiento ante el cliente.
+          <span class="badge badge--critical">${escapeHtml(bo.metaDoc.clasificacion)} • Fecha: ${escapeHtml(bo.metaDoc.fecha)}</span>
+          <h2 style="font-family:var(--font-display); font-size:1.38rem; margin-top:8px;">${escapeHtml(bo.metaDoc.grupoServicio)}</h2>
+          <p style="font-size:0.84rem; color:var(--text-secondary); margin-top:4px;">
+            ${escapeHtml(bo.metaDoc.areaResponsable)} • Responsable: ${escapeHtml(bo.metaDoc.responsable)}
           </p>
-          <div class="dev-progress-bar" title="Estructura lista — contenido técnico en desarrollo">
-            <div class="dev-progress-fill"></div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <span class="badge badge--critical">${p1Count} Prioridad 1</span>
+          <span class="badge badge--medium">${p2Count} Prioridad 2</span>
+          <span class="badge badge--low">${p3Count} Prioridad 3</span>
+        </div>
+      </div>
+
+      <!-- Introducción y Objetivo completos -->
+      <div class="manifesto-banner" style="margin-bottom:30px;">
+        <div>
+          <div class="eyebrow-tag">1. Introducción</div>
+          <h2 style="font-family:var(--font-display); font-size:1.35rem; margin-bottom:10px;">Evaluación de Recursos Operacionales</h2>
+          ${bo.introduccion.map(p => `<p class="text-justify" style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:10px;">${escapeHtml(p)}</p>`).join("")}
+        </div>
+        <div class="manifesto-divider"></div>
+        <div>
+          <div class="eyebrow-tag">2. Objetivo y Escala</div>
+          <h2 style="font-family:var(--font-display); font-size:1.35rem; margin-bottom:10px;">Clasificación de Prioridades (1 a 3)</h2>
+          <p class="text-justify" style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:12px;">${escapeHtml(bo.objetivo)}</p>
+          <p class="text-justify" style="font-size:0.82rem; color:var(--text-muted); padding-top:10px; border-top:1px dashed var(--border-strong);">${escapeHtml(bo.escalaNota)}</p>
+        </div>
+      </div>
+
+      <!-- Tablero Gráfico: Dona de Prioridades + Barras Apiladas por 8 Categorías -->
+      <div class="op-charts-grid">
+        <div class="op-chart-card">
+          <div class="eyebrow-tag" style="margin-bottom:4px;">Distribución Global</div>
+          <h3 style="font-family:var(--font-display); font-size:1.2rem; margin-bottom:18px;">${totalRes} Recursos Críticos por Prioridad</h3>
+          <div style="display:flex; align-items:center; gap:24px; flex-wrap:wrap; justify-content:center;">
+            <svg width="160" height="160" viewBox="0 0 140 140">
+              <circle cx="70" cy="70" r="52" fill="none" stroke="var(--border-subtle)" stroke-width="18" />
+              <circle cx="70" cy="70" r="52" fill="none" stroke="var(--status-critical)" stroke-width="18"
+                stroke-dasharray="${seg1.toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 70 70)" />
+              <circle cx="70" cy="70" r="52" fill="none" stroke="var(--status-medium)" stroke-width="18"
+                stroke-dasharray="${seg2.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="-${seg1.toFixed(1)}" transform="rotate(-90 70 70)" />
+              <circle cx="70" cy="70" r="52" fill="none" stroke="var(--status-low)" stroke-width="18"
+                stroke-dasharray="${seg3.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="-${(seg1 + seg2).toFixed(1)}" transform="rotate(-90 70 70)" />
+              <text x="70" y="67" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-display)" font-size="22" font-weight="600">${totalRes}</text>
+              <text x="70" y="84" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="9">RECURSOS</text>
+            </svg>
+            <div style="display:grid; gap:10px; font-size:0.84rem;">
+              <div><span class="badge badge--critical">Prioridad 1</span> <strong>${p1Count}</strong> (${Math.round((p1Count/totalRes)*100)}%) — Indispensable (MBCO)</div>
+              <div><span class="badge badge--medium">Prioridad 2</span> <strong>${p2Count}</strong> (${Math.round((p2Count/totalRes)*100)}%) — Recuperable 24–48 h</div>
+              <div><span class="badge badge--low">Prioridad 3</span> <strong>${p3Count}</strong> (${Math.round((p3Count/totalRes)*100)}%) — Diferible</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="op-chart-card">
+          <div class="eyebrow-tag" style="margin-bottom:4px;">Desglose por Categoría ISO 22301</div>
+          <h3 style="font-family:var(--font-display); font-size:1.2rem; margin-bottom:14px;">Prioridades en las 8 Categorías Operacionales</h3>
+          <div style="display:grid; gap:10px;">
+            ${bo.categorias.map(cat => {
+              const c1 = cat.recursos.filter(r => r.prioridad === 1).length;
+              const c2 = cat.recursos.filter(r => r.prioridad === 2).length;
+              const c3 = cat.recursos.filter(r => r.prioridad === 3).length;
+              const tot = cat.recursos.length;
+              return `
+                <div style="display:grid; grid-template-columns: 195px 1fr 48px; gap:10px; align-items:center; font-size:0.78rem;">
+                  <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:600;" title="${escapeHtml(cat.nombre)}">${escapeHtml(cat.nombre)}</span>
+                  <div style="height:12px; border-radius:999px; background:var(--bg-elevated); overflow:hidden; display:flex;">
+                    ${c1 ? `<div style="width:${(c1/6)*100}%; background:var(--status-critical);" title="P1: ${c1}"></div>` : ""}
+                    ${c2 ? `<div style="width:${(c2/6)*100}%; background:var(--status-medium);" title="P2: ${c2}"></div>` : ""}
+                    ${c3 ? `<div style="width:${(c3/6)*100}%; background:var(--status-low);" title="P3: ${c3}"></div>` : ""}
+                  </div>
+                  <span style="text-align:right; font-family:var(--font-mono); color:var(--text-muted);">${tot} rec.</span>
+                </div>
+              `;
+            }).join("")}
           </div>
         </div>
       </div>
 
-      <div class="blueprint-grid">
-        ${slots.map(s => `
-          <div class="blueprint-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
-              <code class="mono-id">${escapeHtml(s.code)}</code>
-              <span class="blueprint-card__lock">${iconSvg("lock")} Bloqueado</span>
+      <!-- Sección de Punto de Recuperación Objetivo (RPO) -->
+      <div class="eyebrow-tag">Identificación de Punto de Recuperación Objetivo (RPO)</div>
+      <h2 style="font-family:var(--font-display); font-size:1.45rem; margin-bottom:10px;">RPO Obligatorios para Activos de Datos Críticos</h2>
+      <p class="text-justify" style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:16px;">${escapeHtml(bo.rpoDefinicion)}</p>
+      <div class="rpo-cards-grid">
+        ${bo.rpoTabla.map(r => `
+          <div class="rpo-card ${r.horas <= 4 ? 'rpo-card--critical' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <span class="badge ${r.horas <= 4 ? 'badge--critical' : 'badge--info'}">RPO: ${escapeHtml(r.rpo)}</span>
+              <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted);">${escapeHtml(r.frecuencia)}</span>
             </div>
-            <h3 style="font-family:var(--font-display); font-size:1.12rem; margin-bottom:8px;">${escapeHtml(s.title)}</h3>
-            <p class="text-justify" style="font-size:0.84rem; color:var(--text-secondary);">${escapeHtml(s.desc)}</p>
-            <div class="blueprint-placeholder-lines">
-              <div class="blueprint-skeleton" style="width:94%;"></div>
-              <div class="blueprint-skeleton" style="width:78%;"></div>
-              <div class="blueprint-skeleton" style="width:55%;"></div>
-            </div>
+            <h3 style="font-family:var(--font-display); font-size:1.02rem; margin-bottom:6px;">${escapeHtml(r.activo)}</h3>
+            <p style="font-size:0.82rem; color:var(--text-secondary);"><strong>Mecanismo:</strong> ${escapeHtml(r.mecanismo)}</p>
           </div>
         `).join("")}
       </div>
+
+      <!-- Catálogo Completo Filtrable de los 31 Recursos -->
+      <div class="eyebrow-tag">3.2 Inventario Completo de Recursos Operacionales</div>
+      <h2 style="font-family:var(--font-display); font-size:1.45rem; margin-bottom:14px;">Matriz de Prioridades por Categoría (${filteredRes.length} de ${totalRes})</h2>
+      <div class="floating-toolbar">
+        <select class="select-control" id="biaOpCatSelect">
+          <option value="ALL" ${state.biaOpCat === "ALL" ? "selected" : ""}>Todas las Categorías (8)</option>
+          ${bo.categorias.map(c => `<option value="${c.id}" ${state.biaOpCat === c.id ? "selected" : ""}>${escapeHtml(c.nombre)} (${c.recursos.length})</option>`).join("")}
+        </select>
+        <select class="select-control" id="biaOpPrioSelect">
+          <option value="ALL" ${state.biaOpPrio === "ALL" ? "selected" : ""}>Todas las Prioridades (1, 2 y 3)</option>
+          <option value="1" ${state.biaOpPrio === "1" ? "selected" : ""}>Prioridad 1 — Indispensable (${p1Count})</option>
+          <option value="2" ${state.biaOpPrio === "2" ? "selected" : ""}>Prioridad 2 — Media 24–48 h (${p2Count})</option>
+          <option value="3" ${state.biaOpPrio === "3" ? "selected" : ""}>Prioridad 3 — Diferible (${p3Count})</option>
+        </select>
+        <button type="button" class="btn" data-goto="plan-continuidad" style="margin-left:auto;">Ver procedimientos en Plan BCP →</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Categoría</th>
+              <th>Recurso / Elemento Crítico</th>
+              <th>Descripción / Formato</th>
+              <th style="text-align:center;">Prioridad 1</th>
+              <th style="text-align:center;">Prioridad 2</th>
+              <th style="text-align:center;">Prioridad 3</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filteredRes.map(r => `
+              <tr>
+                <td><span class="badge badge--neutral">${escapeHtml(r.catNombre)}</span></td>
+                <td><strong>${escapeHtml(r.nombre)}</strong></td>
+                <td style="font-size:0.83rem; color:var(--text-secondary);">${escapeHtml(r.descripcion)}</td>
+                <td style="text-align:center;">${r.prioridad === 1 ? '<span class="badge badge--critical">X (P1)</span>' : '—'}</td>
+                <td style="text-align:center;">${r.prioridad === 2 ? '<span class="badge badge--medium">X (P2)</span>' : '—'}</td>
+                <td style="text-align:center;">${r.prioridad === 3 ? '<span class="badge badge--low">X (P3)</span>' : '—'}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
     `;
+
+    document.getElementById("biaOpCatSelect")?.addEventListener("change", e => {
+      state.biaOpCat = e.target.value;
+      renderBiaOperacional();
+    });
+    document.getElementById("biaOpPrioSelect")?.addEventListener("change", e => {
+      state.biaOpPrio = e.target.value;
+      renderBiaOperacional();
+    });
   }
 
+  /* ------------------------------------------------------------------------
+     DISEÑO 12: PLAN DE CONTINUIDAD DEL NEGOCIO (BCP — ISO 22301:2019 & GREEN IT)
+     ------------------------------------------------------------------------ */
   function renderPlanContinuidad() {
     const el = document.getElementById("view-plan-continuidad");
     if (!el) return;
+    const bcp = DATA.bcp;
+    const bt = DATA.biaTactico;
 
-    const phases = [
-      {
-        code: "BCP-01 • GOBIERNO",
-        title: "Comité de Crisis, Roles y Árbol de Escalación",
-        desc: "Designación de responsables de activación, comunicación con clientes corporativos, asesoría legal LFPDPPP y coordinación operativa del equipo de 3 consultores."
-      },
-      {
-        code: "BCP-02 • ESTRATEGIAS",
-        title: "Estrategias de Continuidad y Recuperación (DRP)",
-        desc: "Planes de respaldo cifrado fuera de línea (GI_HW_14), operación alterna ante caída de nube (GI_SW_03) y sustitución cruzada ante indisponibilidad de especialistas."
-      },
-      {
-        code: "BCP-03 • RESPUESTA",
-        title: "Procedimientos de Activación, Contención y Retorno",
-        desc: "Guías paso a paso para declarar contingencia, operar en modo degradado controlado, restaurar la infraestructura crítica y validar integridad antes de volver a producción."
-      },
-      {
-        code: "BCP-04 • PRUEBAS",
-        title: "Programa de Simulacros, Auditoría y Mejora Continua",
-        desc: "Calendario de pruebas de escritorio y recuperación técnica, métricas de eficacia y actualización periódica conforme a ISO 22301 y COBIT 2019 (DSS04)."
-      }
-    ];
+    let tabHtml = "";
+    if (state.bcpTab === "gobierno") {
+      tabHtml = `
+        <div class="eyebrow-tag">2. Comité de Continuidad del Negocio (CCN)</div>
+        <h2 style="font-family:var(--font-display); font-size:1.4rem; margin-bottom:14px;">Roles, Suplencias y Canales de Activación Inmediata</h2>
+        <div class="table-wrap" style="margin-bottom:30px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Rol en el Comité (CCN)</th>
+                <th>Titular / Suplente</th>
+                <th>Responsabilidades Clave durante Contingencia</th>
+                <th>Canal de Contacto</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${bcp.comiteCCN.map(c => `
+                <tr>
+                  <td><strong>${escapeHtml(c.rol)}</strong></td>
+                  <td>
+                    <div><strong style="color:var(--accent-primary);">Titular:</strong> ${escapeHtml(c.titular)}</div>
+                    <div style="font-size:0.79rem; color:var(--text-muted); margin-top:3px;"><strong>Suplente:</strong> ${escapeHtml(c.suplente)}</div>
+                  </td>
+                  <td style="font-size:0.84rem; color:var(--text-secondary);">${escapeHtml(c.responsabilidades)}</td>
+                  <td><code class="mono-id" style="white-space:normal;">${escapeHtml(c.canal)}</code></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="eyebrow-tag">2.1 Protocolo de Comunicación Interna y Externa</div>
+        <h2 style="font-family:var(--font-display); font-size:1.4rem;">Tiempos Obligatorios de Notificación en Crisis</h2>
+        <div class="comm-protocol-strip">
+          ${bcp.protocoloComunicacion.map((p, i) => {
+            const cls = i === 0 ? "badge--critical" : i === 1 ? "badge--high" : "badge--purple";
+            return `
+              <div class="op-chart-card" style="padding:22px;">
+                <span class="badge ${cls}" style="margin-bottom:10px;">${escapeHtml(p.tiempo)}</span>
+                <h3 style="font-family:var(--font-display); font-size:1.1rem; margin-bottom:8px;">${escapeHtml(p.tipo)}</h3>
+                <p class="text-justify" style="font-size:0.84rem; color:var(--text-secondary);">${escapeHtml(p.detalle)}</p>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="eyebrow-tag">3. Resumen Consolidado de Prioridades del BIA</div>
+        <h2 style="font-family:var(--font-display); font-size:1.4rem; margin-bottom:14px;">Parámetros Obligatorios de Recuperación por Proceso</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID Proceso</th>
+                <th>Proceso Crítico</th>
+                <th>MTPoD (MAO)</th>
+                <th>RTO Objetivo</th>
+                <th>RPO Objetivo</th>
+                <th>MBCO (Nivel Mínimo Aceptable)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${bt.procesosBIA.map(p => `
+                <tr>
+                  <td><code class="mono-id">${p.id}</code></td>
+                  <td><strong>${escapeHtml(p.nombre)}</strong></td>
+                  <td><span class="badge badge--high">${escapeHtml(p.mtpod)}</span></td>
+                  <td><span class="badge badge--critical">${escapeHtml(p.rto)}</span></td>
+                  <td><code class="mono-id">${escapeHtml(p.rpo)}</code></td>
+                  <td style="font-size:0.83rem; color:var(--text-secondary);">${escapeHtml(p.mbcoTexto)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    } else if (state.bcpTab === "escenarios") {
+      tabHtml = `
+        <div class="op-chart-card" style="margin-bottom:28px;">
+          <div class="eyebrow-tag" style="margin-bottom:4px;">Gráfica de Tiempos de Respuesta (RTO)</div>
+          <h2 style="font-family:var(--font-display); font-size:1.3rem; margin-bottom:16px;">RTO Comprometido en los 5 Escenarios Críticos de Disrupción</h2>
+          <div style="display:grid; gap:12px;">
+            ${bcp.escenarios.map(e => {
+              const pct = Math.round((e.rtoHoras / 12) * 100);
+              const barColor = e.rtoHoras <= 2 ? "var(--status-critical)" : e.rtoHoras <= 4 ? "var(--status-high)" : e.rtoHoras <= 6 ? "var(--status-medium)" : "var(--accent-primary)";
+              return `
+                <div style="display:grid; grid-template-columns: 240px 1fr 140px; gap:12px; align-items:center; font-size:0.82rem;">
+                  <strong>${e.num}. ${escapeHtml(e.escenario)}</strong>
+                  <div style="height:12px; border-radius:999px; background:var(--bg-elevated); overflow:hidden;">
+                    <div class="risk-bar-fill" style="width:${pct}%; background:${barColor};"></div>
+                  </div>
+                  <span style="text-align:right; font-family:var(--font-mono); font-weight:700;">${escapeHtml(e.rtoTexto)}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="eyebrow-tag">4. Escenarios de Disrupción y Estrategias de Continuidad</div>
+        <h2 style="font-family:var(--font-display); font-size:1.4rem; margin-bottom:14px;">Respuesta Inmediata sobre las 9 Infraestructuras Críticas</h2>
+        <div class="table-wrap" style="margin-bottom:32px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Escenario de Disrupción</th>
+                <th>Activos IC Afectados</th>
+                <th>Estrategia de Continuidad y Recuperación</th>
+                <th>Responsable / RTO</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${bcp.escenarios.map(e => `
+                <tr>
+                  <td><strong>${e.num}. ${escapeHtml(e.escenario)}</strong></td>
+                  <td><code class="mono-id" style="white-space:normal;">${escapeHtml(e.activos)}</code></td>
+                  <td style="font-size:0.83rem; color:var(--text-secondary);">${escapeHtml(e.estrategia)}</td>
+                  <td>
+                    <div style="font-weight:700; font-size:0.82rem;">${escapeHtml(e.responsable)}</div>
+                    <span class="badge badge--critical" style="margin-top:4px;">${escapeHtml(e.rtoTexto)}</span>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="eyebrow-tag">5. Procedimientos Operativos por Fase de Contingencia</div>
+        <h2 style="font-family:var(--font-display); font-size:1.4rem;">Flujo Operativo de 4 Fases (Detección → Retorno y PIR)</h2>
+        <div class="bcp-phases-grid">
+          ${bcp.fasesContingencia.map(f => `
+            <div class="bcp-phase-card" style="border-top-color:${f.color};">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                <span style="font-family:var(--font-mono); font-size:0.74rem; font-weight:700; color:${f.color};">${escapeHtml(f.fase.toUpperCase())}</span>
+                <span class="badge badge--neutral">${escapeHtml(f.ventana)}</span>
+              </div>
+              <h3 style="font-family:var(--font-display); font-size:1.12rem; margin-bottom:10px;">${escapeHtml(f.titulo)}</h3>
+              <ul style="padding-left:18px; display:grid; gap:8px; font-size:0.84rem; color:var(--text-secondary);">
+                ${f.pasos.map(paso => `<li class="text-justify">${escapeHtml(paso)}</li>`).join("")}
+              </ul>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } else if (state.bcpTab === "respaldos") {
+      tabHtml = `
+        <div class="eyebrow-tag">6.1 Control A.12.3.1 (NCh-ISO 27001:2013)</div>
+        <h2 style="font-family:var(--font-display); font-size:1.45rem;">Estrategia de Respaldos: Regla 3-2-1-1-0</h2>
+        <div class="rule-32110-strip">
+          ${bcp.regla32110.map(d => `
+            <div class="rule-digit-card">
+              <div class="rule-digit-num">${escapeHtml(d.num)}</div>
+              <div style="font-family:var(--font-display); font-size:0.95rem; font-weight:600; margin-bottom:6px;">${escapeHtml(d.titulo)}</div>
+              <p style="font-size:0.8rem; color:var(--text-secondary);">${escapeHtml(d.detalle)}</p>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="eyebrow-tag">6.2 Unidad Temática V (Tema 5.4.3) • Sostenibilidad Tecnológica</div>
+        <h2 style="font-family:var(--font-display); font-size:1.45rem;">Prácticas de Optimización Energética (Green IT) en Continuidad</h2>
+        <div class="greenit-grid">
+          ${bcp.greenIT.map(g => `
+            <div class="greenit-card">
+              <h3 style="font-family:var(--font-display); font-size:1.08rem; margin-bottom:8px; color:var(--accent-emerald);">✦ ${escapeHtml(g.titulo)}</h3>
+              <p class="text-justify" style="font-size:0.86rem; color:var(--text-secondary);">${escapeHtml(g.detalle)}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } else {
+      tabHtml = `
+        <div class="eyebrow-tag">7. Cláusula 8.5 ISO 22301:2019 & Control A.17.1.3</div>
+        <h2 style="font-family:var(--font-display); font-size:1.4rem; margin-bottom:14px;">Calendario Anual de Pruebas, Simulacros y Mantenimiento</h2>
+        <div class="table-wrap" style="margin-bottom:20px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tipo de Prueba</th>
+                <th>Frecuencia</th>
+                <th>Objetivo y Alcance</th>
+                <th>Métrica de Éxito</th>
+                <th>Responsable</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${bcp.pruebas.map(pr => `
+                <tr>
+                  <td><strong>${escapeHtml(pr.tipo)}</strong></td>
+                  <td><span class="badge badge--info">${escapeHtml(pr.frecuencia)}</span></td>
+                  <td style="font-size:0.83rem; color:var(--text-secondary);">${escapeHtml(pr.objetivo)}</td>
+                  <td><code class="mono-id" style="white-space:normal;">${escapeHtml(pr.metrica)}</code></td>
+                  <td style="font-weight:700; font-size:0.82rem;">${escapeHtml(pr.responsable)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        <div style="padding:18px 22px; border-radius:var(--radius-lg); background:var(--bg-surface); border-left:4px solid var(--accent-primary); margin-bottom:32px;">
+          <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--accent-primary); font-weight:700; margin-bottom:4px;">MANTENIMIENTO Y REVISIÓN ANUAL</div>
+          <p class="text-justify" style="font-size:0.88rem; color:var(--text-secondary);">${escapeHtml(bcp.mantenimiento)}</p>
+        </div>
+
+        <div class="eyebrow-tag">8. Referencias Normativas y Bibliográficas</div>
+        <h2 style="font-family:var(--font-display); font-size:1.35rem; margin-bottom:12px;">Fuentes Oficiales del Plan de Continuidad</h2>
+        <div style="display:grid; gap:10px;">
+          ${bcp.referencias.map(ref => `
+            <div style="padding:12px 16px; border-radius:var(--radius-sm); background:var(--bg-surface); border:1px solid var(--border-subtle); font-size:0.84rem; color:var(--text-secondary);">
+              ${escapeHtml(ref)}
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
 
     el.innerHTML = `
-      <div class="eyebrow-tag">Sección 12 • Resiliencia Organizacional (ISO 22301 / COBIT DSS04)</div>
-      <h1 class="display-heading">Plan de <span class="gradient-span">Continuidad del Negocio (BCP)</span></h1>
+      <div class="eyebrow-tag">Práctica 10 • ${escapeHtml(bcp.metaDoc.normas)}</div>
+      <h1 class="display-heading">Plan de Continuidad del <span class="gradient-span">Negocio (BCP)</span></h1>
 
-      <div class="locked-stage-hero">
-        <div class="lock-emblem-box">${buildLockedEmblemSvg()}</div>
+      <div class="doc-masthead">
         <div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <span class="blueprint-card__lock">${iconSvg("lock")} MÓDULO EN DESARROLLO • POR IMPLEMENTAR</span>
-            <span class="badge badge--info">Cierre del Proyecto Final ESCOM</span>
-          </div>
-          <h2 style="font-family:var(--font-display); font-size:1.45rem; margin-bottom:10px;">Espacio reservado para el Plan de Continuidad y Recuperación</h2>
-          <p class="text-justify" style="font-size:0.93rem; color:var(--text-secondary); line-height:1.75;">
-            Este bloque consolidará el Plan de Continuidad del Negocio (BCP) de GobernanzA Inteligente a partir de los resultados obtenidos en la Matriz de Riesgos, las 9 Infraestructuras Críticas, los 3 BIA Tácticos y el BIA Operacional del servicio. Su propósito será garantizar la resiliencia operativa y la entrega oportuna de los compromisos consultivos incluso frente a incidentes disruptivos severos.
-          </p>
-          <div class="dev-progress-bar" title="Estructura lista — contenido técnico en desarrollo">
-            <div class="dev-progress-fill"></div>
-          </div>
+          <span class="badge badge--critical">${escapeHtml(bcp.metaDoc.clasificacion)} • Versión ${escapeHtml(bcp.metaDoc.version)} • ${escapeHtml(bcp.metaDoc.fecha)}</span>
+          <h2 style="font-family:var(--font-display); font-size:1.38rem; margin-top:8px;">Sistema de Gestión de Continuidad del Negocio — ISO 22301:2019</h2>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <span class="badge badge--low">Regla 3-2-1-1-0</span>
+          <span class="badge badge--info">Green IT</span>
+          <span class="badge badge--purple">COBIT DSS04</span>
         </div>
       </div>
 
-      <div class="blueprint-grid">
-        ${phases.map(p => `
-          <div class="blueprint-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
-              <code class="mono-id">${escapeHtml(p.code)}</code>
-              <span class="blueprint-card__lock">${iconSvg("lock")} Por implementar</span>
+      <!-- 1. Introducción, Propósito, Alcance y Alineación -->
+      <div class="manifesto-banner" style="margin-bottom:28px;">
+        <div>
+          <div class="eyebrow-tag">1. Introducción, Propósito y Alcance</div>
+          ${bcp.introduccion.map(p => `<p class="text-justify" style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:10px;">${escapeHtml(p)}</p>`).join("")}
+        </div>
+        <div class="manifesto-divider"></div>
+        <div>
+          <div class="eyebrow-tag">Alineación Normativa y Estratégica</div>
+          <ul style="padding-left:18px; display:grid; gap:10px; font-size:0.87rem; color:var(--text-secondary);">
+            ${bcp.alineacion.map(a => `<li class="text-justify">${escapeHtml(a)}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Pestañas de Navegación del BCP -->
+      <div class="tabs-pill-bar">
+        <button type="button" class="tab-pill ${state.bcpTab === 'gobierno' ? 'active' : ''}" data-bcp-tab="gobierno">Comité CCN, Comunicación y BIA</button>
+        <button type="button" class="tab-pill ${state.bcpTab === 'escenarios' ? 'active' : ''}" data-bcp-tab="escenarios">5 Escenarios Críticos y 4 Fases</button>
+        <button type="button" class="tab-pill ${state.bcpTab === 'respaldos' ? 'active' : ''}" data-bcp-tab="respaldos">Respaldos 3-2-1-1-0 y Green IT</button>
+        <button type="button" class="tab-pill ${state.bcpTab === 'pruebas' ? 'active' : ''}" data-bcp-tab="pruebas">Pruebas, Simulacros y Referencias</button>
+      </div>
+
+      <div id="bcpTabContent">${tabHtml}</div>
+    `;
+
+    el.querySelectorAll("[data-bcp-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.bcpTab = btn.getAttribute("data-bcp-tab");
+        renderPlanContinuidad();
+        requestAnimationFrame(() => justifyLongTexts(el));
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     MODAL "ACERCA DE NOSOTROS" (EQUIPO CONSULTOR Y DRA. ROCÍO PALACIOS SOLANO)
+     ------------------------------------------------------------------------ */
+  function openAboutModal() {
+    const modal = document.getElementById("aboutModal");
+    const body = document.getElementById("aboutModalBody");
+    if (!modal || !body) return;
+
+    const ccnRoles = [
+      "Director de Crisis y Vocero Oficial (CCN)",
+      "Coordinador de Recuperación TIC y Seguridad (CCN)",
+      "Coordinador de Operaciones y Servicios ITSM (CCN)"
+    ];
+    const colors = ["avatar--cyan", "avatar--violet", "avatar--emerald"];
+
+    body.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px; margin-bottom:22px;">
+        <div>
+          <div class="eyebrow-tag" style="margin-bottom:6px;">IPN • ESCOM • Ingeniería en Sistemas Computacionales</div>
+          <h2 style="font-family:var(--font-display); font-size:1.65rem;">Acerca de Nosotros — <span class="gradient-span">GobernanzA Inteligente</span></h2>
+          <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:4px;">
+            Unidad de Aprendizaje: <strong>${escapeHtml(DATA.meta.unidadAprendizaje)}</strong> • Grupo <strong>${escapeHtml(DATA.meta.grupo)}</strong> • ${escapeHtml(DATA.meta.periodoEjecucion)}
+          </p>
+        </div>
+        <button class="modal-close" id="closeAboutModalBtn" aria-label="Cerrar">✕</button>
+      </div>
+
+      <!-- Ficha Destacada de la Profesora -->
+      <div class="about-prof-card">
+        <div class="about-prof-avatar">RP</div>
+        <div>
+          <span class="badge badge--purple" style="margin-bottom:6px;">Profesora Titular • Revisión y Autorización Metodológica</span>
+          <h3 style="font-family:var(--font-display); font-size:1.25rem; margin-bottom:4px;">${escapeHtml(DATA.meta.profesora)}</h3>
+          <p class="text-justify" style="font-size:0.85rem; color:var(--text-secondary);">
+            Catedrática de la unidad de aprendizaje <strong>IT Governance (Gobierno de TI)</strong> en la Escuela Superior de Cómputo (ESCOM) del Instituto Politécnico Nacional. Responsable de la dirección académica, asesoría metodológica y validación de las prácticas COBIT 2019, ITIL V.4, PMBOK, NCh-ISO 27001:2013 e ISO 22301:2019 del proyecto.
+          </p>
+        </div>
+      </div>
+
+      <!-- Fichas del Equipo Consultor (3 Integrantes) -->
+      <div class="eyebrow-tag" style="margin-bottom:12px;">Integrantes del Equipo Consultor • Grupo 7CV4</div>
+      <div class="about-team-grid">
+        ${DATA.meta.equipo.map((m, i) => {
+          const initials = m.nombre.split(" ").slice(0, 2).map(w => w[0]).join("");
+          return `
+            <div class="about-member-card">
+              <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+                <div class="avatar-chip ${colors[i]}" style="width:44px; height:44px; font-size:0.9rem; margin-left:0; flex-shrink:0;">${initials}</div>
+                <div>
+                  <strong style="font-family:var(--font-display); font-size:0.98rem; display:block;">${escapeHtml(m.nombre)}</strong>
+                  <span style="font-size:0.74rem; color:var(--accent-primary); font-weight:700;">${escapeHtml(ccnRoles[i])}</span>
+                </div>
+              </div>
+              <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:8px;">${escapeHtml(m.rol)}</p>
+              <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:10px;"><strong>Especialidad:</strong> ${escapeHtml(m.especialidad)}</div>
+              <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                ${m.activosAsignados.map(aid => `<code class="mono-id" style="cursor:pointer;" data-open-asset="${aid}">${aid}</code>`).join("")}
+              </div>
             </div>
-            <h3 style="font-family:var(--font-display); font-size:1.12rem; margin-bottom:8px;">${escapeHtml(p.title)}</h3>
-            <p class="text-justify" style="font-size:0.84rem; color:var(--text-secondary);">${escapeHtml(p.desc)}</p>
-            <div class="blueprint-placeholder-lines">
-              <div class="blueprint-skeleton" style="width:90%;"></div>
-              <div class="blueprint-skeleton" style="width:74%;"></div>
-              <div class="blueprint-skeleton" style="width:58%;"></div>
-            </div>
-          </div>
-        `).join("")}
+          `;
+        }).join("")}
       </div>
     `;
+
+    modal.classList.add("open");
+    document.getElementById("closeAboutModalBtn")?.addEventListener("click", () => modal.classList.remove("open"));
   }
 
   /* ------------------------------------------------------------------------
@@ -2209,6 +2767,8 @@
     document.getElementById("sidebarOverlay")?.addEventListener("click", closeMobileSidebar);
 
     document.getElementById("openSearchBtn")?.addEventListener("click", openSearchModal);
+    document.getElementById("openAboutBtn")?.addEventListener("click", openAboutModal);
+    document.getElementById("sidebarAboutBtn")?.addEventListener("click", openAboutModal);
     document.getElementById("closeSearchModalBtn")?.addEventListener("click", () => {
       document.getElementById("searchModal").classList.remove("open");
     });

@@ -116,29 +116,26 @@ window.PROJECT_DATA = {
     {
       id: "bia-tactico",
       num: "10",
-      titulo: "BIA Táctico (3 Procesos)",
-      subtitulo: "Análisis de Impacto al Negocio táctico basado en procesos críticos (En desarrollo)",
-      badge: "Próximo",
-      unidad: "Continuidad • ISO 22301",
-      enDesarrollo: true
+      titulo: "BIA Táctico (4 Procesos)",
+      subtitulo: "Análisis de Impacto al Negocio táctico: Matriz temporal 9×11, MTPoD, RTO, MBCO e interdependencias",
+      badge: "ISO 22301",
+      unidad: "Práctica 9 • BIA Táctico"
     },
     {
       id: "bia-operacional",
       num: "11",
       titulo: "BIA Operacional (Servicio)",
-      subtitulo: "Análisis de Impacto al Negocio operacional del servicio clave ID (En desarrollo)",
-      badge: "Próximo",
-      unidad: "Continuidad • ISO 22301",
-      enDesarrollo: true
+      subtitulo: "Priorización de 31 recursos críticos en 8 categorías y Puntos de Recuperación Objetivo (RPO)",
+      badge: "31 Rec.",
+      unidad: "Práctica 9 • BIA Operacional"
     },
     {
       id: "plan-continuidad",
       num: "12",
       titulo: "Plan de Continuidad (BCP)",
-      subtitulo: "Estrategias de recuperación, respuesta ante incidentes y pruebas ISO 22301 (En desarrollo)",
-      badge: "Próximo",
-      unidad: "Continuidad • ISO 22301",
-      enDesarrollo: true
+      subtitulo: "Comité CCN, 5 escenarios críticos, 4 fases, Respaldos 3-2-1-1-0, Green IT y Programa de Pruebas",
+      badge: "BCP v1.0",
+      unidad: "Práctica 10 • ISO 22301"
     }
   ],
 
@@ -187,11 +184,10 @@ window.PROJECT_DATA = {
     {
       unidad: "Fase Final • ISO 22301",
       nombre: "Continuidad del Negocio (BIA Táctico, Operacional y BCP)",
-      temas: "Análisis de Impacto al Negocio (BIA Táctico en procesos y BIA Operacional del servicio) y Plan de Continuidad",
-      entregables: "BIA Táctico (3 procesos), BIA Operacional del servicio ID y Plan de Continuidad — En desarrollo",
-      horas: "En progreso",
-      progreso: 0,
-      enDesarrollo: true
+      temas: "Análisis de Impacto al Negocio (BIA Táctico en 4 procesos y BIA Operacional de 31 recursos), Plan de Continuidad (BCP) y Green IT",
+      entregables: "Práctica 9 (BIA Táctico + BIA Operacional) y Práctica 10 (Plan de Continuidad del Negocio ISO 22301:2019)",
+      horas: "Práct. 9 y 10",
+      progreso: 100
     }
   ],
 
@@ -925,5 +921,424 @@ window.PROJECT_DATA = {
       riesgoCalc: { prob: 1, impacto: 8, total: 16, nivel: "Bajo" },
       ic: { areaGeo: 1, periodo: 1, impactoIC: 1, cantIC: 2, campos: 1, interdep: 2, criticidad: "II", esIC: false, controlesIC: "Cifrado por hardware en unidades externas, custodia bajo llave (escritorio limpio A.11.2.9) y borrado certificado al cierre (A.8.3.1, A.8.3.2)." }
     }
-  ]
+  ],
+
+  /* SECCIÓN 10: PRÁCTICA 9 — ANÁLISIS DE IMPACTO AL NEGOCIO (BIA) TÁCTICO (ISO 22301:2019) */
+  biaTactico: {
+    metaDoc: {
+      fecha: "04 de diciembre de 2026",
+      version: "1.0",
+      norma: "ISO 22301:2019 (Cláusula 8.2.2) • NCh-ISO 27001:2013",
+      elaboro: "Equipo GobernanzA Inteligente",
+      reviso: "López Reyes Luis Daniel",
+      autorizo: "Dra. Rocío Palacios Solano"
+    },
+    introduccion: [
+      "El Análisis de Impacto al Negocio (BIA) es el proceso sistemático de analizar las actividades críticas de la organización y el efecto que una interrupción operativa pudiera tener sobre ellas a lo largo del tiempo.",
+      "En conformidad con la norma ISO 22301 (cláusula 8.2.2) y el Sistema de Gestión de Seguridad de la Información basado en NCh-ISO 27001:2013, la consultora “GobernanzA Inteligente” ejecuta el presente BIA Táctico sobre los cuatro procesos sustantivos del servicio (GI_DIAG_01, GI_RIES_02, GI_NORM_03 y GI_CAPA_04), determinando sus impactos temporales, tiempos máximos tolerables de interrupción (MTPoD/MAO), tiempos de recuperación objetivo (RTO), niveles mínimos aceptables de operación (MBCO) e interdependencias."
+    ],
+    objetivo: "Evaluar de manera estructurada el impacto operativo, financiero, legal y reputacional que generaría la interrupción de cada uno de los cuatro procesos que integran el servicio de Consultoría de Ciberseguridad y Gobierno de TI “GobernanzA Inteligente”, estableciendo prioridades de recuperación (MTPoD/MAO, RTO y MBCO) y estrategias de continuidad operacional que aseguren el cumplimiento de los SLA (CSAT >= 92%) y del cronograma de 15 semanas comprometido con los clientes (SPI >= 0.95).",
+    horizontes: ["0-5 Min.", "5-15 Min.", "15-30 Min.", "30-60 Min.", "1-2 Hrs", "2-5 Hrs", "5-12 Hrs", "12-24 Hrs", "1-2 Días", "2-5 Días", ">5 Días"],
+    tiposImpacto: [
+      "Pérdida económica",
+      "Incumplimiento legal y/o regulatorio",
+      "Daño a la reputación / Imagen",
+      "Afectación del servicio al cliente",
+      "Pérdida de calidad",
+      "Pérdida de productividad",
+      "Pérdida de control",
+      "Daño a la salud y/o bienestar de personas",
+      "Daño medio-ambiental"
+    ],
+    procesosBIA: [
+      {
+        id: "GI_DIAG_01",
+        num: "Proceso 1",
+        nombre: "Diagnóstico de Gobierno y Brechas de Seguridad",
+        grupoServicio: "Consultoría de Ciberseguridad “GobernanzA Inteligente”",
+        areaResponsable: "Consultoría en Gobierno, Gestión y Seguridad de TI",
+        responsable: "López Reyes Luis Daniel (Líder de Proyecto / COBIT 2019)",
+        fechaLlenado: "04 de diciembre de 2026",
+        mtpod: "< 24 Hrs.",
+        mtpodHoras: 24,
+        rto: "< 12 Hrs.",
+        rtoHoras: 12,
+        rpo: "4 hrs",
+        mbcoPct: 70,
+        mbcoTexto: "Mantener al menos el 70% de la capacidad de levantamiento de evidencias y entrevistas de diagnóstico operando mediante plantillas locales cifradas y reuniones presenciales o por canal alterno, asegurando la entrega del Hito 1 (Diagnóstico de Madurez) dentro del margen de desempeño del cronograma (SPI >= 0.95).",
+        matrizImpacto: [
+          ["N","N","N","N","B","B","M","M","A","A","A"],
+          ["N","N","N","N","N","B","M","M","A","A","A"],
+          ["N","N","N","N","B","B","M","A","A","A","A"],
+          ["N","N","N","B","B","M","M","A","A","A","A"],
+          ["N","N","N","N","B","B","M","M","A","A","A"],
+          ["N","N","B","B","M","M","A","A","A","A","A"],
+          ["N","N","N","B","B","M","M","A","A","A","A"],
+          ["N","N","N","N","N","N","N","N","N","N","N"],
+          ["N","N","N","N","N","N","N","N","N","N","N"]
+        ],
+        actividades: [
+          { id: "ACT-D01", nombre: "Reunión de inicio (Kick-off) y firma de convenio de confidencialidad (NDA) con el cliente.", corta: "Firma de NDA y acta de inicio", estrategia: "Formato físico impreso con firma autógrafa y digitalización cifrada posterior si falla la plataforma de firma electrónica." },
+          { id: "ACT-D02", nombre: "Recepción, clasificación y resguardo cifrado de evidencias e inventario previo del cliente.", corta: "Recepción de evidencias", estrategia: "Transferencia mediante disco externo cifrado por hardware (GI_HW_14) en sitio si falla el repositorio en la nube (GI_SW_03)." },
+          { id: "ACT-D03", nombre: "Ejecución de entrevistas técnicas con líderes de área y levantamiento de activos de información.", corta: "Entrevistas de diagnóstico", estrategia: "Cambio a modalidad presencial en sede del cliente o telefonía corporativa ante caída de videoconferencia." },
+          { id: "ACT-D04", nombre: "Evaluación de madurez y análisis de brechas (Gap Analysis) frente a COBIT 2019 e ISO/IEC 27001.", corta: "Análisis de brechas", estrategia: "Trabajo local en laptops cifradas (GI_HW_04) con sincronización controlada al restablecer el repositorio." }
+        ],
+        recibeDe: [
+          "Cliente (Dirección / TI): Organigrama, diagramas de red, inventarios previos y políticas internas.",
+          "Administración / Legal: Contrato de servicios firmado y convenio de confidencialidad (GI_LEG_01)."
+        ],
+        enviaA: [
+          "GI_RIES_02 (Gestión de Riesgos y Continuidad): Inventario formal de activos y reporte de brechas de madurez.",
+          "GI_NORM_03 (Diseño de Servicios y Marco Normativo): Brechas normativas detectadas frente a ISO 27001 y LFPDPPP."
+        ]
+      },
+      {
+        id: "GI_RIES_02",
+        num: "Proceso 2",
+        nombre: "Gestión de Riesgos y Continuidad Operativa",
+        grupoServicio: "Consultoría de Ciberseguridad “GobernanzA Inteligente”",
+        areaResponsable: "Consultoría en Seguridad de la Información y Continuidad",
+        responsable: "Sánchez Velasco Diego (Consultor ISO 27001 / ISO 22301)",
+        fechaLlenado: "04 de diciembre de 2026",
+        mtpod: "< 24 Hrs.",
+        mtpodHoras: 24,
+        rto: "< 12 Hrs.",
+        rtoHoras: 12,
+        rpo: "4 hrs",
+        mbcoPct: 75,
+        mbcoTexto: "Operar al menos al 75% de la capacidad analítica usando copias maestras locales verificadas de la Herramienta Metodológica de Madurez y Riesgos (GI_SW_05) y respaldo cruzado entre los tres consultores para garantizar el Hito 2 (BIA y Matriz de Riesgos Validados).",
+        matrizImpacto: [
+          ["N","N","N","N","B","B","M","M","A","A","A"],
+          ["N","N","N","N","N","B","M","A","A","A","A"],
+          ["N","N","N","N","B","M","M","A","A","A","A"],
+          ["N","N","N","B","B","M","M","A","A","A","A"],
+          ["N","N","N","N","B","M","M","A","A","A","A"],
+          ["N","N","N","B","B","M","A","A","A","A","A"],
+          ["N","N","N","B","M","M","A","A","A","A","A"],
+          ["N","N","N","N","N","N","N","N","N","N","N"],
+          ["N","N","N","N","N","N","N","N","N","N","N"]
+        ],
+        actividades: [
+          { id: "ACT-R01", nombre: "Valoración CID de activos críticos, identificación de vulnerabilidades y catálogo de amenazas.", corta: "Valoración CID", estrategia: "Respaldo maestro en bóveda cifrada local (RPO 4h) de plantillas de ponderación y matrices." },
+          { id: "ACT-R02", nombre: "Cálculo de la matriz de riesgos tecnológicos e identificación de infraestructuras críticas.", corta: "Matriz de riesgos", estrategia: "Capacitación cruzada entre los 3 consultores (GI_PER_07) para cubrir ausencias imprevistas." },
+          { id: "ACT-R03", nombre: "Elaboración del Análisis de Impacto al Negocio (BIA) determinando MTPoD, RTO, RPO y MBCO.", corta: "Desarrollo del BIA", estrategia: "Aplicación de cuestionarios impresos o en hojas locales cifradas ante falla de red." },
+          { id: "ACT-R04", nombre: "Diseño de estrategias de resiliencia y Plan de Continuidad Operativa bajo ISO 22301.", corta: "Plan de Continuidad", estrategia: "Validación por correo cifrado alterno y resguardo en medio físico cifrado (GI_HW_14)." }
+        ],
+        recibeDe: [
+          "GI_DIAG_01 (Diagnóstico): Inventario de activos y diagnóstico de madurez COBIT / ISO 27001.",
+          "Cliente (Dueños de Proceso): Tiempos tolerables de interrupción e impactos operativos/financieros."
+        ],
+        enviaA: [
+          "GI_NORM_03 (Diseño de Servicios y Marco Normativo): Matriz de riesgos priorizada y controles requeridos.",
+          "GI_CAPA_04 (Capacitación y Cierre): Planes de continuidad validados para talleres y entrega final."
+        ]
+      },
+      {
+        id: "GI_NORM_03",
+        num: "Proceso 3",
+        nombre: "Diseño de Servicios y Marco Normativo ITIL / LFPDPPP",
+        grupoServicio: "Consultoría de Ciberseguridad “GobernanzA Inteligente”",
+        areaResponsable: "Consultoría en Gestión de Servicios y Cumplimiento Legal",
+        responsable: "Escalona Zúñiga Juan Carlos (Consultor ITIL V.4 / CMDB)",
+        fechaLlenado: "04 de diciembre de 2026",
+        mtpod: "< 24 Hrs.",
+        mtpodHoras: 24,
+        rto: "< 12 Hrs.",
+        rtoHoras: 12,
+        rpo: "4 hrs / 24 h",
+        mbcoPct: 70,
+        mbcoTexto: "Mantener un 70% de avance documental en la redacción del Catálogo de Servicios (ITIL V.4) y el cuerpo de políticas de seguridad y privacidad (LFPDPPP) mediante repositorio local versionado y dictamen jurídico alterno, cumpliendo el Hito 3 sin retrasos.",
+        matrizImpacto: [
+          ["N","N","N","N","B","B","M","M","A","A","A"],
+          ["N","N","N","N","B","M","M","A","A","A","A"],
+          ["N","N","N","N","B","M","A","A","A","A","A"],
+          ["N","N","N","B","B","M","M","A","A","A","A"],
+          ["N","N","N","N","B","B","M","A","A","A","A"],
+          ["N","N","N","B","B","M","M","A","A","A","A"],
+          ["N","N","N","B","B","M","A","A","A","A","A"],
+          ["N","N","N","N","N","N","N","N","N","N","N"],
+          ["N","N","N","N","N","N","N","N","N","N","N"]
+        ],
+        actividades: [
+          { id: "ACT-N01", nombre: "Diseño del catálogo formal de servicios de TI y definición de acuerdos SLA y OLA bajo ITIL V.4.", corta: "Catálogo de servicios y SLA", estrategia: "Edición en plantillas maestras locales con control de versión manual si cae la plataforma ITSM/CMDB." },
+          { id: "ACT-N02", nombre: "Registro y control de versiones de activos y políticas en la plataforma ITSM / CMDB (GI_SW_08).", corta: "Control en ITSM/CMDB", estrategia: "Bitácora de cambios en hoja de cálculo cifrada de contingencia para carga posterior al restaurar la CMDB." },
+          { id: "ACT-N03", nombre: "Redacción de políticas y procedimientos de seguridad de la información (NCh-ISO 27001).", corta: "Políticas ISO 27001", estrategia: "Respaldo diario en nube alterna cifrada y sincronización en laptops de los tres consultores." },
+          { id: "ACT-N04", nombre: "Revisión y validación jurídica del marco de cumplimiento de la LFPDPPP con asesor externo.", corta: "Validación LFPDPPP", estrategia: "Lista de verificación regulatoria interna y convenio con segundo asesor jurídico de respaldo." }
+        ],
+        recibeDe: [
+          "GI_DIAG_01 (Diagnóstico): Brechas frente a COBIT 2019 e ISO/IEC 27001.",
+          "GI_RIES_02 (Riesgos y Continuidad): Controles priorizados de tratamiento de riesgos y tiempos RTO/RPO.",
+          "Especialista Jurídico Externo (GI_PER_10): Dictamen de cumplimiento de la LFPDPPP."
+        ],
+        enviaA: [
+          "GI_CAPA_04 (Capacitación y Cierre): Catálogo de servicios, SLAs y políticas finales para talleres.",
+          "Cliente (Dirección / TI): Cuerpo normativo y de procesos listo para validación técnica."
+        ]
+      },
+      {
+        id: "GI_CAPA_04",
+        num: "Proceso 4",
+        nombre: "Capacitación, Validación y Cierre del Servicio",
+        grupoServicio: "Consultoría de Ciberseguridad “GobernanzA Inteligente”",
+        areaResponsable: "Consultoría en Gestión de Servicios y Calidad",
+        responsable: "Escalona Zúñiga Juan Carlos / López Reyes Luis Daniel",
+        fechaLlenado: "04 de diciembre de 2026",
+        mtpod: "< 48 Hrs.",
+        mtpodHoras: 48,
+        rto: "< 24 Hrs.",
+        rtoHoras: 24,
+        rpo: "24 hrs",
+        mbcoPct: 80,
+        mbcoTexto: "Asegurar al menos el 80% de cobertura en los talleres de concientización y la entrega puntual del Informe Ejecutivo Final y Acta de Cierre mediante modalidad presencial o plataforma alterna, logrando la meta de satisfacción del cliente (CSAT >= 92%).",
+        matrizImpacto: [
+          ["N","N","N","N","N","B","B","M","M","A","A"],
+          ["N","N","N","N","N","N","B","M","M","A","A"],
+          ["N","N","N","N","B","B","M","M","A","A","A"],
+          ["N","N","N","N","B","M","M","A","A","A","A"],
+          ["N","N","N","N","N","B","M","M","A","A","A"],
+          ["N","N","N","N","B","B","M","M","A","A","A"],
+          ["N","N","N","N","N","B","B","M","M","A","A"],
+          ["N","N","N","N","N","N","N","N","N","N","N"],
+          ["N","N","N","N","N","N","N","N","N","N","N"]
+        ],
+        actividades: [
+          { id: "ACT-C01", nombre: "Impartición de talleres de concientización en ciberseguridad y políticas al personal del cliente.", corta: "Talleres de concientización", estrategia: "Cambio inmediato a plataforma de videoconferencia secundaria (Google Meet/Teams) o sesión presencial." },
+          { id: "ACT-C02", nombre: "Revisión técnica, validación documental y entrega de guías operativas a líderes de área.", corta: "Validación documental", estrategia: "Entrega en medio cifrado o copia impresa controlada si falla el portal colaborativo." },
+          { id: "ACT-C03", nombre: "Presentación del Informe Ejecutivo Final y aplicación de encuesta de satisfacción (CSAT).", corta: "Encuesta CSAT e Informe", estrategia: "Aplicación de cuestionario CSAT en formato impreso o formulario alterno con exportación inmediata." },
+          { id: "ACT-C04", nombre: "Firma de Acta de Cierre y ejecución del protocolo de borrado seguro de datos del cliente.", corta: "Cierre y borrado seguro", estrategia: "Ejecución de borrado seguro local (DoD 5220.22-M) con acta física firmada por ambas partes." }
+        ],
+        recibeDe: [
+          "GI_RIES_02 (Riesgos y Continuidad): Matriz de riesgos, BIA y Plan de Continuidad.",
+          "GI_NORM_03 (Servicios y Normativa): Catálogo ITIL V.4, SLAs y políticas de seguridad LFPDPPP."
+        ],
+        enviaA: [
+          "Cliente (Alta Dirección): Informe Ejecutivo Final, portafolio de entregables y certificado de borrado seguro.",
+          "Dirección GobernanzA Inteligente: Métricas de cierre (CSAT y SPI) y lecciones aprendidas para la Base de Conocimiento (A4)."
+        ]
+      }
+    ]
+  },
+
+  /* SECCIÓN 11: PRÁCTICA 9 — ANÁLISIS DE IMPACTO AL NEGOCIO (BIA) OPERACIONAL (ISO 22301:2019) */
+  biaOperacional: {
+    metaDoc: {
+      fecha: "04 de diciembre de 2026",
+      version: "1.0",
+      clasificacion: "CONFIDENCIAL",
+      norma: "ISO 22301:2019 (Cláusula 8.2.2.d)",
+      grupoServicio: "Consultoría de Ciberseguridad “GobernanzA Inteligente”",
+      areaResponsable: "Departamento de Consultoría en Gobierno, Gestión y Seguridad de TI",
+      responsable: "López Reyes Luis Daniel (Líder de Proyecto y Gobierno COBIT 2019)"
+    },
+    introduccion: [
+      "El Análisis de Impacto al Negocio (BIA) es el proceso de analizar actividades críticas y el efecto que una interrupción del negocio pudiera tener sobre ellas y sobre los recursos que las sustentan.",
+      "En conformidad con la norma ISO 22301 (cláusula 8.2.2.d), el Departamento de Consultoría en Gobierno, Gestión y Seguridad de TI de “GobernanzA Inteligente” ha establecido, implementado y mantiene el presente proceso de evaluación operacional para identificar los recursos críticos, dependencias, proveedores clave y Puntos de Recuperación Objetivo (RPO) necesarios para sostener el servicio ante una contingencia."
+    ],
+    objetivo: "Identificar, clasificar y priorizar todos los recursos operacionales (personal, información y datos, ambiente de trabajo, equipamiento, sistemas de información, transportación, finanzas y proveedores) que soportan la prestación del servicio de Consultoría de Ciberseguridad “GobernanzA Inteligente”, definiendo sus prioridades de recuperación (escala 1 a 3) y los Puntos de Recuperación Objetivo (RPO) para sus activos de datos críticos.",
+    escalaNota: "Escala de prioridad: 1 indica la mayor prioridad (indispensable para operar en contingencia / MBCO), 2 indica prioridad media (recuperable en 24-48 hrs) y 3 indica menor prioridad (diferible). Requisito de ISO 22301 (8.2.2.d): Identificar dependencias y recursos de soporte, incluyendo proveedores, terceros asociados y partes interesadas relevantes.",
+    rpoDefinicion: "Punto en el tiempo al que la información utilizada por una actividad debe ser restaurada para permitir que el servicio se reanude (cantidad máxima tolerable de pérdida de datos ante una interrupción). A diferencia de servicios sin almacenamiento persistente, “GobernanzA Inteligente” resguarda activos de información críticos con los siguientes RPO obligatorios:",
+    rpoTabla: [
+      { activo: "Repositorio Documental Cifrado en la Nube (GI_SW_03)", rpo: "4 horas", horas: 4, frecuencia: "Incremental cada 4 h / Diario completo", mecanismo: "Nube cifrada AES-256 + copia local inmutable." },
+      { activo: "Expedientes, Matrices BIA y Políticas (GI_INF_02, 06, 09)", rpo: "4 horas", horas: 4, frecuencia: "Sincronización continua + snapshot cada 4 h", mecanismo: "Bóveda cifrada + disco externo (GI_HW_14)." },
+      { activo: "Plataforma ITSM y Base CMDB (GI_SW_08)", rpo: "24 horas", horas: 24, frecuencia: "Respaldo diario automatizado (02:00 hrs)", mecanismo: "Dump cifrado de BD en almacenamiento alterno." },
+      { activo: "Material Didáctico y Encuestas CSAT (GI_INF_11, SW_12)", rpo: "24 horas", horas: 24, frecuencia: "Respaldo diario tras cada taller", mecanismo: "Exportación cifrada en repositorio maestro." }
+    ],
+    categorias: [
+      {
+        id: "personal",
+        nombre: "Personal / Gente",
+        icono: "users",
+        recursos: [
+          { nombre: "Líder de Proyecto y Consultor en Gobierno (COBIT 2019)", descripcion: "López Reyes Luis Daniel. Responsable de gobierno, análisis de brechas, control de cronograma (SPI) y relación ejecutiva con clientes (GI_PER_07).", prioridad: 1 },
+          { nombre: "Consultor en Seguridad y Continuidad (ISO 27001 / 22301)", descripcion: "Sánchez Velasco Diego. Encargado del inventario de activos, matrices de riesgo, BIA y planes de continuidad operativa (GI_PER_07).", prioridad: 1 },
+          { nombre: "Consultor en Gestión de Servicios (ITIL V.4 / CMDB)", descripcion: "Escalona Zúñiga Juan Carlos. Diseñador del catálogo de servicios, SLA/OLA, administración ITSM/CMDB y talleres de capacitación (GI_PER_07).", prioridad: 1 },
+          { nombre: "Especialista Jurídico Externo (LFPDPPP)", descripcion: "Asesor legal contratado por servicios profesionales puntuales para validar avisos de privacidad y cumplimiento normativo (GI_PER_10).", prioridad: 2 }
+        ]
+      },
+      {
+        id: "informacion",
+        nombre: "Información y Datos",
+        icono: "database",
+        recursos: [
+          { nombre: "Convenios de Confidencialidad (NDA) y Contratos (GI_LEG_01)", descripcion: "Electrónico (PDF con firma digital en bóveda cifrada) y respaldo físico firmado.", prioridad: 1 },
+          { nombre: "Expedientes de Evidencia y Diagnóstico del Cliente (GI_INF_02)", descripcion: "Electrónico (PDF, diagramas, XLSX y minutas cifradas en repositorio cloud).", prioridad: 1 },
+          { nombre: "Matrices de Riesgos y Estudios BIA (GI_INF_06)", descripcion: "Electrónico (XLSX formulados y DOCX cifrados con marca de agua).", prioridad: 1 },
+          { nombre: "Catálogos de Servicios, SLAs y Políticas ISO 27001 / LFPDPPP (GI_INF_09)", descripcion: "Electrónico (DOCX/PDF controlados por versión en plataforma ITSM/CMDB).", prioridad: 1 },
+          { nombre: "Informes Ejecutivos Finales y Actas de Cierre (GI_INF_13)", descripcion: "Electrónico (PDF firmado) y copia física del acta de aceptación y purga segura.", prioridad: 1 },
+          { nombre: "Material Didáctico y Base de Conocimiento (GI_INF_11)", descripcion: "Electrónico (PPTX, PDF y artículos en base de conocimiento interna).", prioridad: 2 }
+        ]
+      },
+      {
+        id: "edificios",
+        nombre: "Edificios y Ambiente de Trabajo",
+        icono: "building",
+        recursos: [
+          { nombre: "Oficina Operativa Base (CDMX)", descripcion: "Espacio de trabajo administrativo y sala de juntas para coordinación del equipo y custodia bajo llave de expedientes físicos.", prioridad: 2 },
+          { nombre: "Esquema de Trabajo Remoto Seguro (Home Office)", descripcion: "Entorno alterno habilitado de forma inmediata en los domicilios de los consultores con conectividad VPN y política de pantalla limpia (A.6.2.2).", prioridad: 1 },
+          { nombre: "Instalaciones del Cliente (Sitio)", descripcion: "Salas proporcionadas por las PyMEs clientes en CDMX y área metropolitana para entrevistas, levantamiento de activos y talleres presenciales.", prioridad: 2 }
+        ]
+      },
+      {
+        id: "instalaciones",
+        nombre: "Instalaciones, Mobiliario, Equipamiento y Consumibles",
+        icono: "hardware",
+        recursos: [
+          { nombre: "Instalaciones: Suministro eléctrico con respaldo (UPS)", descripcion: "Reguladores y baterías de respaldo (UPS) de alta eficiencia para mantener laptops, módem y router activos durante apagones breves.", prioridad: 1 },
+          { nombre: "Equipamiento: Estaciones de Trabajo Portátiles (GI_HW_04)", descripcion: "Laptops de los 3 consultores con cifrado de disco completo (LUKS/BitLocker), antimalware y equipo de respaldo preconfigurado.", prioridad: 1 },
+          { nombre: "Equipamiento: Unidades de Respaldo Cifradas (GI_HW_14)", descripcion: "Discos duros externos con cifrado por hardware para transferencia segura en sitio y copias de contingencia.", prioridad: 1 },
+          { nombre: "Mobiliario y Consumibles de Oficina", descripcion: "Escritorios ergonómicos, archivero con cerradura para NDA físicos, papelería para encuestas CSAT de contingencia.", prioridad: 3 }
+        ]
+      },
+      {
+        id: "tic",
+        nombre: "Sistemas de Información y Comunicaciones",
+        icono: "cloud",
+        recursos: [
+          { nombre: "Repositorio Documental Cifrado en la Nube (GI_SW_03)", descripcion: "Plataforma cloud con MFA, control de acceso basado en roles (RBAC) y versionado para resguardar todos los entregables.", prioridad: 1 },
+          { nombre: "Herramienta Metodológica de Madurez y Riesgos (GI_SW_05)", descripcion: "Plantillas maestras formuladas para COBIT 2019, matrices CID, infraestructuras críticas y cálculos BIA/ISO 22301.", prioridad: 1 },
+          { nombre: "Plataforma ITSM con CMDB (GI_SW_08)", descripcion: "Sistema de tickets, control de cambios y base de datos de configuración de activos y licencias (meta A3 / BAI10).", prioridad: 1 },
+          { nombre: "Conectividad a Internet Principal + Enlace Móvil 4G/5G", descripcion: "Enlace de fibra óptica corporativo respaldado por hotspot móvil 4G/5G para garantizar operación continua y VPN.", prioridad: 1 },
+          { nombre: "Plataforma de Videoconferencia y Encuestas CSAT (GI_SW_12)", descripcion: "Herramientas digitales para sesiones de seguimiento, talleres remotos y evaluación de satisfacción del cliente.", prioridad: 2 }
+        ]
+      },
+      {
+        id: "transporte",
+        nombre: "Transportación",
+        icono: "truck",
+        recursos: [
+          { nombre: "Traslado Urbano en CDMX y Área Metropolitana", descripcion: "Movilidad de los consultores hacia sedes de clientes (transporte ejecutivo por aplicación / transporte público) para visitas presenciales y talleres.", prioridad: 2 },
+          { nombre: "Envío Seguro de Medios Físicos / Contratos", descripcion: "Mensajería directa por personal propio (bajo cadena de custodia A.8.3.3) para entrega de NDA o respaldos cifrados cuando no sea viable la vía digital.", prioridad: 3 }
+        ]
+      },
+      {
+        id: "finanzas",
+        nombre: "Finanzas",
+        icono: "finance",
+        recursos: [
+          { nombre: "Fondo de Contingencia Operativa", descripcion: "Reserva líquida equivalente al 10% del costo del proyecto para cubrir reemplazo inmediato de equipo, enlaces móviles o asesoría legal emergente.", prioridad: 1 },
+          { nombre: "Presupuesto de Licenciamiento Cloud y Seguridad", descripcion: "Pago recurrente automatizado de suscripciones de nube cifrada, ITSM, VPN y antimalware para evitar suspensiones por facturación.", prioridad: 1 },
+          { nombre: "Flujo de Honorarios y Facturación", descripcion: "Esquema de pagos por hitos del proyecto (5 hitos) que garantiza liquidez para los consultores y el asesor jurídico externo.", prioridad: 2 }
+        ]
+      },
+      {
+        id: "proveedores",
+        nombre: "Proveedores y Socios de Negocio",
+        icono: "partners",
+        recursos: [
+          { nombre: "Proveedor de Nube y Repositorio Cifrado", descripcion: "Proveedor cloud con SLA >= 99.9% y certificación ISO 27001 donde reside el activo crítico GI_SW_03.", prioridad: 1 },
+          { nombre: "Proveedores de Telecomunicaciones (ISP Principal y Móvil)", descripcion: "Empresas de fibra óptica y telefonía celular que aseguran la conectividad remota y el failover de red.", prioridad: 1 },
+          { nombre: "Especialista Jurídico Externo en LFPDPPP (GI_PER_10)", descripcion: "Despacho o asesor independiente encargado de validar el marco de protección de datos personales; cuenta con proveedor alterno identificado.", prioridad: 2 },
+          { nombre: "Proveedor de Plataforma ITSM / Videoconferencia", descripcion: "Servicios SaaS para control de configuración (CMDB) y ejecución de talleres ejecutivos a distancia.", prioridad: 2 }
+        ]
+      }
+    ]
+  },
+
+  /* SECCIÓN 12: PRÁCTICA 10 — PLAN DE CONTINUIDAD DEL NEGOCIO (BCP — ISO 22301:2019) */
+  bcp: {
+    metaDoc: {
+      fecha: "04 de diciembre de 2026",
+      version: "1.0",
+      clasificacion: "CONFIDENCIAL",
+      normas: "ISO 22301:2019 • NCh-ISO 27001:2013 • COBIT 2019 • GREEN IT"
+    },
+    introduccion: [
+      "La consultora de ciberseguridad y gobierno de TI “GobernanzA Inteligente” opera en la Ciudad de México y su área metropolitana asesorando a pequeñas y medianas empresas (PyMEs) en la estructuración de marcos de gobierno (COBIT 2019), gestión de servicios (ITIL V.4), seguridad de la información (NCh-ISO 27001:2013 / ISO/IEC 27001:2022), protección de datos personales (LFPDPPP) y resiliencia operativa (ISO 22301:2019) [1], [2], [3].",
+      "El presente Plan de Continuidad del Negocio (BCP) establece el marco formal de gobernanza, estrategias de recuperación, procedimientos paso a paso y programa de pruebas para garantizar que los cuatro procesos críticos del servicio (GI_DIAG_01, GI_RIES_02, GI_NORM_03 y GI_CAPA_04) continúen operando o se restablezcan dentro de los Tiempos de Recuperación Objetivo (RTO) y Puntos de Recuperación Objetivo (RPO) definidos en el Análisis de Impacto al Negocio (BIA) Táctico y Operacional [1]."
+    ],
+    alineacion: [
+      "Cumplimiento de la cláusula 8.4 (Planes y procedimientos de continuidad del negocio) de ISO 22301:2019 y del Dominio A.17 (Aspectos de seguridad de la información en la gestión de la continuidad) de NCh-ISO 27001:2013 [1], [2].",
+      "Soporte directo al objetivo de gestión COBIT 2019 DSS04 (Gestionar la continuidad), a la práctica de Gestión de la Continuidad del Servicio de ITIL V.4 y a las metas del Balanced Scorecard: satisfacción del cliente CSAT >= 92% (C1), cumplimiento del cronograma SPI >= 0.95 y cero incidentes de seguridad que afecten al cliente (C4) [3], [4].",
+      "Integración de prácticas de optimización energética y sostenibilidad tecnológica (Green IT) conforme a la Unidad Temática V (tema 5.4.3) del programa de estudios de Ingeniería en Sistemas Computacionales de ESCOM-IPN."
+    ],
+    comiteCCN: [
+      { rol: "Director de Crisis y Vocero Oficial", titular: "López Reyes Luis Daniel", suplente: "Sánchez Velasco Diego", responsabilidades: "Declara la activación formal del BCP, autoriza gastos del fondo de contingencia, coordina comunicación con clientes y aprueba el retorno a la normalidad.", canal: "Tel. móvil 24/7 • Correo alterno cifrado" },
+      { rol: "Coordinador de Recuperación TIC y Seguridad", titular: "Sánchez Velasco Diego", suplente: "Escalona Zúñiga Juan Carlos", responsabilidades: "Ejecuta la contención de incidentes de seguridad (A.16), restaura respaldos cifrados (RPO 4h), habilita repositorio alterno y valida integridad de datos.", canal: "Tel. móvil 24/7 • Grupo cifrado Signal" },
+      { rol: "Coordinador de Operaciones y Servicios (ITSM)", titular: "Escalona Zúñiga Juan Carlos", suplente: "López Reyes Luis Daniel", responsabilidades: "Mantiene la operación en modo contingencia (MBCO), registra eventos en bitácora ITSM/CMDB, reprograma talleres y monitorea el cumplimiento de SLA.", canal: "Tel. móvil 24/7 • Portal ITSM / SMS" },
+      { rol: "Asesor Legal de Crisis (LFPDPPP)", titular: "Especialista Jurídico Externo", suplente: "Despacho de Respaldo", responsabilidades: "Evalúa obligaciones de notificación ante vulneraciones de datos personales (LFPDPPP / INAI) y resguarda la validez contractual de los NDA [5].", canal: "Línea directa de emergencia jurídica" }
+    ],
+    protocoloComunicacion: [
+      { tipo: "Comunicación Interna", tiempo: "< 30 minutos", detalle: "Notificación interna al equipo en menos de 30 minutos tras detectar una disrupción grave mediante árbol de llamadas (telefonía móvil y mensajería cifrada de extremo a extremo), sin depender exclusivamente del correo corporativo." },
+      { tipo: "Comunicación con Clientes", tiempo: "< 2 horas", detalle: "Si un incidente afecta la entrega de un hito o la disponibilidad de un taller, el Director de Crisis notificará al Sponsor del cliente en menos de 2 horas informando el estado actual, el tiempo estimado de recuperación (RTO) y el plan alterno activado." },
+      { tipo: "Comunicación Legal / Regulatoria", tiempo: "<= 24 horas", detalle: "En caso de incidente de seguridad que comprometa datos personales de un cliente, se activará el protocolo de recolección de evidencia digital (A.16.1.7) y se notificará formalmente al titular de los datos y al cliente conforme a la LFPDPPP en un plazo máximo de 24 horas [2], [5]." }
+    ],
+    escenarios: [
+      { num: 1, escenario: "Caída o compromiso del Repositorio en la Nube", activos: "GI_SW_03 (Grado V), GI_INF_02, 06, 09", estrategia: "Activar repositorio alterno cifrado a partir de la copia local inmutable más reciente (RPO <= 4h). Revocar tokens comprometidos, rotar credenciales MFA y reanudar trabajo colaborativo bajo control de versiones.", responsable: "Sánchez Velasco Diego", rtoTexto: "<= 4 horas", rtoHoras: 4 },
+      { num: 2, escenario: "Indisponibilidad de Personal Clave", activos: "GI_PER_07 (Grado V), GI_PER_10", estrategia: "Activar matriz de suplencia y capacitación cruzada entre los dos consultores restantes. Rebalancear la ruta crítica en el cronograma PMBOK y, si se requiere, activar al asesor jurídico de respaldo.", responsable: "López Reyes Luis Daniel", rtoTexto: "<= 12 horas", rtoHoras: 12 },
+      { num: 3, escenario: "Robo, pérdida o ransomware en Laptop", activos: "GI_HW_04 (Grado IV), GI_SW_05", estrategia: "Ejecutar bloqueo y borrado remoto del equipo, revocar sesiones activas en la nube/VPN (A.9.2.6), conservar evidencia si es ransomware y asignar en menos de 4 horas el equipo portátil de respaldo preconfigurado con cifrado completo.", responsable: "Escalona Zúñiga Juan Carlos", rtoTexto: "<= 6 horas", rtoHoras: 6 },
+      { num: 4, escenario: "Fuga de datos confidenciales / Brecha LFPDPPP", activos: "GI_LEG_01, INF_02, INF_06, INF_09 (IV–V)", estrategia: "Aislar inmediatamente el origen de la fuga, preservar logs forenses (A.16.1.7), convocar al Asesor Legal (GI_PER_10) para evaluación regulatoria y emitir notificación transparente al cliente afectado con plan de remediación.", responsable: "López Reyes Luis Daniel", rtoTexto: "Contención <= 2 horas", rtoHoras: 2 },
+      { num: 5, escenario: "Sismo, apagón o caída de oficina / red en CDMX", activos: "Oficina CDMX, GI_SW_08, GI_SW_12", estrategia: "Priorizar la integridad física del equipo (protocolo de Protección Civil). Conmutar al esquema de Trabajo Remoto Seguro (Home Office) usando respaldo de baterías UPS y enlaces móviles 4G/5G; migrar talleres a plataforma secundaria.", responsable: "Escalona Zúñiga Juan Carlos", rtoTexto: "<= 4 horas", rtoHoras: 4 }
+    ],
+    fasesContingencia: [
+      {
+        fase: "Fase 1",
+        titulo: "Detección, Evaluación y Activación",
+        ventana: "0 a 30 minutos",
+        color: "var(--status-critical)",
+        pasos: [
+          "Cualquier consultor que detecte una falla grave, ciberataque o siniestro registra el evento y alerta inmediatamente al Director de Crisis.",
+          "Se evalúa si la interrupción supera las 2 horas estimadas o compromete un activo de Grado IV/V. De ser así, se declara formalmente la activación del BCP."
+        ]
+      },
+      {
+        fase: "Fase 2",
+        titulo: "Contención y Respuesta Inicial",
+        ventana: "30 minutos a 2 horas",
+        color: "var(--status-high)",
+        pasos: [
+          "Se garantiza la seguridad física del personal y se aíslan lógicamente los equipos o cuentas comprometidas para frenar propagación.",
+          "Se informa al equipo interno y, en caso de impacto a citas o entregables, se emite el primer comunicado oficial al Sponsor del cliente."
+        ]
+      },
+      {
+        fase: "Fase 3",
+        titulo: "Recuperación y Operación en Modo Contingencia — MBCO",
+        ventana: "2 a 12 horas",
+        color: "var(--accent-primary)",
+        pasos: [
+          "Se restauran los expedientes, matrices BIA y políticas desde la copia de respaldo inmutable (verificando integridad mediante hash SHA-256 y RPO <= 4 horas).",
+          "Se restablecen los procesos prioritarios (GI_DIAG_01, GI_RIES_02 y GI_NORM_03) al nivel mínimo de operación (70%-75% MBCO) usando trabajo remoto, enlaces 4G/5G y plantillas locales versionadas.",
+          "Se documentan todos los cambios y actividades realizadas en la bitácora temporal de contingencia para su posterior conciliación en la CMDB."
+        ]
+      },
+      {
+        fase: "Fase 4",
+        titulo: "Retorno a la Normalidad y Lecciones Aprendidas (Post-Incidente)",
+        ventana: "Post-Incidente (<= 5 días hábiles)",
+        color: "var(--status-low)",
+        pasos: [
+          "Una vez confirmada la estabilidad del repositorio principal, oficinas o plataforma ITSM, se sincronizan los avances generados durante la contingencia y se verifica que no existan inconsistencias.",
+          "El Director de Crisis declara el cierre formal de la contingencia, notifica a los clientes y conduce en un plazo máximo de 5 días hábiles una Revisión Post-Incidente (PIR) para actualizar la Matriz de Riesgos, el BIA y el BCP (mejora continua ISO 22301 cláusula 10.2) [1]."
+        ]
+      }
+    ],
+    regla32110: [
+      { num: "3", titulo: "Copias Totales", detalle: "3 copias de toda información crítica (producción + 2 respaldos)." },
+      { num: "2", titulo: "Medios Distintos", detalle: "Almacenadas en 2 medios distintos: nube cifrada y disco externo por hardware." },
+      { num: "1", titulo: "Fuera de Sitio", detalle: "1 copia fuera de sitio en nube con región geográfica distinta a CDMX para resiliencia sísmica." },
+      { num: "1", titulo: "Copia Inmutable", detalle: "1 copia inmutable/desconectada (air-gap) contra ransomware." },
+      { num: "0", titulo: "Cero Errores", detalle: "0 errores verificados mediante pruebas mensuales de restauración." }
+    ],
+    greenIT: [
+      { titulo: "Infraestructura ligera y nube eficiente", detalle: "En lugar de mantener servidores físicos locales encendidos 24/7 con alto consumo eléctrico y refrigeración, la consultora opera sobre infraestructura en la nube eficiente (alta densidad y baja huella PUE) y laptops de bajo consumo energético (< 45 W)." },
+      { titulo: "Gestión de energía en estaciones de trabajo", detalle: "Configuración obligatoria de perfiles de suspensión automática a los 10 minutos de inactividad, apagado programado fuera del horario laboral (9:00 a 18:00 hrs) y uso de reguladores/UPS de alta eficiencia (> 90%)." },
+      { titulo: "Digitalización y movilidad sostenible", detalle: "Priorización de entregables digitales firmados electrónicamente y talleres remotos para reducir traslados innecesarios y consumo de papel (política cero papel salvo contingencia extrema)." },
+      { titulo: "Disposición responsable de hardware (RAEE)", detalle: "Al renovar equipos portátiles o medios de respaldo, se exige borrado seguro certificado (A.11.2.7) seguido de disposición en programas formales de reciclaje de residuos electrónicos (RAEE)." }
+    ],
+    pruebas: [
+      { tipo: "Prueba de Restauración de Respaldos", frecuencia: "Mensual", objetivo: "Restaurar expedientes y matrices BIA desde copia inmutable en entorno aislado verificando integridad.", metrica: "RPO <= 4 h • 0 archivos corruptos", responsable: "Sánchez Velasco Diego" },
+      { tipo: "Revisión de Escritorio (Walkthrough)", frecuencia: "Trimestral", objetivo: "Verificar actualización de teléfonos del árbol de llamadas, proveedores alternos y cambios en la CMDB.", metrica: "100% de contactos y roles vigentes", responsable: "Escalona Zúñiga Juan Carlos" },
+      { tipo: "Simulacro de Mesa (Tabletop)", frecuencia: "Semestral", objetivo: "Simular con el Comité (CCN) un escenario de ransomware o caída del repositorio cloud en semana de entrega de hito.", metrica: "Activación <= 30 min • Decisiones conformes", responsable: "López Reyes Luis Daniel" },
+      { tipo: "Simulacro Integral de Operación Remota", frecuencia: "Anual", objetivo: "Operar 1 jornada completa en modo contingencia (Home Office + enlace 4G/5G + repositorio alterno) midiendo tiempos reales.", metrica: "RTO real < 12 h • MBCO >= 75%", responsable: "Equipo Completo (CCN)" }
+    ],
+    mantenimiento: "El BCP deberá revisarse formalmente cada 12 meses o de manera extraordinaria cuando ocurra un incidente mayor, cambie la plantilla de consultores, se incorpore un nuevo servicio crítico o se reforme la legislación aplicable (LFPDPPP) [1], [5].",
+    referencias: [
+      "[1] Organización Internacional de Normalización, Seguridad y resiliencia — Sistemas de gestión de la continuidad del negocio — Requisitos, ISO 22301:2019, 2019.",
+      "[2] Instituto Nacional de Normalización (INN), Tecnología de la información — Técnicas de seguridad — Sistemas de gestión de la seguridad de la información — Requisitos, Norma Chilena NCh-ISO 27001:2013, Santiago, Chile, 2013.",
+      "[3] ISACA, Marco de Referencia COBIT® 2019: Objetivos de gobierno y gestión. Schaumburg, IL, USA: ISACA, 2018.",
+      "[4] C. Agutter, Foundation Essentials ITIL 4: The Ultimate Revision Guide, 2.ª ed. Ely, Reino Unido: IT Governance Publishing, 2020.",
+      "[5] Cámara de Diputados del H. Congreso de la Unión, Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP), Diario Oficial de la Federación (DOF), México, 2010.",
+      "[6] Project Management Institute, Guía de los fundamentos para la dirección de proyectos (Guía del PMBOK), 6.ª ed. Newtown Square, PA, USA: Project Management Institute, 2017."
+    ]
+  }
 };

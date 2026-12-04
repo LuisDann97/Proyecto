@@ -113,7 +113,7 @@
 
         <!-- Pie Orgánico: Equipo + Selector de Tema -->
         <div class="dock-footer">
-          <div class="dock-team dock-hide-collapsed">
+          <button type="button" class="dock-team dock-hide-collapsed dock-team--clickable" id="sidebarAboutBtn" title="Conocer al equipo y a la profesora">
             <div class="dock-avatars">
               <span class="avatar-chip avatar--cyan" title="López Reyes Luis Daniel">LD</span>
               <span class="avatar-chip avatar--violet" title="Sánchez Velasco Diego">DS</span>
@@ -121,9 +121,9 @@
             </div>
             <div class="dock-team-info">
               <strong>Grupo 7CV4 • ESCOM</strong>
-              <span>Dra. Rocío Palacios S.</span>
+              <span>Acerca de Nosotros →</span>
             </div>
-          </div>
+          </button>
 
           <div class="theme-segmented" id="themeSegmented" role="group" aria-label="Selector de tema visual">
             <button type="button" class="theme-seg-btn" data-set-theme="light" title="Modo Claro">
@@ -161,8 +161,13 @@
           <div class="framework-pills">
             <span>COBIT 2019</span>
             <span>ITIL V.4</span>
-            <span>NCh-ISO 27001</span>
+            <span>ISO 27001</span>
+            <span>ISO 22301</span>
           </div>
+          <button type="button" class="about-trigger-btn" id="openAboutBtn" title="Conoce al equipo y a nuestra profesora">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Acerca de Nosotros</span>
+          </button>
           <button class="quick-theme-mobile" id="mobileThemeBtn" aria-label="Cambiar tema"></button>
         </div>
       </header>
@@ -201,6 +206,11 @@
   <!-- Modal 1: Inspector 360° de Activos -->
   <div class="modal-backdrop" id="assetModal" role="dialog" aria-modal="true" aria-label="Ficha 360 del Activo">
     <div class="modal-panel" id="assetModalBody"></div>
+  </div>
+
+  <!-- Modal 3: Acerca de Nosotros (Equipo y Profesora) -->
+  <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-label="Acerca de Nosotros">
+    <div class="modal-panel about-modal-panel" id="aboutModalBody"></div>
   </div>
 
   <!-- Modal 2: Buscador Global (Ctrl + K) -->
