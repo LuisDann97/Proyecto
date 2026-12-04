@@ -281,7 +281,7 @@
           <div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:28px;">
             <button class="btn btn--primary" data-goto="riesgos">Entrar al Centro de Riesgos e IC →</button>
             <button class="btn" data-goto="mapa">Explorar Mapa Causa-Efecto</button>
-            <button class="btn" data-goto="identidad">Leer Manifiesto del Servicio</button>
+            <button class="btn" data-export-pdf="1">Exportar Reporte Completo PDF</button>
           </div>
 
           <div style="display:flex; flex-wrap:wrap; gap:24px; font-size:0.82rem; color:var(--text-muted);">
@@ -341,7 +341,7 @@
               <circle cx="32" cy="32.8" r="2.5" fill="#7DD3FC" />
               <circle cx="43.6" cy="38.6" r="2.4" fill="#FBCFE8" />
             </g>
-            <text x="200" y="217" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-display)" font-size="13.5" font-weight="600">GA • ID</text>
+            <text x="200" y="217" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-display)" font-size="12.5" font-weight="600">GI-CSG-01</text>
             <text x="200" y="232" text-anchor="middle" fill="var(--accent-primary)" font-family="var(--font-mono)" font-size="9" font-weight="700">IPN • ESCOM</text>
 
             <!-- Etiquetas Orbitales Clicables -->
@@ -465,7 +465,7 @@
         <div class="bento-tile bento-span-4" data-goto="bia-operacional">
           <div>
             <span class="badge badge--info">31 Recursos • RPO 4h / 24h</span>
-            <h3 style="font-family:var(--font-display); font-size:1.18rem; margin:10px 0 6px;">BIA Operacional (Servicio ID)</h3>
+            <h3 style="font-family:var(--font-display); font-size:1.18rem; margin:10px 0 6px;">BIA Operacional (GI-CSG-01)</h3>
             <p style="font-size:0.84rem; color:var(--text-secondary);">Priorización de 31 recursos críticos en 8 categorías operacionales y matriz de respaldos RPO.</p>
           </div>
           <div class="bento-cta" style="font-size:0.8rem; font-weight:700; color:var(--accent-primary); margin-top:12px;">Ver recursos y RPO <span>→</span></div>
@@ -2750,6 +2750,12 @@
 
       const themeBtn = e.target.closest("[data-set-theme]");
       if (themeBtn) { applyTheme(themeBtn.getAttribute("data-set-theme")); return; }
+
+      const pdfBtn = e.target.closest("[data-export-pdf]");
+      if (pdfBtn && typeof window.generateOfficialPdfReport === "function") {
+        window.generateOfficialPdfReport();
+        return;
+      }
     });
 
     document.getElementById("collapseSidebarBtn")?.addEventListener("click", () => {
@@ -2767,6 +2773,11 @@
     document.getElementById("sidebarOverlay")?.addEventListener("click", closeMobileSidebar);
 
     document.getElementById("openSearchBtn")?.addEventListener("click", openSearchModal);
+    document.getElementById("exportPdfBtn")?.addEventListener("click", () => {
+      if (typeof window.generateOfficialPdfReport === "function") {
+        window.generateOfficialPdfReport();
+      }
+    });
     document.getElementById("openAboutBtn")?.addEventListener("click", openAboutModal);
     document.getElementById("sidebarAboutBtn")?.addEventListener("click", openAboutModal);
     document.getElementById("closeSearchModalBtn")?.addEventListener("click", () => {

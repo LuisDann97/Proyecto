@@ -14,7 +14,7 @@ window.PROJECT_DATA = {
     profesora: "Dra. Rocío Palacios Solano",
     empresa: "GobernanzA Inteligente",
     servicio: "Consultoría de Ciberseguridad “GobernanzA Inteligente”",
-    claveServicio: "ID",
+    claveServicio: "GI-CSG-01",
     periodoEjecucion: "24 de Agosto de 2026 — 4 de Diciembre de 2026 (15 semanas)",
     normaBase: "NCh-ISO 27001:2013 • COBIT 2019 • ITIL V.4 • PMBOK • LFPDPPP",
     equipo: [
@@ -500,7 +500,7 @@ window.PROJECT_DATA = {
   /* SECCIÓN 07: CÉDULA DE SERVICIO DE TI COMPLETA (ITIL V.4) */
   cedulaITIL: {
     identificacion: {
-      idServicio: "CAT-GI-CIBER-001",
+      idServicio: "GI-CSG-01",
       nombre: "Consultoría Integral en Gobierno y Ciberseguridad “GobernanzA Inteligente”",
       categoria: "Servicios Profesionales Estratégicos de Gobierno, Riesgo y Cumplimiento de TI (GRC)",
       tipoServicio: "Servicio de Negocio orientado a Clientes Corporativos (B2B / B2G en México)",
