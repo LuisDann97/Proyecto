@@ -14,33 +14,27 @@
       .replace(/"/g, "&quot;");
   }
 
-  /* Emblema vectorial estilizado IPN (Guinda #6C1D45) */
-  function ipnLogoSvg() {
-    return `
-      <svg width="64" height="72" viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="IPN">
-        <circle cx="32" cy="40" r="24" stroke="#6C1D45" stroke-width="4" stroke-dasharray="5 3.4" />
-        <circle cx="32" cy="40" r="18" fill="#6C1D45" fill-opacity="0.08" stroke="#6C1D45" stroke-width="2" />
-        <path d="M18 16H46V26H18V16Z" fill="#6C1D45" rx="3" />
-        <text x="32" y="24" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.2">IPN</text>
-        <path d="M24 48V32L32 27L40 32V48" stroke="#6C1D45" stroke-width="2.2" stroke-linejoin="round" />
-        <path d="M27 48V37H37V48" stroke="#6C1D45" stroke-width="1.8" />
-        <line x1="21" y1="48" x2="43" y2="48" stroke="#6C1D45" stroke-width="2.4" stroke-linecap="round" />
-        <circle cx="32" cy="33" r="2.2" fill="#6C1D45" />
-      </svg>
-    `;
+  /* Resuelve la ruta de los logos oficiales IPN y ESCOM (funciona en local y en GitHub Pages) */
+  function assetUrl(relPath) {
+    try {
+      return new URL(relPath, window.location.href).href;
+    } catch (e) {
+      return relPath;
+    }
   }
 
-  /* Emblema vectorial estilizado ESCOM (Azul #006699) */
-  function escomLogoSvg() {
-    return `
-      <svg width="78" height="68" viewBox="0 0 78 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ESCOM">
-        <ellipse cx="39" cy="24" rx="31" ry="13" transform="rotate(-10 39 24)" stroke="#006699" stroke-width="2.6" />
-        <ellipse cx="39" cy="24" rx="22" ry="9" transform="rotate(14 39 24)" stroke="#0077B6" stroke-width="2.2" />
-        <circle cx="39" cy="24" r="5" fill="#006699" />
-        <text x="39" y="53" text-anchor="middle" fill="#006699" font-family="Montserrat, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.4">ESCOM</text>
-        <text x="39" y="63" text-anchor="middle" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="5.6" font-weight="600">Escuela Superior de Cómputo</text>
-      </svg>
-    `;
+  /* Logo Oficial IPN (assets/logo-ipn.png) con respaldo visual limpio */
+  function ipnLogoHtml(heightPx) {
+    const h = heightPx || 82;
+    const src = esc(assetUrl("assets/logo-ipn.png"));
+    return `<img src="${src}" alt="Logo IPN" style="height:${h}px; width:auto; object-fit:contain; display:block;" />`;
+  }
+
+  /* Logo Oficial ESCOM (assets/logo-escom.png) con respaldo visual limpio */
+  function escomLogoHtml(heightPx) {
+    const h = heightPx || 74;
+    const src = esc(assetUrl("assets/logo-escom.png"));
+    return `<img src="${src}" alt="Logo ESCOM" style="height:${h}px; width:auto; object-fit:contain; display:block;" />`;
   }
 
   /* Emblema vectorial GobernanzA Inteligente (IPN Guinda × ESCOM Azul) */
@@ -491,13 +485,13 @@
     <!-- ==================== 1. PORTADA ==================== -->
     <section class="cover-page">
       <div class="cover-top-logos">
-        ${ipnLogoSvg()}
+        ${ipnLogoHtml(86)}
         <div class="cover-inst">
           <h1>INSTITUTO POLITÉCNICO NACIONAL</h1>
           <h2>ESCUELA SUPERIOR DE CÓMPUTO “ESCOM”</h2>
           <p>${esc(D.meta.programa)}</p>
         </div>
-        ${escomLogoSvg()}
+        ${escomLogoHtml(78)}
       </div>
 
       <div class="cover-center">
@@ -530,8 +524,14 @@
     <!-- ==================== 2. ÍNDICE ==================== -->
     <section>
       <div class="inst-header">
-        <span><strong>IPN • ESCOM</strong> — IT Governance (${esc(D.meta.grupo)})</span>
-        <span>${esc(D.meta.empresa)} (${esc(D.meta.claveServicio)}) • Profra. ${esc(D.meta.profesora)}</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          ${ipnLogoHtml(26)}
+          <span><strong>IPN • ESCOM</strong> — IT Governance (${esc(D.meta.grupo)})</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span>${esc(D.meta.empresa)} (${esc(D.meta.claveServicio)}) • Profra. ${esc(D.meta.profesora)}</span>
+          ${escomLogoHtml(24)}
+        </div>
       </div>
       <h2 class="sec-title">Índice General del Proyecto Final</h2>
       <ul class="toc-list">
