@@ -37,7 +37,21 @@
     return `<img src="${src}" alt="Logo ESCOM" style="height:${h}px; width:auto; object-fit:contain; display:block;" />`;
   }
 
-  /* Emblema vectorial GobernanzA Inteligente (IPN Guinda × ESCOM Azul) */
+  /* Encabezado institucional uniforme con ambos logos oficiales IPN y ESCOM */
+  function instHeaderHtml(leftText, rightText) {
+    return `
+      <div class="inst-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          ${ipnLogoHtml(24)}
+          <span>${leftText}</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span>${rightText}</span>
+          ${escomLogoHtml(22)}
+        </div>
+      </div>
+    `;
+  }
   function giLogoSvg() {
     return `
       <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="GobernanzA Inteligente">
@@ -92,7 +106,7 @@
     };
     let rows = "";
     for (let imp = 5; imp >= 1; imp--) {
-      rows += `<tr><th style="background:#f1f5f9;">Impacto ${imp}</th>`;
+      rows += `<tr><th style="background:#e2e8f0; color:#0f172a; font-weight:700; text-align:center;">Impacto ${imp}</th>`;
       for (let intVal = 1; intVal <= 5; intVal++) {
         const g = gradeMatrix[`${imp}-${intVal}`];
         const matching = activos.filter(a => a.ic.impactoIC === imp && a.ic.interdep === intVal);
@@ -162,15 +176,23 @@
   }
 
   function buildBcpRtoChartSvg(escenarios) {
+    const shortLabels = [
+      "1. Caída del Repositorio en la Nube",
+      "2. Indisponibilidad de Personal Clave",
+      "3. Robo, pérdida o ransomware (Laptop)",
+      "4. Fuga de datos / Brecha LFPDPPP",
+      "5. Sismo, apagón o caída de oficina/red"
+    ];
     const rows = escenarios.map((e, i) => {
       const y = 10 + i * 28;
-      const w = Math.max(16, Math.round((e.rtoHoras / 12) * 280));
+      const w = Math.max(18, Math.round((e.rtoHoras / 12) * 255));
       const col = e.rtoHoras <= 2 ? "#dc2626" : e.rtoHoras <= 4 ? "#ea580c" : e.rtoHoras <= 6 ? "#ca8a04" : "#0077B6";
+      const lbl = shortLabels[i] || `${e.num}. ${e.escenario}`;
       return `
-        <text x="0" y="${y + 13}" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="#0f172a">${e.num}. ${esc(e.escenario.slice(0, 38))}</text>
-        <rect x="235" y="${y + 2}" width="280" height="13" rx="6" fill="#f1f5f9" />
-        <rect x="235" y="${y + 2}" width="${w}" height="13" rx="6" fill="${col}" />
-        <text x="524" y="${y + 13}" font-family="JetBrains Mono, monospace" font-size="8.8" font-weight="700" fill="${col}">${esc(e.rtoTexto)}</text>
+        <text x="0" y="${y + 13}" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="#0f172a">${esc(lbl)}</text>
+        <rect x="242" y="${y + 2}" width="255" height="13" rx="6" fill="#f1f5f9" />
+        <rect x="242" y="${y + 2}" width="${w}" height="13" rx="6" fill="${col}" />
+        <text x="506" y="${y + 13}" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="700" fill="${col}">${esc(e.rtoTexto)}</text>
       `;
     }).join("");
     return `<svg viewBox="0 0 650 ${escenarios.length * 28 + 14}" style="width:100%; height:auto;">${rows}</svg>`;
@@ -224,16 +246,16 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     @page {
-      size: letter;
-      margin: 15mm 14mm 16mm 14mm;
+      size: letter portrait;
+      margin: 22mm 20mm 22mm 20mm;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
       color: #0f172a;
-      background: #e2e8f0;
-      font-size: 9.4pt;
-      line-height: 1.55;
+      background: #cbd5e1;
+      font-size: 9pt;
+      line-height: 1.56;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
@@ -241,11 +263,20 @@
       font-family: 'Montserrat', sans-serif;
       font-weight: 600;
       color: #0f172a;
+      break-after: avoid;
+      page-break-after: avoid;
     }
     p, li {
       text-align: justify;
       text-justify: inter-word;
       hyphens: auto;
+      orphans: 3;
+      widows: 3;
+    }
+    thead { display: table-header-group; }
+    tr, .rpt-box, .rpt-grid-2, .rpt-grid-3 {
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
     .print-toolbar {
       position: sticky;
@@ -272,30 +303,37 @@
     .btn-save-pdf { background: #ffffff; color: #6C1D45; }
     .btn-close-pdf { background: rgba(255,255,255,0.18); color: #ffffff; }
     .report-sheet {
-      max-width: 216mm;
-      margin: 18px auto 32px;
+      max-width: 215.9mm;
+      margin: 20px auto 36px;
       background: #ffffff;
-      padding: 18mm 16mm;
-      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.16);
+      padding: 22mm 20mm;
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.18);
     }
     @media print {
       body { background: #ffffff; }
       .print-toolbar { display: none !important; }
-      .report-sheet { margin: 0; padding: 0; box-shadow: none; max-width: none; }
+      .report-sheet {
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        max-width: none;
+        width: 100%;
+      }
     }
 
     /* Portada Institucional */
     .cover-page {
-      min-height: 242mm;
+      min-height: 228mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       text-align: center;
-      padding: 6mm 4mm;
+      padding: 8mm 7mm;
       border: 2px solid #6C1D45;
       border-radius: 10px;
       position: relative;
       page-break-after: always;
+      break-after: page;
     }
     .cover-top-logos {
       display: flex;
@@ -418,8 +456,18 @@
     }
     .rpt-table tr:nth-child(even) td { background: #f8fafc; }
     .rpt-table--compact th, .rpt-table--compact td {
-      padding: 4px 4px;
-      font-size: 7.1pt;
+      padding: 3.5px 3.5px;
+      font-size: 6.8pt;
+    }
+    .rpt-table--cascade {
+      table-layout: fixed;
+      width: 100%;
+    }
+    .rpt-table--cascade th,
+    .rpt-table--cascade td {
+      padding: 3px 2px;
+      font-size: 5.5pt;
+      overflow-wrap: break-word;
     }
     .mono {
       font-family: 'JetBrains Mono', monospace;
@@ -473,7 +521,7 @@
 <body>
   <div class="print-toolbar">
     <div>
-      <strong>Vista Previa Oficial del Reporte PDF</strong> — GobernanzA Inteligente (${esc(D.meta.claveServicio)}) • IPN ESCOM (19 Puntos Completos)
+      <strong>Vista Previa Oficial del Reporte PDF</strong> — GobernanzA Inteligente (${esc(D.meta.claveServicio)}) • <em>En imprimir selecciona: <strong>Márgenes: Predeterminado</strong> y activa <strong>Gráficos de fondo</strong></em>
     </div>
     <div style="display:flex; gap:10px;">
       <button class="btn-save-pdf" onclick="window.print()">Guardar como PDF / Imprimir</button>
@@ -541,10 +589,7 @@
 
     <!-- ==================== 3 a 8. IDENTIDAD Y FUNDAMENTOS ==================== -->
     <section class="sec-break">
-      <div class="inst-header">
-        <span><strong>IPN • ESCOM</strong> — Identidad Corporativa y Alcance</span>
-        <span>Clave de Servicio: <strong>${esc(D.meta.claveServicio)}</strong></span>
-      </div>
+      ${instHeaderHtml("<strong>IPN • ESCOM</strong> — Identidad Corporativa y Alcance", `Clave de Servicio: <strong>${esc(D.meta.claveServicio)}</strong>`)}
 
       <h2 class="sec-title">3. Introducción</h2>
       ${id.introduccion.map(p => `<p style="margin-bottom:9px;">${esc(p)}</p>`).join("")}
@@ -598,10 +643,7 @@
 
     <!-- ==================== 9 y 10. METAS CORPORATIVAS Y METAS DE TI (BSC / COBIT) ==================== -->
     <section class="sec-break">
-      <div class="inst-header">
-        <span><strong>IPN • ESCOM</strong> — Balanced Scorecard & COBIT 2019</span>
-        <span>${esc(D.meta.empresa)} (${esc(D.meta.claveServicio)})</span>
-      </div>
+      ${instHeaderHtml("<strong>IPN • ESCOM</strong> — Balanced Scorecard & COBIT 2019", `${esc(D.meta.empresa)} (${esc(D.meta.claveServicio)})`)}
 
       <h2 class="sec-title">9. Metas Corporativas (COBIT 2019 — 1 por Dimensión BSC)</h2>
       <table class="rpt-table">
@@ -643,17 +685,14 @@
 
     <!-- ==================== 11. CASCADA DE METAS ==================== -->
     <section class="sec-break">
-      <div class="inst-header">
-        <span><strong>IPN • ESCOM</strong> — Práctica 1: Cascada de Metas COBIT 2019</span>
-        <span>20 Metas × 19 Objetivos (P: Primaria • S: Secundaria)</span>
-      </div>
+      ${instHeaderHtml("<strong>IPN • ESCOM</strong> — Práctica 1: Cascada de Metas COBIT 2019", "20 Metas × 19 Objetivos (P: Primaria • S: Secundaria)")}
       <h2 class="sec-title">11. Cascada de Metas (Relaciones Primarias P y Secundarias S)</h2>
-      <table class="rpt-table rpt-table--compact">
+      <table class="rpt-table rpt-table--cascade">
         <thead>
           <tr>
-            <th>Dim.</th>
-            <th style="min-width:150px;">Meta Estratégica</th>
-            ${D.cobitColumns.map(c => `<th style="text-align:center; font-size:6.2pt;">${c}</th>`).join("")}
+            <th style="width:6%;">Dim.</th>
+            <th style="width:28%;">Meta Estratégica</th>
+            ${D.cobitColumns.map(c => `<th style="text-align:center; font-size:5.1pt;">${c}</th>`).join("")}
           </tr>
         </thead>
         <tbody>
@@ -673,10 +712,7 @@
 
     <!-- ==================== 12. MAPA ESTRATÉGICO ==================== -->
     <section class="sec-break">
-      <div class="inst-header">
-        <span><strong>IPN • ESCOM</strong> — Práctica 2: Mapa Estratégico Multicapa</span>
-        <span>Selección Dual: 1 Meta Corporativa + 1 Meta de TI por Dimensión</span>
-      </div>
+      ${instHeaderHtml("<strong>IPN • ESCOM</strong> — Práctica 2: Mapa Estratégico Multicapa", "Selección Dual: 1 Meta Corporativa + 1 Meta de TI")}
       <h2 class="sec-title">12. Mapa Estratégico (COBIT 2019 / Balanced Scorecard)</h2>
       <p style="margin-bottom:10px;">Arquitectura causa-efecto de las 4 dimensiones del Balanced Scorecard, destacando los pares seleccionados (1 Meta Corporativa ★ y 1 Meta de TI) y sus relaciones de impulso hacia la cumbre financiera (F1).</p>
       ${lanes.map(lane => {
@@ -705,10 +741,7 @@
 
     <!-- ==================== 13. CASO DE NEGOCIO ==================== -->
     <section class="sec-break">
-      <div class="inst-header">
-        <span><strong>IPN • ESCOM</strong> — Prácticas 3 y 4: Caso de Negocio</span>
-        <span>Clave Oficial: <strong>${esc(D.meta.claveServicio)}</strong> • ${esc(cn.fechaElaboracion)}</span>
-      </div>
+      ${instHeaderHtml("<strong>IPN • ESCOM</strong> — Prácticas 3 y 4: Caso de Negocio", `Clave Oficial: <strong>${esc(D.meta.claveServicio)}</strong> • ${esc(cn.fechaElaboracion)}`)}
       <h2 class="sec-title">13. Caso de Negocio (Formato Institucional IPN — Secciones 1 a 11)</h2>
 
       <h3 class="sub-title">Antecedentes</h3>
@@ -763,10 +796,7 @@
 
     <!-- ==================== 14. CÉDULA DE SERVICIO ITIL V.4 ==================== -->
     <section class="sec-break">
-      <div class="inst-header">
-        <span><strong>IPN • ESCOM</strong> — Práctica 5: Cédula de Servicio ITIL V.4</span>
-        <span>ID Servicio: <strong>${esc(itil.identificacion.idServicio)}</strong></span>
-      </div>
+      ${instHeaderHtml("<strong>IPN • ESCOM</strong> — Práctica 5: Cédula de Servicio ITIL V.4", `ID Servicio: <strong>${esc(itil.identificacion.idServicio)}</strong>`)}
       <h2 class="sec-title">14. Cédula de Servicio de TI Completa (ITIL V.4)</h2>
       <table class="rpt-table">
         <tbody>
@@ -804,10 +834,7 @@
 
     <!-- ==================== 15. INVENTARIO DE ACTIVOS ==================== -->
     <section class="sec-break">
-      <div class="inst-header">
-        <span><strong>IPN • ESCOM</strong> — Práctica 7: Inventario de Activos (Cláusula A.8)</span>
-        <span>NCh-ISO 27001:2013 • 14 Activos Únicos</span>
-      </div>
+      ${instHeaderHtml("<strong>IPN • ESCOM</strong> — Práctica 7: Inventario de Activos (A.8)", "NCh-ISO 27001:2013 • 14 Activos Únicos")}
       <h2 class="sec-title">15. Inventario de Activos de Información (4 Procesos • 14 Activos)</h2>
       <div class="rpt-grid-3">
         ${D.esquemaEtiquetado.map(e => `<div class="rpt-box"><strong>${esc(e.nivel)}</strong><p style="font-size:7.6pt; margin:4px 0;">${esc(e.regla)}</p><div class="mono">${e.activos.join(", ")}</div></div>`).join("")}
@@ -832,10 +859,7 @@
 
     <!-- ==================== 16. MATRIZ DE RIESGOS E IC ==================== -->
     <section class="sec-break">
-      <div class="inst-header">
-        <span><strong>IPN • ESCOM</strong> — Práctica 8: Matriz de Riesgos e Infraestructuras Críticas</span>
-        <span>NCh-ISO 27001:2013 • 9 IC (Grados IV y V)</span>
-      </div>
+      ${instHeaderHtml("<strong>IPN • ESCOM</strong> — Práctica 8: Matriz de Riesgos e IC", "NCh-ISO 27001:2013 • 9 IC (Grados IV y V)")}
       <h2 class="sec-title">16. Matriz de Riesgos e Infraestructuras Críticas (ISO 27000)</h2>
 
       <div class="rpt-box">
@@ -872,10 +896,7 @@
 
     <!-- ==================== 17. BIA TÁCTICO ==================== -->
     <section class="sec-break">
-      <div class="inst-header">
-        <span><strong>IPN • ESCOM</strong> — Práctica 9: BIA Táctico (ISO 22301:2019)</span>
-        <span>${esc(bt.metaDoc.fecha)} • Versión ${esc(bt.metaDoc.version)}</span>
-      </div>
+      ${instHeaderHtml("<strong>IPN • ESCOM</strong> — Práctica 9: BIA Táctico (ISO 22301:2019)", `${esc(bt.metaDoc.fecha)} • Versión ${esc(bt.metaDoc.version)}`)}
       <h2 class="sec-title">17. Análisis de Impacto al Negocio (BIA) Táctico — 4 Procesos</h2>
       ${bt.introduccion.map(p => `<p style="margin-bottom:6px;">${esc(p)}</p>`).join("")}
       <p style="margin-bottom:10px;"><strong>Objetivo:</strong> ${esc(bt.objetivo)}</p>
@@ -915,10 +936,7 @@
 
     <!-- ==================== 18. BIA OPERACIONAL ==================== -->
     <section class="sec-break">
-      <div class="inst-header">
-        <span><strong>IPN • ESCOM</strong> — Práctica 9: BIA Operacional (ISO 22301:2019)</span>
-        <span>31 Recursos Críticos • RPO 4h / 24h</span>
-      </div>
+      ${instHeaderHtml("<strong>IPN • ESCOM</strong> — Práctica 9: BIA Operacional (ISO 22301:2019)", "31 Recursos Críticos • RPO 4h / 24h")}
       <h2 class="sec-title">18. Análisis de Impacto al Negocio (BIA) Operacional</h2>
       ${bo.introduccion.map(p => `<p style="margin-bottom:6px;">${esc(p)}</p>`).join("")}
       <p style="margin-bottom:8px;"><strong>Objetivo:</strong> ${esc(bo.objetivo)}</p>
@@ -955,10 +973,7 @@
 
     <!-- ==================== 19. PLAN DE CONTINUIDAD (BCP) ==================== -->
     <section class="sec-break">
-      <div class="inst-header">
-        <span><strong>IPN • ESCOM</strong> — Práctica 10: Plan de Continuidad del Negocio (BCP)</span>
-        <span>${esc(bcp.metaDoc.normas)}</span>
-      </div>
+      ${instHeaderHtml("<strong>IPN • ESCOM</strong> — Práctica 10: Plan de Continuidad (BCP)", esc(bcp.metaDoc.normas))}
       <h2 class="sec-title">19. Plan de Continuidad del Negocio (BCP — ISO 22301:2019 & Green IT)</h2>
       ${bcp.introduccion.map(p => `<p style="margin-bottom:6px;">${esc(p)}</p>`).join("")}
       <ul style="margin:6px 0 10px 18px; font-size:8.4pt;">${bcp.alineacion.map(a => `<li style="margin-bottom:4px;">${esc(a)}</li>`).join("")}</ul>
@@ -986,15 +1001,17 @@
       <div class="rpt-grid-2">
         ${bcp.fasesContingencia.map(f => `
           <div class="rpt-box">
-            <strong>${esc(f.fase)}: ${esc(f.titulo)} (${esc(f.ventana)})</strong>
+            <strong>${esc(f.fase)}: ${esc(f.titulo)} • ${esc(f.ventana)}</strong>
             <ul style="margin:5px 0 0 16px; font-size:7.9pt;">${f.pasos.map(p => `<li style="margin-bottom:3px;">${esc(p)}</li>`).join("")}</ul>
           </div>
         `).join("")}
       </div>
 
-      <h3 class="sub-title">Estrategia de Respaldos 3-2-1-1-0 y Optimización Energética (Green IT)</h3>
-      <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-bottom:10px;">
-        ${bcp.regla32110.map(d => `<div class="rpt-box" style="text-align:center; padding:8px;"><div style="font-family:'Montserrat',sans-serif; font-size:16pt; font-weight:700; color:#6C1D45;">${esc(d.num)}</div><strong style="font-size:7.6pt;">${esc(d.titulo)}</strong><div style="font-size:7pt; color:#475569; margin-top:3px;">${esc(d.detalle)}</div></div>`).join("")}
+      <div style="break-inside:avoid; page-break-inside:avoid;">
+        <h3 class="sub-title">Estrategia de Respaldos 3-2-1-1-0 y Optimización Energética (Green IT)</h3>
+        <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-bottom:10px;">
+          ${bcp.regla32110.map(d => `<div class="rpt-box" style="text-align:center; padding:8px; margin-bottom:0;"><div style="font-family:'Montserrat',sans-serif; font-size:15pt; font-weight:700; color:#6C1D45;">${esc(d.num)}</div><strong style="font-size:7.5pt;">${esc(d.titulo)}</strong><div style="font-size:6.8pt; color:#475569; margin-top:3px;">${esc(d.detalle)}</div></div>`).join("")}
+        </div>
       </div>
       <div class="rpt-grid-2">
         ${bcp.greenIT.map(g => `<div class="rpt-box" style="border-left:3px solid #059669;"><strong>${esc(g.titulo)}</strong><p style="font-size:7.9pt; margin-top:3px;">${esc(g.detalle)}</p></div>`).join("")}
