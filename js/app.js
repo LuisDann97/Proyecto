@@ -726,7 +726,7 @@
 
         <div class="bsc-wing" style="border-top: 4px solid var(--accent-secondary);">
           <div style="margin-bottom:16px;">
-            <span class="badge badge--purple">META DE TI / ALINEAMIENTO (${escapeHtml(activeRow.metaTI.id)})</span>
+            <span class="badge badge--purple">META DE TI / ALINEAMIENTO (${escapeHtml(activeRow.metaTI.id)}${activeRow.metaTI.mapaRef ? ' ↔ Mapa ' + escapeHtml(activeRow.metaTI.mapaRef) : ''})</span>
             <div style="font-size:0.76rem; color:var(--text-muted); margin-top:6px;">${escapeHtml(activeRow.metaTI.cobitAG)}</div>
           </div>
           <h2 style="font-family:var(--font-display); font-size:1.26rem; line-height:1.38; margin-bottom:16px;">
@@ -967,7 +967,7 @@
         <div>
           <div class="eyebrow-tag">Práctica 2 • Lienzo Causa-Efecto Vivo</div>
           <h1 class="display-heading">Mapa Estratégico <span class="gradient-span">Multicapa</span></h1>
-          <p class="lead-paragraph">Toca cualquier objetivo para encender el flujo animado de causa-efecto entre capas.</p>
+          <p class="lead-paragraph">Toca cualquier objetivo para encender el flujo animado de causa-efecto entre capas. Equivalencia con Metas de TI (BSC): <code>TI-F1 ↔ F3</code> • <code>TI-C1 ↔ C4</code> • <code>TI-P1 ↔ P5</code> • <code>TI-A1 ↔ A3</code>.</p>
         </div>
 
         <div class="tabs-pill-bar" style="margin-bottom:0;">
@@ -1003,14 +1003,16 @@
               <div class="strat-nodes-row">
                 ${items.map(item => {
                   const primaryCobit = Object.entries(item.rel).filter(([,v]) => v === "P").map(([k]) => k).join(" · ");
+                  const tiEquivMap = { F3: "TI-F1", C4: "TI-C1", P5: "TI-P1", A3: "TI-A1" };
+                  const tiTag = tiEquivMap[item.id];
                   const isSelected = state.selectedMapNode === item.id;
                   const isConnected = connectedSet ? connectedSet.has(item.id) : true;
                   const stateCls = isSelected ? "highlighted" : (!isConnected ? "dimmed" : "");
                   return `
                     <div class="strat-node ${item.corp ? 'strat-node--corp' : ''} ${stateCls}" data-map-node="${item.id}">
                       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                        <span style="font-family:var(--font-mono); font-size:0.68rem; font-weight:700; color:${item.corp ? 'var(--accent-primary)' : 'var(--text-muted)'};">
-                          ${item.corp ? "★ META CORPORATIVA" : "META TI / SOPORTE"}
+                        <span style="font-family:var(--font-mono); font-size:0.68rem; font-weight:700; color:${item.corp ? 'var(--accent-primary)' : (tiTag ? 'var(--accent-secondary)' : 'var(--text-muted)')};">
+                          ${item.corp ? "★ META CORPORATIVA" : (tiTag ? `◆ META TI (${tiTag})` : "META TI / SOPORTE")}
                         </span>
                         <code class="mono-id">${item.id}</code>
                       </div>

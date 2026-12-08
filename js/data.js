@@ -268,6 +268,7 @@ window.PROJECT_DATA = {
       },
       metaTI: {
         id: "TI-F1",
+        mapaRef: "F3",
         cobitAG: "AG04 · Calidad de la información financiera de TI / APO06 · BAI09",
         enunciado: "Reducir en un 18% el costo operativo por ticket, licenciamiento nube subutilizado y despliegue por proyecto mediante prácticas FinOps e ITAM para el 3.er trimestre de 2027.",
         kpi: "Costo operativo de TI por proyecto y % de optimización en licencias cloud",
@@ -287,6 +288,7 @@ window.PROJECT_DATA = {
       },
       metaTI: {
         id: "TI-C1",
+        mapaRef: "C4",
         cobitAG: "AG07 · Seguridad de la información, infraestructura de procesamiento y aplicaciones / DSS05 · APO09",
         enunciado: "Garantizar un cumplimiento del 99.9% en los SLA de disponibilidad del repositorio colaborativo cifrado y mantener en 0 los incidentes de filtración de información que afecten a clientes durante todo el ejercicio 2027.",
         kpi: "% de disponibilidad SLA cloud y N.º de incidentes de seguridad con impacto al cliente",
@@ -306,6 +308,7 @@ window.PROJECT_DATA = {
       },
       metaTI: {
         id: "TI-P1",
+        mapaRef: "P5",
         cobitAG: "AG09 · Entrega de programas a tiempo, dentro del presupuesto y cumpliendo requisitos de calidad / APO12 · APO13 · DSS02",
         enunciado: "Implementar el 100% de los controles aplicables del Anexo A de ISO/IEC 27001 en los 4 procesos de consultoría y automatizar al 85% el flujo de cambios e incidentes en ITSM para el 2.º trimestre de 2027.",
         kpi: "% de controles Anexo A implementados y % de flujos ITSM estandarizados",
@@ -325,6 +328,7 @@ window.PROJECT_DATA = {
       },
       metaTI: {
         id: "TI-A1",
+        mapaRef: "A3",
         cobitAG: "AG13 · Conocimiento, experiencia e iniciativas para la innovación empresarial / BAI10 · BAI08",
         enunciado: "Operar al 100% la plataforma ITSM con Base de Configuración (CMDB) y documentar al menos el 90% de los casos de diagnóstico y remediación normativa en la Base de Conocimiento (KEDB) para el 2.º trimestre de 2027.",
         kpi: "% de activos trazados en CMDB y % de tickets/casos vinculados a artículos de conocimiento",
@@ -461,7 +465,7 @@ window.PROJECT_DATA = {
     beneficiosEsperados: [
       "Reducción cuantificable de hasta un 65% en la superficie de exposición a riesgos críticos de información del cliente tras el primer ciclo de 15 semanas.",
       "Transición inmediata de un esquema empírico/reactivo a un modelo de Gobierno de TI auditable bajo COBIT 2019, ITIL V.4 y NCh-ISO 27001:2013.",
-      "Blindaje jurídico ante auditorías y sanciones del INAI / marco regulatorio mexicano por incumplimiento de la LFPDPPP.",
+      "Blindaje jurídico ante auditorías y sanciones de la Secretaría Anticorrupción y Buen Gobierno (autoridad vigente en protección de datos tras la reforma LFPDPPP 2025 que sustituyó al extinto INAI).",
       "Optimización financiera al evitar compras innecesarias de hardware o licencias duplicadas mediante diagnóstico objetivo e independiente."
     ],
     cronograma15Semanas: [
@@ -480,7 +484,7 @@ window.PROJECT_DATA = {
       estudioMercado: "En México, más del 72% de las PyMEs medianas y corporativos en expansión en la Zona Metropolitana del Valle de México carecen de un SGSI formal o de gobierno de servicios ITIL, mientras los incidentes de ransomware y filtración de datos crecen a doble dígito anual. Las grandes firmas internacionales (Big Four) ofrecen consultorías con tickets superiores a $1.8M MXN y tiempos mayores a 9 meses, dejando desatendido un segmento empresarial estratégico que requiere agilidad (15 semanas), rigor normativo internacional y precios competitivos.",
       inversionProyectoBase: "$485,000.00 MXN (Precio paquete consultoría integral 15 semanas por organización cliente)",
       costoDirectoPorProyecto: "$312,500.00 MXN (Honorarios de 3 especialistas, asesoría jurídica puntual LFPDPPP, licenciamiento Cloud Cifrado, ITSM/CMDB y movilidad segura)",
-      utilidadBrutaEstimada: "$172,500.00 MXN por proyecto (Margen bruto 35.5% • Margen neto objetivo > 22%, superando la meta de incremento del +15%)",
+      utilidadBrutaEstimada: "$172,500.00 MXN por proyecto (Margen bruto 35.5% • Margen neto proyectado > 22% sobre ventas, lo cual garantiza cumplir la meta corporativa F1 de incrementar la rentabilidad neta en +15% respecto a la línea base 2026 para el 4T 2027)",
       costosMantenimiento: "N/A para el cliente (entrega documental cerrada a 15 semanas; sin lock-in tecnológico).",
       costosOperacion: "N/A en infraestructura del cliente (la operación diaria queda expresamente excluida del alcance).",
       procedimientoAdquisicion: "N/A (no se adquiere hardware ni licencias comerciales a nombre del cliente; contratación directa mediante Convenio NDA y Contrato de Prestación de Servicios Profesionales)."
@@ -1255,7 +1259,7 @@ window.PROJECT_DATA = {
       { rol: "Director de Crisis y Vocero Oficial", titular: "López Reyes Luis Daniel", suplente: "Sánchez Velasco Diego", responsabilidades: "Declara la activación formal del BCP, autoriza gastos del fondo de contingencia, coordina comunicación con clientes y aprueba el retorno a la normalidad.", canal: "Tel. móvil 24/7 • Correo alterno cifrado" },
       { rol: "Coordinador de Recuperación TIC y Seguridad", titular: "Sánchez Velasco Diego", suplente: "Escalona Zúñiga Juan Carlos", responsabilidades: "Ejecuta la contención de incidentes de seguridad (A.16), restaura respaldos cifrados (RPO 4h), habilita repositorio alterno y valida integridad de datos.", canal: "Tel. móvil 24/7 • Grupo cifrado Signal" },
       { rol: "Coordinador de Operaciones y Servicios (ITSM)", titular: "Escalona Zúñiga Juan Carlos", suplente: "López Reyes Luis Daniel", responsabilidades: "Mantiene la operación en modo contingencia (MBCO), registra eventos en bitácora ITSM/CMDB, reprograma talleres y monitorea el cumplimiento de SLA.", canal: "Tel. móvil 24/7 • Portal ITSM / SMS" },
-      { rol: "Asesor Legal de Crisis (LFPDPPP)", titular: "Especialista Jurídico Externo", suplente: "Despacho de Respaldo", responsabilidades: "Evalúa obligaciones de notificación ante vulneraciones de datos personales (LFPDPPP / INAI) y resguarda la validez contractual de los NDA [5].", canal: "Línea directa de emergencia jurídica" }
+      { rol: "Asesor Legal de Crisis (LFPDPPP)", titular: "Especialista Jurídico Externo", suplente: "Despacho de Respaldo", responsabilidades: "Evalúa obligaciones de notificación ante vulneraciones de datos personales conforme a la LFPDPPP vigente y la Secretaría Anticorrupción y Buen Gobierno (autoridad sucesora del extinto INAI bajo la reforma 2025), resguardando la validez contractual de los NDA [5].", canal: "Línea directa de emergencia jurídica" }
     ],
     protocoloComunicacion: [
       { tipo: "Comunicación Interna", tiempo: "< 30 minutos", detalle: "Notificación interna al equipo en menos de 30 minutos tras detectar una disrupción grave mediante árbol de llamadas (telefonía móvil y mensajería cifrada de extremo a extremo), sin depender exclusivamente del correo corporativo." },
@@ -1321,7 +1325,7 @@ window.PROJECT_DATA = {
     ],
     greenIT: [
       { titulo: "Infraestructura ligera y nube eficiente", detalle: "En lugar de mantener servidores físicos locales encendidos 24/7 con alto consumo eléctrico y refrigeración, la consultora opera sobre infraestructura en la nube eficiente (alta densidad y baja huella PUE) y laptops de bajo consumo energético (< 45 W)." },
-      { titulo: "Gestión de energía en estaciones de trabajo", detalle: "Configuración obligatoria de perfiles de suspensión automática a los 10 minutos de inactividad, apagado programado fuera del horario laboral (9:00 a 18:00 hrs) y uso de reguladores/UPS de alta eficiencia (> 90%)." },
+      { titulo: "Gestión de energía en estaciones de trabajo", detalle: "Configuración obligatoria de perfiles de suspensión automática a los 10 minutos de inactividad, apagado programado fuera del horario laboral y ventana SLA (08:00 a 19:00 hrs) y uso de reguladores/UPS de alta eficiencia (> 90%)." },
       { titulo: "Digitalización y movilidad sostenible", detalle: "Priorización de entregables digitales firmados electrónicamente y talleres remotos para reducir traslados innecesarios y consumo de papel (política cero papel salvo contingencia extrema)." },
       { titulo: "Disposición responsable de hardware (RAEE)", detalle: "Al renovar equipos portátiles o medios de respaldo, se exige borrado seguro certificado (A.11.2.7) seguido de disposición en programas formales de reciclaje de residuos electrónicos (RAEE)." }
     ],
@@ -1337,7 +1341,7 @@ window.PROJECT_DATA = {
       "[2] Instituto Nacional de Normalización (INN), Tecnología de la información — Técnicas de seguridad — Sistemas de gestión de la seguridad de la información — Requisitos, Norma Chilena NCh-ISO 27001:2013, Santiago, Chile, 2013.",
       "[3] ISACA, Marco de Referencia COBIT® 2019: Objetivos de gobierno y gestión. Schaumburg, IL, USA: ISACA, 2018.",
       "[4] C. Agutter, Foundation Essentials ITIL 4: The Ultimate Revision Guide, 2.ª ed. Ely, Reino Unido: IT Governance Publishing, 2020.",
-      "[5] Cámara de Diputados del H. Congreso de la Unión, Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP), Diario Oficial de la Federación (DOF), México, 2010.",
+      "[5] Cámara de Diputados del H. Congreso de la Unión, Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP), Diario Oficial de la Federación (DOF), México (publicación original 2010 y reforma orgánica 2025 con atribuciones transferidas a la Secretaría Anticorrupción y Buen Gobierno).",
       "[6] Project Management Institute, Guía de los fundamentos para la dirección de proyectos (Guía del PMBOK), 6.ª ed. Newtown Square, PA, USA: Project Management Institute, 2017."
     ]
   }

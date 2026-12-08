@@ -489,8 +489,8 @@
     .pill-low  { background: #d1fae5; color: #047857; }
     .pill-ipn  { background: #fdf2f8; color: #6C1D45; }
 
-    .cell-P { background: #006699 !important; color: #fff; font-weight: 700; text-align: center; }
-    .cell-S { background: #e0f2fe !important; color: #0369a1; font-weight: 700; text-align: center; }
+    .cell-P { background: #006699 !important; color: #ffffff !important; font-weight: 800; font-size: 6.4pt !important; text-align: center; }
+    .cell-S { background: #bae6fd !important; color: #0c4a6e !important; font-weight: 800; font-size: 6.4pt !important; text-align: center; }
     .bia-N { background: #f8fafc !important; color: #94a3b8; text-align: center; }
     .bia-B { background: #d1fae5 !important; color: #047857; font-weight: 700; text-align: center; }
     .bia-M { background: #fef9c3 !important; color: #a16207; font-weight: 700; text-align: center; }
@@ -667,7 +667,7 @@
           ${D.bsc.map(r => `
             <tr>
               <td><strong>${esc(r.dimension)}</strong></td>
-              <td><span class="mono">${esc(r.metaTI.id)}</span><br/><span style="font-size:7.2pt; color:#64748b;">${esc(r.metaTI.cobitAG)}</span></td>
+              <td><span class="mono">${esc(r.metaTI.id)}${r.metaTI.mapaRef ? ' ↔ ' + esc(r.metaTI.mapaRef) : ''}</span><br/><span style="font-size:7.2pt; color:#64748b;">${esc(r.metaTI.cobitAG)}</span></td>
               <td>${esc(r.metaTI.enunciado)}</td>
               <td>${esc(r.metaTI.kpi)}<br/><span class="pill pill-ipn">${esc(r.metaTI.metaValor)}</span></td>
             </tr>
@@ -714,20 +714,22 @@
     <section class="sec-break">
       ${instHeaderHtml("<strong>IPN • ESCOM</strong> — Práctica 2: Mapa Estratégico Multicapa", "Selección Dual: 1 Meta Corporativa + 1 Meta de TI")}
       <h2 class="sec-title">12. Mapa Estratégico (COBIT 2019 / Balanced Scorecard)</h2>
-      <p style="margin-bottom:10px;">Arquitectura causa-efecto de las 4 dimensiones del Balanced Scorecard, destacando los pares seleccionados (1 Meta Corporativa ★ y 1 Meta de TI) y sus relaciones de impulso hacia la cumbre financiera (F1).</p>
+      <p style="margin-bottom:10px;">Arquitectura causa-efecto de las 4 dimensiones del Balanced Scorecard, destacando los pares seleccionados (1 Meta Corporativa ★ y 1 Meta de TI ◆) y sus relaciones de impulso hacia la cumbre financiera (F1). <strong>Equivalencia con Sección 10 (Metas de TI):</strong> <span class="mono">TI-F1 ↔ F3</span> • <span class="mono">TI-C1 ↔ C4</span> • <span class="mono">TI-P1 ↔ P5</span> • <span class="mono">TI-A1 ↔ A3</span>.</p>
       ${lanes.map(lane => {
         const items = D.cascadaMetas.filter(m => m.dim === lane.key);
         const dual = D.mapaSeleccionDual[lane.key] || [];
+        const tiEquivMap = { F3: "TI-F1", C4: "TI-C1", P5: "TI-P1", A3: "TI-A1" };
         return `
           <div class="rpt-box" style="border-left:4px solid ${lane.color};">
             <div style="font-family:'Montserrat',sans-serif; font-weight:600; font-size:9.2pt; color:${lane.color}; margin-bottom:6px;">${esc(lane.label)}</div>
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap:6px;">
               ${items.map(item => {
                 const isDual = dual.includes(item.id);
+                const tiTag = tiEquivMap[item.id];
                 const targets = (D.mapaEnlaces[item.id] || []).join(", ") || "Meta Final";
                 return `
                   <div style="padding:6px 8px; border-radius:6px; border:${isDual ? '1.8px solid ' + lane.color : '1px solid #cbd5e1'}; background:${isDual ? '#ffffff' : '#f8fafc'}; font-size:7.2pt;">
-                    <div style="font-family:'JetBrains Mono',monospace; font-weight:700; color:${lane.color};">${item.id} ${item.corp ? '★ CORP' : (isDual ? '◆ TI' : '')}</div>
+                    <div style="font-family:'JetBrains Mono',monospace; font-weight:700; color:${lane.color};">${item.id} ${item.corp ? '★ CORP' : (tiTag ? '◆ ' + tiTag : '')}</div>
                     <div style="margin:2px 0;">${esc(item.meta)}</div>
                     <div style="font-size:6.6pt; color:#64748b;">Impulsa → ${esc(targets)}</div>
                   </div>
