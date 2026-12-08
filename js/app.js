@@ -11,6 +11,7 @@
   const state = {
     currentModule: "inicio",
     theme: localStorage.getItem("gi-theme") || "dark",
+    highContrast: localStorage.getItem("gi-contrast") === "high",
     sidebarCollapsed: localStorage.getItem("gi-sidebar-collapsed") === "1",
     activeValueIdx: 0,
     activeBscIdx: 0,
@@ -107,6 +108,22 @@
     const mobBtn = document.getElementById("mobileThemeBtn");
     if (mobBtn) {
       mobBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+  }
+
+  function applyContrast(enabled) {
+    state.highContrast = Boolean(enabled);
+    if (state.highContrast) {
+      document.documentElement.setAttribute("data-contrast", "high");
+      localStorage.setItem("gi-contrast", "high");
+    } else {
+      document.documentElement.removeAttribute("data-contrast");
+      localStorage.setItem("gi-contrast", "normal");
+    }
+    const btn = document.getElementById("contrastToggleBtn");
+    if (btn) {
+      btn.classList.toggle("active", state.highContrast);
+      btn.setAttribute("aria-pressed", state.highContrast ? "true" : "false");
     }
   }
 
@@ -2716,6 +2733,7 @@
      ------------------------------------------------------------------------ */
   function init() {
     applyTheme(state.theme);
+    applyContrast(state.highContrast);
     applySidebarCollapsed(state.sidebarCollapsed);
     renderSidebar();
     renderInicio();
@@ -2773,6 +2791,9 @@
     document.getElementById("sidebarOverlay")?.addEventListener("click", closeMobileSidebar);
 
     document.getElementById("openSearchBtn")?.addEventListener("click", openSearchModal);
+    document.getElementById("contrastToggleBtn")?.addEventListener("click", () => {
+      applyContrast(!state.highContrast);
+    });
     document.getElementById("exportPdfBtn")?.addEventListener("click", () => {
       if (typeof window.generateOfficialPdfReport === "function") {
         window.generateOfficialPdfReport();
